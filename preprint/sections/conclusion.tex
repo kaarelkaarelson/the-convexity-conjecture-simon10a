@@ -1,0 +1,41 @@
+\section{Open Problems}\label{sec:conclusion}
+
+Our partial closures and sharp obstructions isolate eight concrete open problems—four primary conceptual barriers that block an unconditional settlement of Simon's Problem~10A, and four finite, analytic-tail, or formalization problems with no known conceptual obstruction.
+
+\subsection{Four Primary Conceptual Open Problems}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
+\item \emph{Compact atomic dianion non-binding ($N \in [Z+2, Z+C]$, $Z \ge 3$).}
+Prove that no non-relativistic single-nucleus atom with integer $Z \ge 3$ binds a compact dianion, i.e.\ $E^{\mathrm{F}}(N, Z) = E^{\mathrm{F}}(N-1, Z)$ for all $N \in [Z+2, Z+C]$ (or, at minimum, exclude consecutive convex-envelope contacts $(N_1, N_2)$ with $N_2 \ge Z+2$). Even $\mathrm{Li}^{2-}$ ($Z=3, N=5$) and $\mathrm{Be}^{2-}$ ($Z=4, N=6$) remain open on full $L^2(\R^{3N})$ without external unverified certificates. Theorem~1 removes unbound continuum states and decouples the neutral/cationic sector $N \le Z$ from this problem, and Theorem~7 eliminates large-$R$ diffuse halos, leaving strictly compact correlated bound states where $D^{\mathrm{HF}} \equiv 0$.
+
+\item \emph{Universal single-atom Hartree--Fock convexity ($3 \le N \le Z$).}
+Prove $D^{\mathrm{GHF}}(N, Z) \ge 0$ for all integers $3 \le N \le Z$ (including non-collinear GHF minimizers, since field-free boron strictly breaks collinear UHF by $-1.724\text{ mHa}$). No general proof covers arbitrary neutral atoms $N = Z \ge 3$. Theorem~6 establishes uniform $I_1^{\mathrm{HF}}(N, Z) \ge c_0 > 0$, global spin-unpolarized uniqueness for $N = 2$ ($Z \ge 2$), $N = 10$ ($Z \ge 16.5$), and $N = 4$ ($Z \ge 100$), exact $\ell = 0$ virial bounds, and rank-1 Anderson convexity (failing sharply at rank~$2$). What single-nucleus Coulomb property forces atomic Hartree--Fock convexity while failing on multi-center \texttt{DLN-star}~\cite{dmln2024} and rank-2 impurity models?
+
+\item \emph{Full-$N$ near-neutral core-valence correlation cancellation ($N \in [c Z^{3/4}, Z]$).}
+Prove $D^{\mathrm{F}}(N, Z) > 0$ across the near-neutral and growing-cation strip $N \in [c Z^{3/4}, Z]$, cancelling $-\Theta(Z\ln Z)$ bulk correlation against an $O(1)$ convexity signal $D^{\mathrm{HF}}$. Section~\ref{sec:obstructions} rules out $N_c \ge 3$ Liang pair-weight borrowing, spatial IMS localization ($q^{2/3}$--$q^{5/3} \gg q^{1/3}$), exterior-support 1-orbital EKT bounds, and linear-TF bounds on $\|\rho_{\mathrm{inv}}\|_{6/5}$. Two sharper sub-problems emerge directly from Theorem~5:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+\item Remove the remaining single $\ln Z$ factor in $\|J_h\|_\infty \le C Z^{1/6}\ln Z$ and $J_{hh} \le C \ln Z$ by exploiting nonlinear Hartree--Fock self-consistency beyond linear-TF orbital collapse (or establish the screened mass criterion $m(B_b)^2 / b_Z \le c_* \ll 1$ that feeds our $O(1)$ 3D TF-screened Fresnel saturation).
+\item Lift the unconditional two-electron Coulomb-dominated doubles resolvent (Theorem~5) to full $N$-electron states so that core-core and core-valence correlation cancels across $N - 1, N, N + 1$ without losing the $O(1)$ valence signal.
+\end{enumerate}
+
+\item \emph{Degenerate near-circular single-shell convexity ($n - l = o(n)$, $l \ge 1082$, $m \in [13, 2l]$).}
+Prove $D_{n,l}(m) > 0$ for the first-order $Z \to \infty$ single-shell problem across the near-circular wedge $n - l = o(n)$ when $l \ge 1082$ and $13 \le m \le 2l$. This condition is mathematically necessary for Simon's Problem~10A. Theorem~4 closes all $0 \le l \le 1081$, all $m \le 12$ ($l \ge 1082$), half-filling $m = 2l+1$, and $SO(4)$ $n = 2$, while Section~\ref{sec:obstructions} rules out 1-body transfers on cat states, all separate-bound (Lieb--Oxford, Casimir, $S_\pm$) inequalities, coupled 2-RDM \texttt{PQG} relaxations, uniform Fermi-liquid HF, and infinite-range 2D Wigner elastic or optimal-transport maps. Notably, the dilute regime $13 \le m \ll \sqrt{l}$ contains discrete convexity of the classical Thomson problem on $S^2$.
+\end{enumerate}
+
+\subsection{Four Concrete Finite, Analytic-Tail, and Formalization Open Problems}
+
+Unlike Open Problems~1--4, the following four problems face no known conceptual wall and appear accessible to targeted analytic or computational work:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=4pt,start=5]
+\item \emph{Intermediate-$Z$ full-$L^2$ finite gaps.}
+Close $N = 3$ on $Z \in (2.165, 250)$ self-contained (or $(2.165, 10)$ using~\cite{syt2026}) on the full antisymmetric space $L^2(\R^9; (\C^2)^{\otimes 3})$—explicitly controlling the orthogonal complement $\eta \in \Ran(J_k)^\perp$ omitted in earlier subspace-only proofs (where the exact zero-$W_{cc}$-loss $N_c = 2$ spectator disjointness of Section~\ref{sec:obstructions} is directly applicable)—and close the remaining finite windows $N = 4,\dots,9$ on $[N, Z_0(N))$ and $N = 10$ on $[10, 55)$ (with Palsson 2026 $C_{\mathrm{LO}} = 1.4508$, or $[10, 112)$ core-projected BH).
+
+\item \emph{Completion of hydrogenic core-screened subshell splitting.}
+Close the remaining $1{,}783$ finite $(n, l)$ pairs ($l \le 3, n < 650$) for the pure core gap and the finite bridge $17 \le n < 200{,}000$ for the off-diagonal $Q_{2,32}$ dual bound (already sealed asymptotically for all $n \ge 200{,}000$ and $a_F = 0, n \ge 17$ in Section~\ref{sec:largez}) to establish positivity of the hydrogenic core-screened splitting $g_l(n) > 0$ unconditionally for every $n \ge 2$ and every $0 \le l \le n-2$.
+
+\item \emph{Size-consistent large-$Z$ open-subshell correlation bounds.}
+Replace the $O(n)$-growing global scalar Schur remainder and the $k_n \sim 33{,}403$ Bach threshold in Section~\ref{sec:largez} by size-consistent open-subshell bounds valid for all $n \ge 2$ and all $m' \in [1, 2d-1]$ at $Z \ge 266.251\, N^{4/3}$ (closing the gap between $N^{4/3}$ and the fixed-midpoint $N^{5/3}$ split for fixed-eccentricity shells $l \le 0.9 n$).
+
+\item \emph{End-to-end Lean~4 integration.}
+Bridge the Lean~4 modules in \texttt{lean/Simon10A/} directly to the analytic continuum Coulomb Hamiltonian library of Armstrong--Loher~\cite{armstrongloher2026} (as initiated for the bare statement in~\cite{mucoucah2026}), eliminating the abstract \lean{AtomicModel} axioms and formalizing the key ball-arithmetic and spectral enclosures inside Lean~4.
+\end{enumerate}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "total_trials": 1200,
+  "total_viol": 0,
+  "elapsed_s": 0.24435300001641735,
+  "t1": {
+    "trials": 400,
+    "viol": 0,
+    "max_op_viol": 6.835408221766916e-13,
+    "max_pair_viol": -0.00031727840121292816,
+    "max_1p_viol": -5.639761266268417e-05
+  },
+  "t2": {
+    "trials": 400,
+    "viol": 0,
+    "max_dom_viol": -1.3353851318899856,
+    "max_coerc_viol": -0.0899791854280455,
+    "max_cs_viol": -1.919087668577042
+  },
+  "t3": {
+    "trials": 400,
+    "viol": 0,
+    "max_hayn_err": 8.881784197001252e-14,
+    "dln_neg_ok": 400
+  }
+}

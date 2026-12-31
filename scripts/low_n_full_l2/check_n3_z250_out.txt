@@ -1,0 +1,12 @@
+AST_ZERO_FLOAT_AUDIT: PASS violations=0
+PART1_EXACT_FMPQ: PASS V_Li=5965/5832 var_M2=53/192 V10_1_sq=61/864 V20_sq=355/288 comb_V10_2=12*dGamma_Q(g) core_2p-2s=464/6561 DLN_witness=-3
+PART2_CONTINUUM_ARB_CERT (120 dps, ZERO SDP, ZERO HF, ZERO U3):
+  [FT exact check]    J22=[0.150390 +/- 6.47e-7] (77/512) J2s2p=[0.162109 +/- 4.63e-7] (83/512)
+  [g(r) exact arb]    <2s|g|2s>=[0.0900672 +/- 8.26e-8] ||Q3 g 2s||^2=[0.030942 +/- 3.47e-7] <2p|g|2p>=[0.08832908 +/- 3.11e-9] ||Q3 g 2p||^2=[0.01399552 +/- 7.62e-9]
+  [V_eff exact arb]   ||Q3 Vc 2s||^2=[0.0374 +/- 5.34e-5] std_eff_2s=[0.3063 +/- 6.67e-5] std_eff_2p=[0.3169480 +/- 5.77e-8]
+  [Li c=1/10]         c1=[0.06770558132 +/- 5.90e-12]Z ([45.0198 +/- 1.52e-5]% of 77/512)
+  [THM B: Z>=250]     D^F(3,Z)/Z >= [0.00283 +/- 6.75e-6] > 0  (C_tot=[16.218 +/- 7.91e-4]: M2=[0.741051 +/- 4.55e-7] 1b=[2.905 +/- 9.11e-4] M4=[13.0367 +/- 3.27e-5] bonus=[-0.464947 +/- 1.10e-7] a_kin=[0.0364508 +/- 1.90e-8])
+  [Haynsworth g]      kappa=60 beta0=11/100 D=[2.27667 +/- 3.34e-6] slack_2s=[0.006342 +/- 3.58e-7] slack_2p=[0.0155235 +/- 4.95e-8]
+  [Na Q2 c=9/200]     c1(2)=[0.03025447240 +/- 4.52e-12]Z
+PART3_NEGATIVE_CONTROLS: PASS 12/12 (NC1_ZERO_C,NC2_NEG_C,NC3_Z0_TOO_SMALL,NC4_KAPPA_TOO_SMALL,NC5_BETA0_TOO_SMALL,NC6_HAYNSWORTH_SLACK_FAIL,NC7_ZERO_C1,NC8_INFLATED_V10_1,NC9_NEG_GAP4,NC10_LARGE_C_NEG_SLOPE,NC11_DLN_NONPSD,NC12_ALPHA_KIN_EXCEEDED)
+CHECKER_PASS R79_C6_TRACK2B_SCREENED_REF_BOCHNER_NEUTRAL_BYPASS (AST=0, ZERO_SDP, Li_all_Z>=250_20x_over_E0844, c1=[0.0677055813 +/- 1.75e-11]Z, C_tot=[16.218 +/- 7.91e-4], margin=[0.00283 +/- 6.75e-6], Na_c1=[0.030254472 +/- 4.05e-10]Z, 12_NCs)

@@ -1,0 +1,82 @@
+
+=== [1] Theorem 1: Casimir + Removal/Addition + PQG + l=0..8 ALL n ===
+  1a. Symbolic identities (p-h, avg_rm, avg_add, D_lb, Schur PQG P/Q/G/Tr_2): ALL residual 0
+  1b. l=0: sum_alpha=0.000000000  =>  c_l = 1 - sum_alpha = +1.000000000 (1)
+  1b. l=1: sum_alpha=0.400000000  =>  c_l = 1 - sum_alpha = +0.600000000 (3/5)
+  1b. l=2: sum_alpha=0.571428571  =>  c_l = 1 - sum_alpha = +0.428571429 (3/7)
+  1b. l=3: sum_alpha=0.681585082  =>  c_l = 1 - sum_alpha = +0.318414918 (683/2145)
+  1b. l=4: sum_alpha=0.763001704  =>  c_l = 1 - sum_alpha = +0.236998296 (exact fmpq)
+  1b. l=5: sum_alpha=0.827657379  =>  c_l = 1 - sum_alpha = +0.172342621 (exact fmpq)
+  1b. l=6: sum_alpha=0.881308876  =>  c_l = 1 - sum_alpha = +0.118691124 (exact fmpq)
+  1b. l=7: sum_alpha=0.927172721  =>  c_l = 1 - sum_alpha = +0.072827279 (exact fmpq)
+  1b. l=8: sum_alpha=0.967231113  =>  c_l = 1 - sum_alpha = +0.032768887 (exact fmpq)
+  1b. l=9: sum_alpha=1.002793055  =>  c_l = 1 - sum_alpha = -0.002793055 (exact fmpq)
+  1c. Exact fmpq 3j orthogonality sum (2k+1)(l k l;000)^2 == 1 verified for l=0..10
+  1d. Exact fmpq Abel-basis E_l(2)/F^0 >= 4/5 (= 0.800000) for all F^0>=F^2>=...>=0, l=1..12
+
+=== [2] Theorem 2: Exact-Moment Lower Bound on F^0(n,l) ===
+  2. 1s (1,0): exact F^0=0.62500000 >= 8/(9<r>)=0.59259259 (ratio 0.948148)
+  2. 2s (2,0): exact F^0=0.15039062 >= 8/(9<r>)=0.14814815 (ratio 0.985089)
+  2. 2p (2,1): exact F^0=0.18164062 >= 8/(9<r>)=0.17777778 (ratio 0.978734)
+  2. Uniform: n^2 F^0(n,l) >= 16/27 = 0.59259259 (Kepler 1-4/pi^2 = 0.59471527, ratio 0.996431)
+  2. Brief CS bound verified: 135/256 = 0.52734375 < 16/27
+
+=== [3] Theorem 3A: Langer ODE + Bernstein(3,8) + Universal Phase-Amp + Kramers + Wallis ===
+  3a-c. Langer ODE, Bernstein(3,8), universal Term1<=5.5 & Term2<=6, exact amp-phase cancel (5.75/11.5), TV/U-shape lemmas VERIFIED
+  3d. Exact Kramers moments <x^1..4>, <x^{-1..-4}>, E[(x-1)^2], E[(e^2-(x-1)^2)^2] + 3d check VERIFIED
+  3e-f. Wallis bounds, c_half(50)=1.15661<1.17, tail(50)=0.94764<0.95, Phi_max<=0.373*ln(l)+1 (l>=9), Markov (3.45, 2.30, 4), |eta_L(3x_m)|<=0.00191 VERIFIED
+
+=== [4] Theorem 3B: Rigorous arb ALL-n >= N_0 Certification ===
+  EXACT l=9..89   n>=1e9 : R/F0<=0.3826 (at l=89) c_lb=+0.2348 [thR=0.0434 Cb=1.0035] OK (2.2s)
+  INF   l=90..599 n>=1e9 : R/F0<=0.3961 c_lb=+0.2079 [lo=0.252 hi=0.095 be=0.043 eer=0.006 eel=0.000] OK (1.7s)
+  INF   mu=[0.00,0.02] n>=1e9 : R/F0<=0.3557 c_lb=+0.2885 [lo=0.250 hi=0.061 be=0.039 eer=0.006 eel=0.000 thE=0.043] OK (1.7s)
+  INF   mu=[0.02,0.10] n>=1e9 : R/F0<=0.3138 c_lb=+0.3724 [lo=0.240 hi=0.055 be=0.005 eer=0.000 eel=0.013 thE=0.006] OK (1.7s)
+  INF   mu=[0.10,0.25] n>=1e9 : R/F0<=0.3566 c_lb=+0.2869 [lo=0.246 hi=0.055 be=0.006 eer=0.000 eel=0.049 thE=0.006] OK (1.7s)
+  INF   mu=[0.25,0.45] n>=1e9 : R/F0<=0.3411 c_lb=+0.3177 [lo=0.268 hi=0.056 be=0.008 eer=0.000 eel=0.009 thE=0.007] OK (1.7s)
+  INF   mu=[0.45,0.60] n>=1e9 : R/F0<=0.3357 c_lb=+0.3285 [lo=0.269 hi=0.054 be=0.009 eer=0.000 eel=0.003 thE=0.008] OK (1.7s)
+  INF   mu=[0.60,0.75] n>=1e9 : R/F0<=0.3714 c_lb=+0.2573 [lo=0.302 hi=0.055 be=0.012 eer=0.000 eel=0.002 thE=0.009] OK (1.7s)
+  INF   mu=[0.75,0.85] n>=1e9 : R/F0<=0.3816 c_lb=+0.2368 [lo=0.314 hi=0.050 be=0.015 eer=0.000 eel=0.002 thE=0.011] OK (2.1s)
+  INF   mu=[0.85,0.90] n>=1e9 : R/F0<=0.3666 c_lb=+0.2668 [lo=0.299 hi=0.046 be=0.019 eer=0.001 eel=0.002 thE=0.013] OK (2.5s)
+  INF   mu=[0.90,0.93] n>=1e9 : R/F0<=0.3761 c_lb=+0.2478 [lo=0.305 hi=0.045 be=0.023 eer=0.001 eel=0.002 thE=0.015] OK (2.8s)
+  INF   mu=[0.93,0.95] n>=1e9 : R/F0<=0.3962 c_lb=+0.2075 [lo=0.317 hi=0.047 be=0.029 eer=0.001 eel=0.002 thE=0.018] OK (2.8s)
+  INF   mu=[0.95,0.97] n>=1e10: R/F0<=0.4494 c_lb=+0.1012 [lo=0.374 hi=0.053 be=0.021 eer=0.001 eel=0.001 thE=0.012] OK (2.8s)
+  --- Finite-n bridge samples (mu=[0.50,0.55], [0.80,0.85] down to n=10^6) ---
+  FIN   mu=[0.50,0.55] n=[1e+06,1e+07]: R/F0<=0.3200 c_lb=+0.3601 [lo=0.225 hi=0.046 be=0.033 eer=0.004 eel=0.011] (1.7s)
+  FIN   mu=[0.80,0.85] n=[1e+06,1e+07]: R/F0<=0.3767 c_lb=+0.2467 [lo=0.256 hi=0.045 be=0.053 eer=0.006 eel=0.018] (1.7s)
+  FIN   mu=[0.50,0.55] n=[1e+07,1e+08]: R/F0<=0.3231 c_lb=+0.3539 [lo=0.235 hi=0.049 be=0.026 eer=0.002 eel=0.012] (1.7s)
+  FIN   mu=[0.80,0.85] n=[1e+07,1e+08]: R/F0<=0.3613 c_lb=+0.2773 [lo=0.269 hi=0.047 be=0.036 eer=0.002 eel=0.008] (1.7s)
+  FIN   mu=[0.50,0.55] n=[1e+08,1e+09]: R/F0<=0.3258 c_lb=+0.3483 [lo=0.240 hi=0.051 be=0.022 eer=0.001 eel=0.012] (1.7s)
+  FIN   mu=[0.80,0.85] n=[1e+08,1e+09]: R/F0<=0.3571 c_lb=+0.2858 [lo=0.275 hi=0.049 be=0.027 eer=0.001 eel=0.004] (1.7s)
+  --> ALL n >= 1e9, ALL 9 <= l <= 0.95*n - 0.5: min c_lb = +0.2075
+  --> ALL n >= 1e10, ALL 9 <= l <= 0.97*n - 0.5: min c_lb = +0.1012 (PASS)
+
+=== [5] Theorem 4: Exact fmpq->arb Circular l = n - 1 Check (Gamma(2n+1,1)) ===
+  5a. Exact 2p (n=2, l=1): F^2/F^0 = 15/31, R/F0 = 3/31 = 0.096774, 1 - 2R/F0 = 25/31 = 0.806452 (note: 3P pair energy is 28/31)
+      circ n= 2 (l= 1): R/F0 = 0.096774, 1 - 2R/F0 = +0.806452 (EXACT fmpq->arb)
+      circ n= 3 (l= 2): R/F0 = 0.124590, 1 - 2R/F0 = +0.750820 (EXACT fmpq->arb)
+      circ n= 5 (l= 4): R/F0 = 0.153039, 1 - 2R/F0 = +0.693922 (EXACT fmpq->arb)
+      circ n= 8 (l= 7): R/F0 = 0.177960, 1 - 2R/F0 = +0.644079 (EXACT fmpq->arb)
+      circ n=12 (l=11): R/F0 = 0.199944, 1 - 2R/F0 = +0.600113 (EXACT fmpq->arb)
+      circ n=20 (l=19): R/F0 = 0.228902, 1 - 2R/F0 = +0.542195 (EXACT fmpq->arb)
+      circ n=30 (l=29): R/F0 = 0.253013, 1 - 2R/F0 = +0.493973 (EXACT fmpq->arb)
+      circ n=50 (l=49): R/F0 = 0.284776, 1 - 2R/F0 = +0.430447 (EXACT fmpq->arb)
+
+=== [6] Negative Controls (15/15 must reject falsified claims) ===
+  NC1  PASS: l=9 trivial bound rejected (1 - sum_alpha = -0.002793 < 0)
+  NC2  PASS: falsified n^2 F^0 >= 0.60 rejected (Kepler = 0.594715 < 0.60)
+  NC3  PASS: falsified E_l(2)/F^0 >= 0.85 rejected (2p 3P = 4/5 = 0.80 < 0.85)
+  NC4  PASS: perturbed unimodality poly g(e,-y)-1 rejected (B(3,8) = -1 < 0)
+  NC5  PASS: wrong Langer shift rejected (nonzero ODE residual)
+  NC6  PASS: falsified 'E_tilde(m) <= R' rejected (bare S^2 l=2 m=2: 19/49 > 2/7)
+  NC7  PASS: reversed ratio d/de[(1+e a)/(1+e b)] for a>b rejected (+1 > 0)
+  NC8  PASS: fin() NaN guard rejected arb('nan')
+  NC9  PASS: shifted circular Beta formula rejected on 2p (mismatch vs 15/31)
+  NC10 PASS: naive c_half=1.17 rejected at l=9, j=9 (actual alpha*pi*(j+1/4) = 3.887 > 1.17)
+  NC11 PASS: fake stronger small-x bound 1/4 <= 2/pi^2 rejected (2/pi^2 = 0.2026 < 0.25)
+  NC12 PASS: BE factor-of-1 (not 0.5) & 2p exact 25/31 (not 28/31) verified
+  NC13 PASS: endpoint-shifted log integral rejected vs midpoint 2*H(d/2)
+  NC14 PASS: v1 gam2_hi=e*sqrt(eps/7) rejected at mu=0.97 (0.0919 < 1/sqrt(5)=0.4472)
+  NC15 PASS: non-Schur PQG combination rejected (Q_{13,13} = -1/14 < 0)
+
+Elapsed: 39.3s
+SUBSHELLCONV PASS: D_l^{true}(m) >= c_l*F^0(n,l) proved ALL n>=1, l=0..8 (c_8>=0.03276, l=1: 3/5, l=2: 3/7); D_l^{true}(m) >= 0.2075*F^0(n,l) proved ALL n>=10^9, 9<=l<=0.95*n-0.5 (incl. n->inf); D_l^{true}(m) >= 0.1012*F^0(n,l) proved ALL n>=10^10, 9<=l<=0.97*n-0.5 (incl. n->inf); n^2*F^0(n,l) >= 16/27 proved ALL n,l; D_l^{PQG}(m) >= E_l(2) >= 4/5*F^0 (l=1..12) proved; exact circular l=n-1 verified n=2..50; 15/15 negative controls passed

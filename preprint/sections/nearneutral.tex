@@ -1,0 +1,42 @@
+\section{Near-Neutral 3D Non-Spherical HF Regularity and Correlation Bounds}\label{sec:nearneutral}
+
+Closing the gap between the high-charge threshold $Z \ge 266.251\, N^{4/3}$ and neutrality $N = Z$ requires controlling correlation for arbitrary three-dimensional non-spherical GHF/UHF minimizers where bulk correlation scales as $-\Theta(Z\ln Z)$ against an $O(1)$ convexity signal $D^{\mathrm{HF}}(N, Z)$. We establish five verified building blocks (\nolinkurl{scripts/near_neutral_hf/}, all zero-float \texttt{120--140-dps flint.arb}) while isolating the remaining full-$N$ correlation cancellation barrier (Open Problem~3).
+
+\subsection{3D Non-Spherical HF Density Ceiling, Perthame--Vega Morrey, and Multi-Scale $\ell^2$}
+
+Working with Solovej's Hartree--Fock theory~\cite{solovej2003} and the Hundertmark--Laptev--Weidl Lieb--Thirring constant~\cite{hlw2000} $K_{\mathrm{LT}} = 2^{-2/3} K_{\mathrm{cl}} = 1.808764$ on $L^2(\R^3; \C^2)$, \nolinkurl{scripts/near_neutral_hf/check_perthame_vega_multiscale.py} (\texttt{0.17s}, 37 negative controls) certifies three theorems for arbitrary $0 \le \gamma_{N,Z} \le I$ with $0 \le q = Z - N \le C_0^{\mathrm{cat}}$ and $Z \ge Z_0(C_0^{\mathrm{cat}})$:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+\item \emph{Pointwise density ceiling, constant-$3$ Poisson gradient, and local exchange domination.} Local core $L^{5/3}$ bootstrapping on $[Z^{-1}, b_Z]$ ($b_Z = Z^{-1/3}$) yields $\int_{B(0,r)} (\rho^{\mathrm{HF}})^{5/3} \le C Z^{5/2} r^{1/2}$. The exact differential inequality $-\Delta \rho^{\mathrm{HF}} \le 4(\Phi^{\mathrm{HF}} + W_{\mathrm{ex}})\rho^{\mathrm{HF}}$ together with a spherical Bessel $j_0$ mean-value inequality and dyadic reverse-H\"older gives
+\[
+\rho^{\mathrm{HF}}(x) \le C_\rho |x|^{-6} \quad (|x| \in [b_Z/2, 2r_0(q)]), \qquad \rho^{\mathrm{HF}}(x) \le C_\rho \left(\frac{Z}{|x|}\right)^{3/2} \quad (|x| \in [64 Z^{-1}, b_Z/2]).
+\]
+Elliptic $W^{2,p}_{\mathrm{loc}} \hookrightarrow C^{1,\alpha}_{\mathrm{loc}}$ regularity with exact Poisson/Green optimization gives $|\nabla u(x_0)| \le 3\|u\|_\infty^{1/2}\|\Delta u\|_\infty^{1/2} + \frac{3}{\rho}\|u\|_\infty$ (zero logarithm), controlling $|\nabla(\phi^{\mathrm{HF}} - \phi^{\mathrm{TF}})|$ on both mantle and core. Combining this ceiling with Fefferman--de~la~Llave gives the unconditional local exchange domination $0 \preceq K_{\gamma_N} \preceq V_{\mathrm{ex}}(x) \le C_{\mathrm{univ}}((\Phi^{\mathrm{HF}}(x))^{1/2} + 1)$ everywhere in $\R^3$.
+\item \emph{Five-line 3D Perthame--Vega Morrey bound.} Applying the $C^2$ radial Perthame--Vega multiplier~\cite{perthamevega1999} $\varphi(r) = r^2/(2R)$ ($r \le R$), $\tfrac32 r - \tfrac32 R + R^2/(2r)$ ($r > R$) to rescaled shell equations on $[2048 Z^{-1}, r_0(q)]$ yields
+\[
+\sup_{z_0 \in A_1,\; R \le 1/16} \frac{1}{R}\int_{B(z_0, R)} |w_j(z)|^2\,dz \le C\Bigl(\|w_j\|_{L^2(A_1''')}^2 + (h_j^{-1}\|f_j^{\mathrm{far}}\|_2)^2\Bigr),
+\]
+producing global $\|J_h\|_\infty \le C(C_0^{\mathrm{cat}})\, Z^{1/6}\ln Z$ (improving Smith's $C^{1,1}$ spectral cluster bound $Z^{53/186}$~\cite{smith2006} by $Z^{11/93}$) and core self-repulsion $J_{hh}(B_c^2) \le C(C_0^{\mathrm{cat}})\ln Z$. A 1D Fresnel scarred-tube example ($L = b_Z, w = (b_Z/(2Z))^{1/2}, m = Z^{-1/6}$) attains $J_h(0)/(Z^{1/6}\ln Z) = 0.7001$ and $J_{hh}^{\mathrm{lb}}/\ln Z = 0.5367$ at $Z = 10^9$, showing this single $\ln Z$ is diffraction-sharp for pure Morrey bounds.
+\item \emph{Multi-scale $\ell^2$ virial bound.} Applying an exterior-dilation vector field $X(x) = \sum_{k=0}^K c_k R_k^{7/2}\eta(|x|/R_k)\,x$ ($c_k \ge 0$, $\|c\|_2 = 1$) starting at $R_0 = 2700 Z^{-1/3}$ yields $\sum_{k=0}^K m_{\phi_h}(B_{R_k})^2/R_k \le C(C_0^{\mathrm{cat}})$, bounding all off-diagonal mantle interactions by a Schur Toeplitz norm $2 + \sqrt{2}$ and giving total $J_{hh}(N, Z) \le C(C_0^{\mathrm{cat}})\ln Z$ unconditionally in 3D non-spherical HF.
+\end{enumerate}
+
+\subsection{Dyadic Core Coercivity, Virtual-Sector Splits, Schur Bounds, and Doubles Resolvent}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Dyadic energy-shell core coercivity (\nolinkurl{scripts/near_neutral_hf/check_dyadic_p47b.py}).} Decomposing $Q = \mathbf{1}_{[\varepsilon_h,\infty)}(F)$ into finite-cutoff dyadic energy shells $Q_0, Q_1, \dots, Q_K, Q_{\mathrm{hi}}$ with operator Cauchy--Schwarz at $\theta = 1/2$ upgrades the core-coercivity threshold for $Q(F - \varepsilon_h + \delta - 2 J_h \mathbf{1}_{B_b})Q \succ 0$ from $o(Z^{1/9}\delta^{2/3})$ to
+\[
+\|J_h\|_\infty < \frac{2 - \sqrt{2}}{8 C_{\mathrm{dyad}}}\, Z^{1/6}\bigl(\delta^{-1/2} + C_0(q)^{1/2}\delta^{-1}\bigr)^{-1},
+\]
+eliminating the entire $Z^{+1/18}$ exponent deficit against the outer capacitance scale $J_h^{\mathrm{out}} = O(Z^{1/6})$ at $\delta = \Theta(1)$ (26 negative controls).
+\item \emph{Negative-gap-free spectral split, outer-region Lieb--Thirring, and strong-cation virtual closure (\nolinkurl{scripts/near_neutral_hf/check_o2_outer_o7_o5.py}).} Cutting at $E_{\mathrm{cut}} = -\mu := -\tfrac14 I_1^{\mathrm{HF}}(N, Z) \le -\tfrac14 c_0$ gives $\dim Q_< \le C(C_0^{\mathrm{cat}})$ via a three-region weighted Fefferman--de~la~Llave + Lieb--Oxford bound and bounds the outer-region negative eigenvalue count $N_-(Q_\ge(F_{\mathrm{full}} + 2\mu - 4 J_h \mathbf{1}_{|x|>R_1})Q_\ge) \le C(C_0^{\mathrm{cat}})$ via the exact universal $L^{5/2}$ Minkowski inequality $\int (c J_h - \kappa)_+^{5/2}\,dx \le \tfrac{5\pi^2 c^3}{4\sqrt{\kappa}}$ ($80\pi^2/\sqrt{\kappa}$ for $c = 4$). For strong cations $q \ge C Z^{0.25011}(\ln Z)^{1.50064}$, global virtual-sector $Q_\ge$ closure holds directly (36 negative controls).
+\item \emph{Three-block $(P, M, H)$ scale-invariant Schur theorem and Kato--Coulomb pair bound (\nolinkurl{scripts/near_neutral_hf/check_3block_pmh_schur.py}, \nolinkurl{check_kato_coulomb_sigma_s.py}).} For non-commuting valence/core Hamiltonians, a scale-invariant three-block $(P, M, H)$ Schur decomposition with Woodbury--Bazley--Fox resolvent closure handles arbitrary $J_{hh} \in [10^{-18}, 1]$ with zero basis truncation (18 negative controls), while a $2\times$-sharper Kato--Coulomb pair form bound $1/(2\sqrt{\mu})$ proves pentadiagonal correlation control $\sigma_S(Z, N) = O(N/Z) < 1$ on $L^2(\R^{3N})$ ($Z^* = 39$ for $N=2$ through $Z^* = 1131$ for $N=10$; 12 negative controls).
+\item \emph{Three-line Coulomb-dominated two-electron doubles resolvent (\nolinkurl{scripts/near_neutral_hf/check_coulomb_resolvent.py}).} Keeping $+r_{12}^{-1}$ inside the excited two-electron Hamiltonian $H_{22} - E^{\mathrm{HF}} = A_0(1) + A_0(2) + r_{12}^{-1}$ proves on any closed $\mathcal{S} \le Q \otimes Q$ with $A_0(1) + A_0(2) \ge D > 0$ that
+\[
+E_{\mathrm{corr}}(\mathcal{S}) \le \iint \frac{|\Phi(x_1, x_2)|^2}{r_{12}(1 + D r_{12})}\,dx_1\,dx_2 \le J_{\mathrm{pair}} - \frac{D}{1 + D\langle r_{12}\rangle} < J_{\mathrm{pair}},
+\]
+closing the two-electron doubles block unconditionally even on adversarial core spikes at $Z = 10^{12}$ (22 negative controls).
+\item \emph{Exact 3D Thomas--Fermi screened Fresnel-tube saturation and Sonin--P\'olya core exclusion.} In Fourier space, replacing the bare Coulomb response $4\pi/k^2$ by the 3D Thomas--Fermi screened response $4\pi/(k^2 + k_{\mathrm{TF}}^2)$ cuts off the UV $\ln Z$ divergence of Fresnel-tube core relaxation at $k_{\mathrm{TF}} \sim 1/L$: $E_{\mathrm{rel}}^{\mathrm{TF}}$ saturates at $0.875$--$1.222\text{ Ha} = O(1)$ across $Z = 10^3,\dots,10^8$ despite $J_{hh} = \Theta(\ln Z)$, reducing fixed-$q$ core relaxation to an $O(1)$ screened bound conditional on $m(B_b)^2 / b_Z \le c_* \ll 1$. Separately, an atomic Sonin--P\'olya and Liouville--Green analysis shows that the exact Thomas--Fermi mantle $a^2/(2r^4)$ has zero WKB error potential $q \equiv 0$ identically, bounding inner-core spikes $J_h^{\mathrm{in}}(0) \le C_0 E_{\mathrm{LG}} Z^{-2/3} \to 0$.
+\end{itemize}
+
+\paragraph{What remains open.}
+None of the results above lifts from a frozen-core two-electron sector to full $N$-electron neutral and near-neutral states ($N \in [c Z^{3/4}, Z]$), where core-valence correlation must cancel at $O(1)$ precision across $N - 1, N, N + 1$ (Open Problem~3).

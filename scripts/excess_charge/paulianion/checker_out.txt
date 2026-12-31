@@ -1,0 +1,53 @@
+Step 00: AST audit (0 float literals, 0 float() outside main(), 10 allowed imports incl. flint) PASS
+Step 0a: exact Machin proof pi < 3.14159268, pi^2 < 987/100 PASS
+Step 0b: exact Jensen-Thomson I_h table (h=2..70, I_h^2 <= h(h-1)^3/8) PASS
+Step 0c: exact zero-double-count TSTAR_eff[i] = (1-eta)*i/2 PASS
+Step 1: 23/23 exact KM_10 2-group theorems (4 KAC-2D flint.arb, 921+1707 2D Bernstein boxes, 3094 flint.arb boxes, 58373 Sturm cells) PASS
+   Z=15, N=20 (=> N_c<=19) [7 terms]: a_out=15.0306 (+0.0306), l_max=2, cells=1306, eps=+1.7192
+   Z=19, N=25 (=> N_c<=24) [8 terms]: a_out=19.0352 (+0.0352), l_max=2, cells=1870, eps=+12.8965
+   Z=23, N=30 (=> N_c<=29) [8 terms]: a_out=23.0642 (+0.0642), l_max=3, cells=2110, eps=+28.4074
+   Z=24, N=31 (=> N_c<=30) [7 terms]: a_out=24.0466 (+0.0466), l_max=3, cells=1857, eps=+12.1870
+   Z=27, N=35 (=> N_c<=34) [8 terms]: a_out=27.1499 (+0.1499), l_max=3, cells=2034, eps=+48.0401
+   Z=28, N=36 (=> N_c<=35) [8 terms]: a_out=28.0490 (+0.0490), l_max=3, cells=2319, eps=+32.8738
+   Z=31, N=40 (=> N_c<=39) [9 terms]: a_out=31.2407 (+0.2407), l_max=3, cells=2006, eps=+65.3240
+   Z=32, N=41 (=> N_c<=40) [8 terms]: a_out=32.1168 (+0.1168), l_max=3, cells=2350, eps=+57.2284
+   Z=33, N=42 (=> N_c<=41) [7 terms]: a_out=33.0670 (+0.0670), l_max=3, cells=2920, eps=+32.1132
+   Z=35, N=45 (=> N_c<=44) [8 terms]: a_out=35.1281 (+0.1281), l_max=3, cells=2470, eps=+65.1656 KAC2D(th=1/5,C_ang=+7.239)
+   Z=36, N=46 (=> N_c<=45) [9 terms]: a_out=36.2072 (+0.2072), l_max=3, cells=2269, eps=+76.2554
+   Z=37, N=47 (=> N_c<=46) [9 terms]: a_out=37.0799 (+0.0799), l_max=3, cells=2707, eps=+60.4159
+   Z=39, N=50 (=> N_c<=49) [9 terms]: a_out=39.2126 (+0.2126), l_max=3, cells=2378, eps=+84.5230 KAC2D(th=1/5,C_ang=+9.327)
+   Z=40, N=51 (=> N_c<=50) [9 terms]: a_out=40.2973 (+0.2973), l_max=3, cells=2388, eps=+100.2290
+   Z=41, N=52 (=> N_c<=51) [9 terms]: a_out=41.1475 (+0.1475), l_max=3, cells=2890, eps=+87.8525
+   Z=42, N=53 (=> N_c<=52) [7 terms]: a_out=42.1226 (+0.1226), l_max=3, cells=2921, eps=+59.9018
+   Z=44, N=56 (=> N_c<=55) [8 terms]: a_out=44.1023 (+0.1023), l_max=3, cells=2911, eps=+89.1848 KAC2D(th=1/5,C_ang=+10.619)
+   Z=45, N=57 (=> N_c<=56) [9 terms]: a_out=45.2174 (+0.2174), l_max=3, cells=2762, eps=+109.9087
+   Z=46, N=58 (=> N_c<=57) [9 terms]: a_out=46.0874 (+0.0874), l_max=3, cells=3256, eps=+93.7816
+   Z=47, N=59 (=> N_c<=58) [8 terms]: a_out=47.0334 (+0.0334), l_max=3, cells=3963, eps=+52.3839
+   Z=48, N=61 (=> N_c<=60) [8 terms]: a_out=48.1759 (+0.1759), l_max=3, cells=2769, eps=+111.5414 KAC2D(th=1/5,C_ang=+12.781)
+   Z=49, N=62 (=> N_c<=61) [9 terms]: a_out=49.3126 (+0.3126), l_max=3, cells=2755, eps=+136.3374
+   Z=50, N=63 (=> N_c<=62) [9 terms]: a_out=50.1553 (+0.1553), l_max=3, cells=3162, eps=+119.5726
+Step 2: Standalone 1-body tails for all 23 Z (3 anchors/95 boxes, 47040 Sturm cells) PASS
+Step 3: Induction (M=N + M>=N+1) gives N_c(Z) <= N-1 for all 23/23 Z PASS
+Step 4: Adversarial negative controls:
+  REJECTED NC1  Z=15 pair A_oo +1/50 (AssertionError)
+  REJECTED NC2  Z=19 pair D_io +1/20 (AssertionError)
+  REJECTED NC3  Z=24 pair B_km negated (AssertionError)
+  REJECTED NC4  Z=15 ne Slater U0-1/10 (AssertionError)
+  REJECTED NC5  Z=23 ext gap d2+1/2 (AssertionError)
+  REJECTED NC6  Z=15 1D DP c0+1 (AssertionError)
+  REJECTED NC7  Z=32 h_vals[5]+1/2 (AssertionError)
+  REJECTED NC8  Z=15 l_max=1 too small (AssertionError)
+  REJECTED NC9  Z=19 Sturm y[1]*11/10 (AssertionError)
+  REJECTED NC10 Z=27 Sturm max_neg-1 (AssertionError)
+  REJECTED NC11 Z=33 Sturm tail R_max=1 (AssertionError)
+  REJECTED NC12 Z=15 tail U_triv-1/10 (AssertionError)
+  REJECTED NC13 Z=47 theorem missing (AssertionError)
+  REJECTED NC14 Z=15 dp_grid[0] > b1 (AssertionError)
+  REJECTED NC15 Z=35 KAC-2D c_oo +1/200 (AssertionError)
+  REJECTED NC16 Z=39 KAC-2D c_io +1/200 (AssertionError)
+  REJECTED NC17 Z=35 KAC-2D w_slab delta+1/200 (AssertionError)
+  REJECTED NC18 Z=44 KAC-2D S_max=1 too small (AssertionError)
+  REJECTED NC19 Z=48 KAC-2D theta mismatch (AssertionError)
+Negative controls: 19/19 REJECTED as expected PASS
+Total verify time: 134.07s | peak RSS: 76.1 MB (0 Python floats in proof path!)
+PAULIANION PASS: 23/23 new exact-rational/arb N_c(Z) records (Z=15..50, 4 KAC-2D Barta-on-S^2, 0 Python floats, 19/19 neg controls rejected)

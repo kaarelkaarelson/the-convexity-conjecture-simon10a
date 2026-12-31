@@ -1,0 +1,39 @@
+Step 0a: exact Machin proof pi < 3.14159268, pi^2 < 987/100 PASS
+Step 0b: exact Jensen-Thomson I_h table (h=2..40, I_h^2 <= h(h-1)^3/8) PASS
+Step 0c: exact trivial TSTAR_TRIV[i] = i/2 (1/|x_i-x_j| >= 1/(2 q_j)) PASS
+Step 1: 7/7 exact 2-group theorems (421 2D Bernstein boxes, 9590 Sturm cells) PASS
+   Z= 9, N=13 [be, 3 terms]: E_sl<=-87.85955<=-87.850, a_in=6.9966, a_out=9.0766 (+0.0766), D_io=0.1240, boxes=(23, 23, 13), d1=23.058, d2=9.306, c0=-18.177, l_max=2, cells=979, eps=+4.9450
+   Z=10, N=14 [ne, 4 terms]: E_sl<=-127.36404<=-127.350, a_in=4.4943, a_out=10.0543 (+0.0543), D_io=0.2950, boxes=(27, 27, 13), d1=34.695, d2=9.739, c0=-45.673, l_max=2, cells=1069, eps=+1.4830
+   Z=13, N=18 [ne, 3 terms]: E_sl<=-238.75576<=-238.750, a_in=9.0008, a_out=13.1508 (+0.1507), D_io=0.1660, boxes=(23, 23, 9), d1=60.562, d2=13.151, c0=+51.904, l_max=2, cells=932, eps=+12.2605
+   Z=14, N=19 [ne, 4 terms]: E_sl<=-283.91435<=-283.900, a_in=8.7991, a_out=14.0291 (+0.0291), D_io=0.2050, boxes=(23, 23, 17), d1=68.767, d2=15.924, c0=-109.072, l_max=2, cells=1386, eps=+7.0970
+   Z=18, N=24 [ne, 4 terms]: E_sl<=-504.62742<=-504.620, a_in=12.9988, a_out=18.0428 (+0.0428), D_io=0.1560, boxes=(23, 23, 19), d1=94.480, d2=7.431, c0=-193.159, l_max=2, cells=1517, eps=+15.9462
+   Z=22, N=29 [ne, 3 terms]: E_sl<=-789.41511<=-789.410, a_in=17.3134, a_out=22.0354 (+0.0354), D_io=0.1180, boxes=(25, 25, 9), d1=173.119, d2=67.731, c0=-289.610, l_max=2, cells=1688, eps=+19.4741
+   Z=26, N=34 [ne, 3 terms]: E_sl<=-1138.24290<=-1138.230, a_in=21.4774, a_out=26.0774 (+0.0774), D_io=0.1000, boxes=(21, 21, 11), d1=296.294, d2=134.267, c0=-297.229, l_max=3, cells=2019, eps=+39.7523
+Step 2: Standalone 1-body tails for all 7 Z (3 anchors/99 boxes, 6529 Sturm cells) PASS
+   Z= 9: M >= 14 covered (eps=+15.655) + M=13 => N_c( 9) <= 12
+   Z=10: M >= 15 covered (eps=+15.738) + M=14 => N_c(10) <= 13
+   Z=13: M >= 19 covered (eps=+22.011) + M=18 => N_c(13) <= 17
+   Z=14: M >= 20 covered (eps=+23.775) + M=19 => N_c(14) <= 18
+   Z=18: M >= 25 covered (eps=+32.856) + M=24 => N_c(18) <= 23
+   Z=22: M >= 30 covered (eps=+51.341) + M=29 => N_c(22) <= 28
+   Z=26: M >= 35 covered (eps=+65.670) + M=34 => N_c(26) <= 33
+Step 3: Induction (M=N + M>=N+1) gives N_c(Z) <= N-1 for all 7/7 Z PASS
+Step 4: Adversarial negative controls:
+  REJECTED NC1  Z=9  pair A_oo +1/50 (AssertionError)
+  REJECTED NC2  Z=10 pair D_io +1/20 (AssertionError)
+  REJECTED NC3  Z=10 pair B_km negated (AssertionError)
+  REJECTED NC4  Z=9  be Slater U0-1/10 (AssertionError)
+  REJECTED NC5  Z=10 ne Slater U0-1/10 (AssertionError)
+  REJECTED NC6  Z=13 ext gap d2+1/2 (AssertionError)
+  REJECTED NC7  Z=9  1D DP c0+1 (AssertionError)
+  REJECTED NC8  Z=18 h_vals[5]+1/2 (AssertionError)
+  REJECTED NC9  Z=9  l_max=1 too small (AssertionError)
+  REJECTED NC10 Z=10 Sturm y[1]*11/10 (AssertionError)
+  REJECTED NC11 Z=13 Sturm max_neg-1 (AssertionError)
+  REJECTED NC12 Z=18 Sturm tail R_max=1 (AssertionError)
+  REJECTED NC13 Z=9  tail U_triv-1/10 (AssertionError)
+  REJECTED NC14 Z=14 theorem missing (AssertionError)
+  REJECTED NC15 Z=9  dp_grid[0] > b1 (AssertionError)
+Negative controls: 15/15 REJECTED as expected PASS
+Total verify time: 41.67s (ZERO floating-point arithmetic in any check!)
+ANION2 PASS: 7/7 new exact-rational N_c(Z) records beating R9 WEAKMONO/Nam/HPS/Lieb (0 floats, 15/15 neg controls rejected)

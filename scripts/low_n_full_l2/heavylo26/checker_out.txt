@@ -1,0 +1,103 @@
+=== R11-HEAVYLO26 ZERO-FLOAT 65-DPS flint.arb FULL MANY-BODY QM CHECKER ===
+AST zero-float proof-path audit: PASS (0 float literals, 0 float() calls, 0 numpy/scipy imports)
+Palsson (Dec 2026, arXiv:2612.12980 Thm 1) C_0 = 1.450792758615 < 14508/10000: PASS
+Sharp (c_P=1, c_Q=20/9, C_2=1) Pointwise Lemma symbolic Fraction proof: PASS (poly=['20/9', '-8/3', '0', '8/3', '-20/9', '0', '1', '-40/81'])
+
+=== THEOREM 2: ALL CLOSED SHELLS n0 >= 1 TO INFINITY (Palsson 1.4508 + Sharp Lemma) ===
+  Theorem 2 sharp tail n0=1 (N= 2): ALL real Z >= 33 PASS (D >= +14.64 Ha)
+  Theorem 2 sharp tail n0=2 (N=10): ALL real Z >= 386 PASS (D >= +16.73 Ha)
+  Theorem 2 sharp tail n0=3 (N=28): ALL real Z >= 2039 PASS (D >= +53.98 Ha)
+  Theorem 2 sharp tail n0=4 (N=60): ALL real Z >= 7276 PASS (D >= +110.71 Ha)
+  Theorem 2 (LLS 2022 C_LO=1.5765 + sharp lemma) n0=2 (N=10): ALL real Z >= 403 PASS (D >= +12.07 Ha)
+  Theorem 2 ALL n0 >= 1 to infinity: Z >= 39 * n0^5 * sqrt(1 + ln(n0)) PASS (n0>=101 margin/n0^-3 >= +0.8557) [1.59s]
+
+--- Theorem 1 (1A): N=10 FULL MANY-BODY QM (13 intervals, Palsson 2026 C_LO=1.4508 + sharp lemma) ---
+  [ 1/13] Z in [ 55.00,  55.12]: PASS | th-=0.1455 | env=(R_env=240, boxes=5120) | D_exact >= +0.11 Ha [160.87s]
+  [ 2/13] Z in [ 55.12,  55.30]: PASS | th-=0.1451 | env=(R_env=240, boxes=5104) | D_exact >= +0.18 Ha [11.69s]
+  [ 3/13] Z in [ 55.30,  55.60]: PASS | th-=0.1447 | env=(R_env=240, boxes=5130) | D_exact >= +0.70 Ha [12.17s]
+  [ 4/13] Z in [ 55.60,  56.00]: PASS | th-=0.1444 | env=(R_env=240, boxes=5188) | D_exact >= +1.42 Ha [12.40s]
+  [ 5/13] Z in [ 56.00,  56.80]: PASS | th-=0.1435 | env=(R_env=240, boxes=5140) | D_exact >= +1.15 Ha [8.78s]
+  [ 6/13] Z in [ 56.80,  58.00]: PASS | th-=0.1413 | env=(R_env=240, boxes=5150) | D_exact >= +3.71 Ha [8.67s]
+  [ 7/13] Z in [ 58.00,  62.00]: PASS | th-=0.1398 | env=(R_env=240, boxes=5366) | D_exact >= +4.89 Ha [8.38s]
+  [ 8/13] Z in [ 62.00,  70.00]: PASS | th-=0.1327 | env=(R_env=240, boxes=2820) | D_exact >= +16.55 Ha [6.59s]
+  [ 9/13] Z in [ 70.00,  86.00]: PASS | th-=0.1169 | env=(R_env=240, boxes=3104) | D_exact >= +49.45 Ha [6.07s]
+  [10/13] Z in [ 86.00, 115.00]: PASS | th-=0.0936 | env=(R_env=362, boxes=3751) | D_exact >= +142.05 Ha [6.27s]
+  [11/13] Z in [115.00, 170.00]: PASS | th-=0.0678 | env=(R_env=362, boxes=3969) | D_exact >= +403.26 Ha [6.16s]
+  [12/13] Z in [170.00, 265.00]: PASS | th-=0.0441 | env=(R_env=362, boxes=4181) | D_exact >= +1219.75 Ha [6.22s]
+  [13/13] Z in [265.00, 420.00]: PASS | th-=0.0274 | env=(R_env=362, boxes=4317) | D_exact >= +3601.97 Ha [6.37s]
+  STITCH PASS N=10: [55, 420] U [386, +inf) = ALL REAL Z >= 55!
+
+--- Theorem 1 (1B): N=28 FULL MANY-BODY QM (10 intervals, Palsson 2026 C_LO=1.4508 + sharp lemma) ---
+  [ 1/10] Z in [290.00, 291.00]: PASS | th-=0.0524 | env=(R_env=420, boxes=5370) | D_exact >= +3.05 Ha [24.80s]
+  [ 2/10] Z in [291.00, 293.00]: PASS | th-=0.0523 | env=(R_env=420, boxes=5256) | D_exact >= +8.18 Ha [29.79s]
+  [ 3/10] Z in [293.00, 298.00]: PASS | th-=0.0520 | env=(R_env=420, boxes=5446) | D_exact >= +17.38 Ha [23.94s]
+  [ 4/10] Z in [298.00, 310.00]: PASS | th-=0.0512 | env=(R_env=420, boxes=5446) | D_exact >= +25.12 Ha [20.09s]
+  [ 5/10] Z in [310.00, 345.00]: PASS | th-=0.0509 | env=(R_env=420, boxes=8958) | D_exact >= +28.93 Ha [20.16s]
+  [ 6/10] Z in [345.00, 415.00]: PASS | th-=0.0455 | env=(R_env=420, boxes=8518) | D_exact >= +285.20 Ha [20.01s]
+  [ 7/10] Z in [415.00, 545.00]: PASS | th-=0.0374 | env=(R_env=420, boxes=8168) | D_exact >= +967.22 Ha [19.92s]
+  [ 8/10] Z in [545.00, 800.00]: PASS | th-=0.0279 | env=(R_env=420, boxes=7912) | D_exact >= +2854.77 Ha [20.25s]
+  [ 9/10] Z in [800.00, 1260.00]: PASS | th-=0.0185 | env=(R_env=420, boxes=7754) | D_exact >= +8941.84 Ha [20.26s]
+  [10/10] Z in [1260.00, 2120.00]: PASS | th-=0.0115 | env=(R_env=420, boxes=7594) | D_exact >= +27704.49 Ha [20.24s]
+  STITCH PASS N=28: [290, 2120] U [2039, +inf) = ALL REAL Z >= 290!
+
+--- Theorem 1 (1B): N=60 FULL MANY-BODY QM (8 intervals, Palsson 2026 C_LO=1.4508 + sharp lemma) ---
+  [ 1/8] Z in [1020.00, 1060.00]: PASS | th-=0.0243 | env=(R_env=866, boxes=15393) | D_exact >= +1.33 Ha [49.11s]
+  [ 2/8] Z in [1060.00, 1160.00]: PASS | th-=0.0235 | env=(R_env=866, boxes=15379) | D_exact >= +104.76 Ha [44.15s]
+  [ 3/8] Z in [1160.00, 1350.00]: PASS | th-=0.0220 | env=(R_env=420, boxes=9908) | D_exact >= +939.08 Ha [42.61s]
+  [ 4/8] Z in [1350.00, 1700.00]: PASS | th-=0.0188 | env=(R_env=420, boxes=9856) | D_exact >= +3634.49 Ha [42.96s]
+  [ 5/8] Z in [1700.00, 2350.00]: PASS | th-=0.0148 | env=(R_env=420, boxes=9746) | D_exact >= +10710.46 Ha [42.75s]
+  [ 6/8] Z in [2350.00, 3500.00]: PASS | th-=0.0105 | env=(R_env=420, boxes=9596) | D_exact >= +31096.46 Ha [45.54s]
+  [ 7/8] Z in [3500.00, 5100.00]: PASS | th-=0.0069 | env=(R_env=420, boxes=9514) | D_exact >= +90195.36 Ha [43.91s]
+  [ 8/8] Z in [5100.00, 7350.00]: PASS | th-=0.0047 | env=(R_env=420, boxes=9436) | D_exact >= +220217.21 Ha [38.99s]
+  STITCH PASS N=60: [1020, 7350] U [7276, +inf) = ALL REAL Z >= 1020!
+
+--- Corollary 1A-LLS: N=10 FULL MANY-BODY QM (10 intervals, LLS 2022 C_LO=1.5765 + sharp lemma) ---
+  [ 1/10] Z in [ 64.00,  64.15]: PASS | th-=0.1330 | D_exact >= +0.60 Ha [6.60s]
+  [ 2/10] Z in [ 64.15,  64.40]: PASS | th-=0.1327 | D_exact >= +1.12 Ha [6.65s]
+  [ 3/10] Z in [ 64.40,  65.00]: PASS | th-=0.1323 | D_exact >= +1.77 Ha [6.61s]
+  [ 4/10] Z in [ 65.00,  67.00]: PASS | th-=0.1315 | D_exact >= +2.73 Ha [6.62s]
+  [ 5/10] Z in [ 67.00,  72.00]: PASS | th-=0.1301 | D_exact >= +6.95 Ha [6.43s]
+  [ 6/10] Z in [ 72.00,  84.00]: PASS | th-=0.1217 | D_exact >= +24.59 Ha [6.30s]
+  [ 7/10] Z in [ 84.00, 110.00]: PASS | th-=0.1043 | D_exact >= +82.33 Ha [6.23s]
+  [ 8/10] Z in [110.00, 160.00]: PASS | th-=0.0774 | D_exact >= +288.39 Ha [5.94s]
+  [ 9/10] Z in [160.00, 250.00]: PASS | th-=0.0513 | D_exact >= +949.02 Ha [5.95s]
+  [10/10] Z in [250.00, 460.00]: PASS | th-=0.0319 | D_exact >= +2975.57 Ha [5.97s]
+  STITCH PASS N=10 (LLS 2022): [64, 460] U [403, +inf) = ALL REAL Z >= 64!
+
+=== ADVERSARIAL NEGATIVE CONTROLS (15/15 MUST PASS) ===
+  NC1 (inflated eps_Np1 +0.05): rejected=True (non-positive min_shift=[-0.007136214400000000000000000000000000000000000000000000000000000000 +/- 1.85e-67])
+  NC2 (deflated eps_N -0.05): rejected=True (P eps_N check l=0)
+  NC3 (0.5x MQ0_cert): rejected=True (MQ0 infinite tail l_cut=2 failed)
+  NC4 (corrupted chi_j): rejected=True (eps_Np1 Step C Aronszajn-Weinstein failed l=0)
+  NC5 (10x inflated gamma): rejected=True (MQ0 Step B Sturm failed l=0: th/pi=999.00000000000000000000000000000000000000000000000000000000000000)
+  NC6 (corrupted g_hi below rho_0^(1/3)): rejected=True (envelope certification failed: g_hi violated at r=126643206009219322218649282002360779704383288536525707243/8796093022208000000000000000000000000000000000000000000)
+  NC7 (corrupted g_lo above rho_0^(1/3)): rejected=True (envelope certification failed: g_lo violated at r=120666882459087847501243710750217330289035553298235850484777299994473261/1801439850948198400000000000000000000000000000000000000000000000000000)
+  NC8 (inflated C_LO=3.0 at N=10 Z=56): rejected=True (eps_Np1 empty Sturm l=2 failed: th/pi=[1.4212028993985205081223948 +/- 3.83e-26])
+  NC9 (non-integrable 1/r Frullani singularity): caught=True
+  NC10 (indefinite matrix in arb Cholesky): rejected=True
+  NC11 (asymmetric matrix in arb Cholesky): rejected=True
+  NC12 (exact H Sturm E=-0.09 ok=True, E=-0.05 target<=2 rejected=True): PASS
+  NC13 (too-small C_LO=14507/10000 < C_0=1.4507927...): rejected=True
+  NC14 (sharp lemma c_Q=20/9 ok, deflated c_Q=2.20 rejected at s=1, t=1e-3): PASS
+  NC15 (Theorem 2 n0=2 at too-small Z=300 < 386): rejected=True
+
+Total time: 923.13s | Peak RSS: 581.4 MB
+HEAVYLO26 PASS: ZERO-FLOAT 65-dps flint.arb FULL MANY-BODY QM atomic convexity (Palsson 2026 C_LO=14508/10000 + Sharp c_P=1, c_Q=20/9, C_2=1 lemma, ZERO HF/2-RDM/quadrature): Thm 1A N=10 ALL real Z>=55 (46 real ions, +15 NEW vs R10, min D>+0.11 Ha; LLS-2022 C_LO=1.5765: ALL real Z>=64, 37 real ions), Thm 1B N=28 ALL real Z>=290 (min D>+3.05 Ha) & N=60 ALL real Z>=1020 (min D>+1.33 Ha), Thm 2 ALL n0>=1 to inf Z>=39*n0^5*sqrt(1+ln(n0)) (tails n0=1..4: 33/386/2039/7276); 15/15 NCs PASS; 923.13s; 581.4 MB RSS
+      922.99 real       912.92 user         3.79 sys
+           609632256  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               39633  page reclaims
+                  18  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               61055  involuntary context switches
+      16465359334334  instructions retired
+       3214167688157  cycles elapsed
+           584024832  peak memory footprint

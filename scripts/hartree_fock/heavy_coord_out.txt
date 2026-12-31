@@ -1,0 +1,30 @@
+[CHECK 1] Symbolic Slater integrals, V_2 complex-spinor max, Newton sum, HLS & n0=1 scaled-1s: PASS
+  E1_HF(9) = 11982943/1679616 = 7.13433487; max D_C(V_2) = 6317/62464 = 0.10113025
+  n0=1 scaled-1s root: Z > (20+5*sqrt(10))/24 = 1.49214118 < 3/2 (bare 1s: Z > 5/3)
+[CHECK 2] 50-dps arb Closed-Shell HF Convexity (n0=1..1000 + analytic all-n0): PASS
+  n0=1 (N=2): Z > 1.49214 (99 real ions Z=2..100 + Z=1 Lieb => 100/100!)
+  n0=2 (N=10): Z > 36.9893 (64 real ions Z=37..100; 14.9x sharper than 550.69!)
+  n0=   3: Z0_HLS=      282.18, Z0_elem=       326.52, Z0_anal=        547.72, speedup=  11.5x
+  n0=   4: Z0_HLS=      944.84, Z0_elem=      1156.91, Z0_anal=       1751.96, speedup=  13.3x
+  n0=   5: Z0_HLS=     2438.54, Z0_elem=      3104.95, Z0_anal=       4425.16, speedup=  15.4x
+  n0=  10: Z0_HLS=    50243.09, Z0_elem=     71915.04, Z0_anal=      86553.98, speedup=  26.2x
+  n0= 100: Z0_HLS=1657315272.22, Z0_elem=3512701833.17, Z0_anal= 2420955543.33, speedup= 201.7x
+  n0=1000: Z0_HLS=53286434482195.64, Z0_elem=166955276451720.59, Z0_anal=69901815657374.62, speedup=1942.6x
+[CHECK 3] 50-dps arb Theorem 2 (Concave-Core-Response HF + Full FCI, Stability Id, Gap-CS): PASS
+  HF : D_HF=0.799577 >= D_var=0.754093 >= U_V-0.5dW=0.713160 (U_V=0.794415, CoreDef=0.040322, stab_res<1.3e-46)
+  FCI: D_FCI=0.798596 >= D_MB_var=0.751469 (94.1% of FCI; CoreDef_MB=0.040412, eps-=0.000522, eps+=0.002013)
+  Gap-Weighted CS: lhs=1.362994 <= 2*G_tot=12.420613
+[NEGCTRL] Negative controls rejected: 12/12
+  - NC1_n0_1_bare_boundary_5_3: REJECTED (OK)
+  - NC2_n0_1_scaled_below_root: REJECTED (OK)
+  - NC3_n0_2_false_36p98: REJECTED (OK)
+  - NC4_false_V2_max_0p10: REJECTED (OK)
+  - NC5_gaussian_DC_fg_false: REJECTED (OK)
+  - NC6_drop_factor_2_Z0: REJECTED (OK)
+  - NC7_flip_Ex_sign_stab_id: REJECTED (OK)
+  - NC8_drop_CoreDefect: REJECTED (OK)
+  - NC9_drop_MB_entanglement: REJECTED (OK)
+  - NC10_tighten_gap_CS_10x: REJECTED (OK)
+  - NC11_HLS_const_too_small: REJECTED (OK)
+  - NC12_CoreDefect_exceeds_half_dW: REJECTED (OK)
+HEAVY_COORD PASS: Thm1 zero-existence closed-shell HF convexity O(N^(13/9) log N) (n0=1 Z>1.49214=99+1/100 real He-like ions; n0=2 Z>36.9893=64 real Ne-like ions, 14.9x sharper; n0=1..1000 & all-n0 analytic certified in 50-dps arb, max D_C(V_2)=6317/62464 exact); Thm2 exact Concave-Core-Response HF & Full-FCI + Fock-stability identity (<1e-35) + Gap-Weighted CS certified; 12/12 negative controls rejected [3.00s]

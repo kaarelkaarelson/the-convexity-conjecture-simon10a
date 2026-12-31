@@ -1,0 +1,39 @@
+=== R132-L3 AST=0 140-DPS VERIFIER — P47b NON-SPHERICAL A3 CORE COERCIVITY ===
+=== SELF AST AUDIT: violations=0 ===
+
+=== MOD1: PATCH (i) — WAY-B EXCHANGE CANCELLATION & SYMPY IDENTITIES ===
+  (1A) Way-B 140-dps arb vs central FD: err=[2.0634132e-50 +/- 1.13e-58] (|U_K|=[0.10861160 +/- 1.60e-9], |stat|=[2.8359134 +/- 4.31e-8]) [PASS]
+  (1B) Sympy exact: Delta_x K=0, Delta_u g_j=0, monopole=0, div X_R, virial sub [PASS]
+  (1C) R106-L4 exchange elim: r^-31/11 m_k (margin +13/11), L^5/22 r^-21/11, comm r^-47/22, Young r^-42/17 [PASS]
+  PASS: MOD1_WAY_B_EXCHANGE_CANCELLATION_CERTIFIED
+
+=== MOD2: PATCH (ii) — I_KER FOURIER L^1 (NO LOG) & R_* OPTIMIZATION ===
+  (2A) Fourier L^1 (zero log!): origin int=1/2 (p^-1), tail int=1 (p^-4), scale=R_*^-2 [PASS]
+  (2B) 140-dps arb Yukawa 3D FT identity: quad_err=[4.5519474e-7 +/- 8.7e-18], |hat g_1|=[0.033738375 +/- 1.27e-10] [PASS]
+  (2C) R_*=r_k^(9/4): out=r_k^-7/2 m_k, in_m=r_k^-7/2 m_k (+1/2), in_L=L^(1/2) r_k^-3/2 (+2), in_c=r_k^-2 (+3/2) [PASS]
+  (2D) Standalone Lambda R_*=L^(-5/32) r_k^(13/8): L^5/16 r_k^-9/4 (+5/4 vs -7/2, +3/16 vs 1/2) [PASS]
+  (2E) Far-core |y|<R/2 & non-neighboring shells: R^-1 (+5/2 vs -7/2) [PASS]
+  PASS: MOD2_IKER_FOURIER_L1_AND_RSTAR_CERTIFIED
+
+=== MOD3: PATCH (v) — SMOOTH-FDL h_R''<=C R^-7, SHELL, T_3 & INDUCTION ===
+  (3A) Smooth-FDL C^2 bump: c_phi=[0.010258262 +/- 2.75e-10], norms=([0.18896728 +/- 4.07e-9],[1.3886203 +/- 2.79e-8],[23.836858 +/- 1.68e-7]), D2 int=54 [PASS]
+  (3B) Sommerfeld: c_S=[99.929745 +/- 4.40e-7], c_rho=[95.425877 +/- 1.48e-7], c_TF=[532.95864 +/- 2.35e-6]; shell cub=4/9, quin=[0.43922583 +/- 5.39e-10] [PASS]
+  (3C) Transition shell (c1=1/4, 51 pts): cub min=[24.982436 +/- 1.41e-7] >= [24.982436 +/- 1.41e-7]; quin min=[24.982436 +/- 1.41e-7] >= [24.982436 +/- 1.41e-7] [PASS]
+  (3D) T_3 (eps_S=1/66): near=-1319/330, U_HF=-83/21, eps_tilde=2/165, far=-10/3 (>-7/2) [PASS]
+  (3E) Induction: geom=[2.1876726 +/- 4.28e-8], r_1=[0.0032116811 +/- 2.41e-11], tau_fac=[1.8774287e-8 +/- 3.45e-16] <= 1 [PASS]
+  (3F) 0 <= -eps_h <= C_0: ||rho||_6/5~r^-7/2, EX~r^-7, pot~r^-7 => r^-4 [PASS]
+  PASS: MOD3_SMOOTH_FDL_SHELL_T3_INDUCTION_CERTIFIED
+
+=== MOD4: PATCHES (iii),(iv),(vi) — STEP 6, HOMO SPLIT, SW-B1 & CATION ===
+  (4A) Exact Step 6 factor-of-2: min_CS_piv=12/35 >= 0, delta-4*J*m=1/10 > 0 [PASS]
+  (4B) Degenerate HOMO split: proj bound=3/5, general 0<=g<=I bound=6/5 [PASS]
+  (4C) Weak SW-B1 ||J_h||=o(Z^(1/9) delta^(2/3)): hi=(Z^0, d^1), lo=(Z^-1/18, d^2/3) [PASS]
+  (4D) Strong cation q > C_0=16: at q=20 gap=[2.7144176 +/- 1.66e-8] > 0 [PASS]
+  (4E) R108-L4:33 sign check: Be I_1(N-1)=0.67 => delta=+1/40 > 0 (I_1(N)=0.31 fails in NC28!) [PASS]
+  PASS: MOD4_STEP6_HOMO_SWB1_CATION_CERTIFIED
+
+=== MOD5: 28 GENUINE VERIFIER-INVOKING NEGATIVE CONTROLS ===
+  PASS: 28/28 genuine verifier-invoking negative controls REJECTED!
+
+=== RUNTIME: 0.43s (ctx.dps=140) ===
+=== PASS: R132_L3_SW_A5_P47B_NONSPHERICAL_A3_CORE_COERCIVITY (NC=28/28, dps=140) ===

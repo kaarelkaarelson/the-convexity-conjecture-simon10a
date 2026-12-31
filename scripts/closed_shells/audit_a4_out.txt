@@ -1,0 +1,7 @@
+A4 T1 (Rota-Doob A=1 sym Markov, 600): max_ratio=0.790344 <= 1
+A4 T2 (Bach Thm 4 & Eq 72 full 2^4 complex, 500): min_sl_thm4=3.028e-02, min_sl_eq72=2.885e-02
+A4 T3 (R110-L1 6-term SOS full 2^4 complex PSD, 500): min_piv=-2.430e-12
+A4 T4 (Discrete m-IMS j=1,2 exact identity, 400): max_err=8.882e-16
+A4 T5 (Patched 1/(1-eta) tail nF=201..100000 & Z>=Z_crit*Nc^(4/3), 300): max_pk=0.29469 (<=0.43602)
+A4 T6 (Comb/MVT/sqrt(k(k+1))/p0_k/d0/1/(1-eta), 500): max_ratio=1.000000 <= 1
+=== AUDIT A4 SUMMARY: trials=2800 violations=0 ===

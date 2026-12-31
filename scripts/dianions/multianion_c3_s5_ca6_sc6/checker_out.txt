@@ -1,0 +1,45 @@
+Step 00: AST audit (0 float literals, 0 float() outside main(), 10 allowed imports incl. flint) PASS
+Step 0a: exact Machin proof pi < 3.14159268, pi^2 < 987/100 PASS
+Step 0b: exact Jensen-Thomson I_h table (h=2..70, I_h^2 <= h(h-1)^3/8) PASS
+Step 0c: _T2 unit-tangent gradients verified vs central FD (finite + tail, |err|<1e-4, nonzero) PASS
+Step 1: 4/4 exact ANGMU2 non-uniform mu2(r1,r2) theorems (220 2D Bernstein boxes, 504851 133-bit flint.arb T2 boxes, 4870 Sturm cells) PASS
+   Z= 6, N= 9 (=> N_c<= 8) [m=2, c_3p_2zeta, 6 KM terms]: E_sl<=-37.67510<=-37.674, a_out=6.0457 (+0.0457), th=2/25, arb=141169, l_max=2, cells=653, eps=+0.0208
+   Z=16, N=21 (=> N_c<=20) [m=4, s_3p, 8 KM terms]: E_sl<=-396.33983<=-396.330, a_out=16.1537 (+0.1537), th=2/25, arb=121881, l_max=3, cells=1629, eps=+2.6816
+   Z=20, N=26 (=> N_c<=25) [m=3, ar, 7 KM terms]: E_sl<=-674.34861<=-674.340, a_out=20.0770 (+0.0770), th=2/25, arb=114251, l_max=3, cells=1373, eps=+12.2530
+   Z=21, N=27 (=> N_c<=26) [m=4, ar, 9 KM terms]: E_sl<=-756.00468<=-756.000, a_out=21.0676 (+0.0676), th=2/25, arb=127550, l_max=3, cells=1215, eps=+2.8280
+Step 2: Standalone 1-body tails for all 4 Z (3 anchors/89 boxes, 4326 Sturm cells) PASS
+   Z= 6: M >= 10 covered (eps=+7.647) + M=9 => N_c(6) <= 8
+   Z=16: M >= 22 covered (eps=+22.084) + M=21 => N_c(16) <= 20
+   Z=20: M >= 27 covered (eps=+30.844) + M=26 => N_c(20) <= 25
+   Z=21: M >= 28 covered (eps=+26.414) + M=27 => N_c(21) <= 26
+Step 3: Induction (M=N + M>=N+1) gives N_c(Z) <= N-1 for all 4/4 Z PASS
+Step 4: Adversarial negative controls:
+  REJECTED NC1  Z=6  c_3p_2zeta Slater U0-1/10 (AssertionError)
+  REJECTED NC2  Z=16 s_3p Slater U0-1/10 (AssertionError)
+  REJECTED NC3  Z=20 ar Slater U0-1/10 (AssertionError)
+  REJECTED NC4  Z=6  SI Abel-Thomson a+1/50 (AssertionError)
+  REJECTED NC5  Z=20 SI Abel-Thomson negated b_kp (AssertionError)
+  REJECTED NC6  Z=6  KM A_oo+1/50 (AssertionError)
+  REJECTED NC7  Z=16 KM D_io+1/20 (AssertionError)
+  REJECTED NC8  Z=21 KM B_km negated (AssertionError)
+  REJECTED NC9  Z=6  arb fin diag box p_ii+1/50 (AssertionError)
+  REJECTED NC10 Z=20 arb tail box p_oo[-1]+1/20 (AssertionError)
+  REJECTED NC11 Z=6  origin pin p_ii[0]>0 (AssertionError)
+  REJECTED NC12 Z=6  theta mismatch +1/100 (AssertionError)
+  REJECTED NC13 Z=20 m=3 ext gap d3+1/2 (AssertionError)
+  REJECTED NC14 Z=6  m=2 ext gap d2+1/2 (AssertionError)
+  REJECTED NC15 Z=6  1D DP c0+1 (AssertionError)
+  REJECTED NC16 Z=16 h_vals[5]+1/2 (AssertionError)
+  REJECTED NC17 Z=6  l_max=1 too small (AssertionError)
+  REJECTED NC18 Z=20 Sturm y[1]*11/10 (AssertionError)
+  REJECTED NC19 Z=21 Sturm max_neg-1 (AssertionError)
+  REJECTED NC20 Z=6  tail U_triv-1/10 (AssertionError)
+  REJECTED NC21 Z=16 theorem missing (AssertionError)
+  REJECTED NC22 Z=20 dp_grid[0] > b1 (AssertionError)
+  REJECTED NC23 Z=6  io (0,4) p_ioR+1/250 (mid>0, corner<0) (AssertionError)
+  REJECTED NC24 Z=20 io tail 13 p_ioR+1/25 (mid>0, x=1<0) (AssertionError)
+  REJECTED NC25 Z=6  E0393 unrepaired io (0,4) CEX (AssertionError)
+  REJECTED NC26 _T2 zeroed tangent rejected by FD guard (AssertionError)
+Negative controls: 26/26 REJECTED as expected PASS
+Total verify time: 1245.65s | peak RSS: 45.6 MB (0 Python floats in proof path!)
+ANGMU2 PASS: 4/4 new world-record N_c(Z) theorems (Z=6<=8, Z=16<=20, Z=20<=25, Z=21<=26; 133-bit flint.arb T2, 0 Python floats, 26/26 neg controls rejected)

@@ -1,0 +1,74 @@
+=== R12-EXCESS25 Standalone 65-dps flint.arb Checker ===
+Step 0: AST zero-float audit (0 float literals, 0 float() calls, 0 numpy/scipy) PASS
+Step 1: Spectral trace upper bounds (Balanced Prufer + Hardy-Neumann tail) PASS
+   F3_0   <= 0.1984000 (sturm=0.1954000 + tail=0.00300000)
+   F4_0   <= 0.4033714 (sturm=0.4020000 + tail=0.00137143)
+   F4_1   <= 0.01941429 (sturm=0.01850000 + tail=0.000914286)
+   F4_tot <= 0.4616143 (= F4_0 + 3*F4_1)
+   PAIR s3_N14   s=3 m<=12: A>=0.8517070 (1/A<=1.174113), C<=1.18569, boxes= 39
+   PAIR s3_N19   s=3 m<=12: A>=0.8706390 (1/A<=1.148582), C<=1.47436, boxes= 33
+   PAIR s3_N25   s=3 m<=14: A>=0.8870670 (1/A<=1.127311), C<=1.80744, boxes= 55
+   PAIR s3_N35   s=3 m<=14: A>=0.8888820 (1/A<=1.125009), C<=1.85754, boxes= 49
+   PAIR s3_glob  s=3 m<=14: A>=0.8897400 (1/A<=1.123924), C<=1.91269, boxes= 65
+   PAIR s4_m15   s=4 m<=15: A>=0.9107060 (1/A<=1.098049), C<=2.52149, boxes= 69
+   PAIR s4_m19   s=4 m<=19: A>=0.9146210 (1/A<=1.093349), C<=2.68624, boxes= 63
+   PAIR s4_m21   s=4 m<=21: A>=0.9155990 (1/A<=1.092181), C<=2.73134, boxes= 45
+Step 2: 8/8 PSD pair certs (418 2D Bernstein boxes, 65-dps arb) PASS
+Step 3: Lieb-FNVDB18 prefactors & closed-form global bounds PASS
+   pref(p=2) <= 1.481837,  pref(p=3) <= 1.427214
+   [s=3 glob]  N_c(Z) < 1.123924*Z + 3.14972 + 1.20824*Z^(-1/6)  (all Z >= 1)
+   [s=4 m<=21] alpha(eta=A4,1.1185) <= 0.9206650, K4_cor <= 1.75721
+   [s=4 glob]  N_c(Z) < 1.092181*Z + 5.90231  (all Z >= 1; Thm 2.2: + 5.92859)
+Step 4: Hofacker L_0 -> L_1 certified N_c(Z) table (Z=1..200) PASS
+   Strictly beats HPS (2025) Prop 2.5 on 197/197 integers Z=4..200 (total electrons saved: 2892)!
+   Key sample bounds (Z | N_c(Z)<= | HPS3 | Lieb | src | gained vs HPS3):
+     Z=  2 | N_c<=  4 | HPS3=  4 | Lieb=  4 |        Lieb | - 0
+     Z=  3 | N_c<=  6 | HPS3=  6 | Lieb=  6 |        Lieb | - 0
+     Z=  4 | N_c<=  7 | HPS3= 10 | Lieb=  8 |      s3_N14 | - 3
+     Z=  5 | N_c<=  8 | HPS3= 12 | Lieb= 10 |      s3_N14 | - 4
+     Z=  6 | N_c<=  9 | HPS3= 13 | Lieb= 12 |      s3_N14 | - 4
+     Z=  7 | N_c<= 11 | HPS3= 15 | Lieb= 14 |      s3_N14 | - 4
+     Z=  8 | N_c<= 12 | HPS3= 16 | Lieb= 16 |      s3_N14 | - 4
+     Z=  9 | N_c<= 13 | HPS3= 18 | Lieb= 18 |      s3_N14 | - 5
+     Z= 10 | N_c<= 14 | HPS3= 19 | Lieb= 20 |      s3_N14 | - 5
+     Z= 11 | N_c<= 15 | HPS3= 21 | Lieb= 22 |      s3_N14 | - 6
+     Z= 12 | N_c<= 17 | HPS3= 22 | Lieb= 24 |      s3_N19 | - 5
+     Z= 13 | N_c<= 18 | HPS3= 23 | Lieb= 26 |      s3_N19 | - 5
+     Z= 14 | N_c<= 19 | HPS3= 25 | Lieb= 28 |      s3_N19 | - 6
+     Z= 15 | N_c<= 20 | HPS3= 26 | Lieb= 30 |      s3_N19 | - 6
+     Z= 16 | N_c<= 21 | HPS3= 27 | Lieb= 32 |      s3_N25 | - 6
+     Z= 18 | N_c<= 23 | HPS3= 30 | Lieb= 36 |      s3_N25 | - 7
+     Z= 19 | N_c<= 25 | HPS3= 31 | Lieb= 38 |      s3_N25 | - 6
+     Z= 20 | N_c<= 26 | HPS3= 33 | Lieb= 40 |      s3_N25 | - 7
+     Z= 22 | N_c<= 28 | HPS3= 35 | Lieb= 44 |      s3_N35 | - 7
+     Z= 25 | N_c<= 31 | HPS3= 39 | Lieb= 50 |      s3_N35 | - 8
+     Z= 26 | N_c<= 32 | HPS3= 40 | Lieb= 52 |      s3_N35 | - 8
+     Z= 30 | N_c<= 37 | HPS3= 45 | Lieb= 60 |      s3_N35 | - 8
+     Z= 35 | N_c<= 43 | HPS3= 51 | Lieb= 70 |      s3_N35 | - 8
+     Z= 40 | N_c<= 48 | HPS3= 58 | Lieb= 80 |      s3_N35 | -10
+     Z= 45 | N_c<= 54 | HPS3= 64 | Lieb= 90 |      s3_N35 | -10
+     Z= 50 | N_c<= 59 | HPS3= 70 | Lieb=100 |      s3_N35 | -11
+     Z= 60 | N_c<= 71 | HPS3= 82 | Lieb=120 | s4_glob_cor | -11
+     Z= 75 | N_c<= 87 | HPS3=100 | Lieb=150 | s4_glob_cor | -13
+     Z=100 | N_c<=114 | HPS3=130 | Lieb=200 |      s4_m21 | -16
+     Z=150 | N_c<=169 | HPS3=188 | Lieb=300 | s4_glob_cor | -19
+     Z=200 | N_c<=224 | HPS3=246 | Lieb=400 | s4_glob_cor | -22
+Step 5: Strictly beats HPS (2025) on 997/997 integers Z=4..1000 (and ALL Z >= 4 by closed form!) PASS
+   First strictly beats external R9 Coord s=4 (1.098661 Z + 4.321 + 11.613/sqrt(Z)) at Z=10!
+Step 6: Adversarial negative controls (14/14 REJECTED):
+   REJECTED NC1  F3_0 lam_0=-171/1000 too high
+   REJECTED NC2  F3_0 lam=0 max_neg=2 too small
+   REJECTED NC3  F4_0 lam_0=-375/1000 too high
+   REJECTED NC4  F4_1 lam_0=-15/1000 too high
+   REJECTED NC5  F3_0 y1=1 violates 2*y1 >= c_l
+   REJECTED NC6  F3_0 rho=1/10 violates shell gap
+   REJECTED NC7  F4_0 non-monotone lams
+   REJECTED NC8  s4_m21 A + 1/200 (Bernstein fail)
+   REJECTED NC9  s3_glob A + 1/200 (Bernstein fail)
+   REJECTED NC10 s4_m21 negated PSD B_km
+   REJECTED NC11 s4_m21 k > p degree check
+   REJECTED NC12 s4_m21 tampered C sum
+   REJECTED NC13 Hofacker non-monotone finv
+   REJECTED NC14 s=4 global slope 1.08 < 1/A
+Total verify time: ~3s (65-dps flint.arb, ZERO Python floats!)
+EXCESS25 PASS: N_c(Z) < 1.092181*Z + 5.90231 (all Z>=1; s=4 m<=21 + F4_tot<=0.461614 + Hofacker L1), beats HPS25 on 997/997 Z=4..1000 (0 floats, 14/14 neg controls rejected)

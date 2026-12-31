@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\lstdefinestyle{lean}{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,
+  xleftmargin=2em,aboveskip=6pt,belowskip=6pt,upquote=true,
+  literate={∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {ℕ}{{$\mathbb{N}$}}1 {ℝ}{{$\mathbb{R}$}}1
+           {ℤ}{{$\mathbb{Z}$}}1 {ℚ}{{$\mathbb{Q}$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1
+           {→}{{$\to$}}1 {∧}{{$\wedge$}}1 {∈}{{$\in$}}1 {≠}{{$\neq$}}1 {ℓ}{{$\ell$}}1}
+
+\newtheoremstyle{titleline}% heading on its own line, upright body (all theorem-like environments)
+  {\topsep}{\topsep}{\normalfont}{0pt}{\bfseries}{}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}\vphantom{\rule[-6pt]{0pt}{6pt}}}
+\newtheoremstyle{titlelineup}% identical to titleline (kept for definitions, remarks)
+  {\topsep}{\topsep}{\normalfont}{0pt}{\bfseries}{}{\newline}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}\vphantom{\rule[-6pt]{0pt}{6pt}}}
+\theoremstyle{titleline}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{titlelineup}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+\theoremstyle{titlelineup}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Oh}{\mathcal{O}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\leanus}{\textunderscore\allowbreak}
+\newcommand{\lean}[1]{\texttt{\let\_\leanus #1}}
+\newcommand{\appendixtocformat}{\renewcommand*{\numberline}[1]{Appendix~##1:\enskip}}
+
+\title{The Convexity Conjecture}
+\author{Kaarel Kaarelson\\[2pt]
+  \small Independent researcher\\
+  \small\texttt{kaarel.kaarelson@gmail.com}}
+\date{December 30, 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+{\let\thefootnote\relax\footnotetext{\hspace{-\parindent}\textit{2020 Mathematics Subject Classification.} 81V45, 81Q10, 35J10, 81V55, 47A75.}}
+
+\begin{abstract}
+The convexity conjecture of electronic structure theory (Lieb~1983; Simon's Problem~10A, 1984) asks whether the ground-state energy $E^{\mathrm{F}}(N, Z)$ of a spin-$\tfrac12$ single-nucleus Coulomb atom obeys $D^{\mathrm{F}}(N, Z) := E^{\mathrm{F}}(N-1, Z) + E^{\mathrm{F}}(N+1, Z) - 2 E^{\mathrm{F}}(N, Z) \ge 0$ for all integers $N \ge 1$ and real $Z > 0$. This preprint collects the verified partial closures, structural reductions, 18 Lean~4 modules (102 theorems/lemmas), zero-float ball-arithmetic certificates, sharp obstructions, and open problems obtained in a systematic attack on the conjecture.
+
+Our positive results are: (1) a \emph{Global Convex-Envelope Unitary Instability Reduction} and zero-EA / straddling-face reductions (in Lean~4) reducing any violation to strictly bound consecutive $L^2$ contact points $(N_1, N_2)$ with $\mu < 0$, eliminating unbound continuum anions and decoupling $N \le Z$ from dianions; (2) unconditional full-$L^2(\R^{3N})$ closures in zero-float \texttt{flint.arb} for $Z = 1, 2$ (all $N$, incl.\ all-$\R^{12}$ $\mathrm{He}^{2-}$), $N = 1, 2$ (all $Z > 0$), $N = 3$ on $(0, 2.165] \cup [250, \infty)$ ($[10, \infty)$ via SYT~2026), $N = 4..9$ on $[44..228, \infty)$ ($[8.80, 26.6..107.5, \infty)$ via SYT~2026), $N = 10$ on $[55, \infty)$, and the 3D $s$-wave monopole model for all $(N, Z)$; (3) an all-$n_F$ closed-shell bound $E^Q \ge E_{\mathrm{HF}} + Z^{-2} E_2^{cc} - R_4$ for $Z \ge 266.251\, N_c^{4/3}$ (arbitrary UHF/GHF), all-$N$ bounds at $Z \ge 97.186\,N^{4/3}$, an infinite alkali family, core-splitting closures (incl.\ $n \ge 200{,}000$ $Q_{2,32}$), all-$l$ single-subshell convexity without Hund's second rule ($l \le 8$, bulk $l \le 0.97n$, $D_l^{\mathrm{PQG}} \ge \tfrac79 F^0$, $n^2 F^0 \ge 16/27$), and circular shells $0 \le l \le 1081$ plus $m \le 12$ ($l \ge 1082$); (4) near-neutral 3D non-spherical HF density ceilings, Perthame--Vega Morrey $\|J_h\|_\infty \le C Z^{1/6}\ln Z$, multi-scale $J_{hh} \le C \ln Z$, dyadic coercivity $o(Z^{1/6})$, three-block Schur, $2\times$-sharper Kato--Coulomb, Coulomb doubles resolvent, and 3D TF-screened Fresnel saturation; and (5) uniform HF floor $I_1^{\mathrm{HF}} \ge c_0$, 3D global GHF uniqueness down to $Z > 1.492$ ($N=2$) and $Z \ge 16.5$ ($N=10$), Anderson rank-1 convexity, global excess-charge ceilings $N_c(Z) < 1.092181 Z + 5.90231$ and $1.098661 Z + 4.3210 + 17.4719/\sqrt{Z}$ (zero $Z^{1/3}$ error) plus $\mathrm{Be}^{3-}, \mathrm{B}^{3-}, \mathrm{C}^{3-}, \mathrm{S}^{5-}, \mathrm{Ca}^{6-}, \mathrm{Sc}^{6-}$ exclusions, halo elimination, Barta bootstrap, radial rHF subharmonicity and subshell cap, and resolvent--Coulomb positivity.
+
+On the negative side, we prove $\lim_{s\to\infty}\beta_s = 1/2$ (refuting the large-$s$ power-weight program and HPS Remark~4.6 at $s = 6$), disprove $C \ge 3$ radial-monopole convexity (incl.\ pure Coulomb), give a 2e Fermi-pseudopotential counterexample beyond $F_{\mathrm{trip}} \ge 0$, establish high-$l$ orbital collapse ($m(3b_Z) = 0.9964$) refuting $\|\rho_{\mathrm{inv}}\|_{6/5} = O(1)$, extend the circular-shell barrier to $n - l = o(n)$ (containing Thomson convexity on $S^2$), and rule out Hund's first-rule UHF monotonicity ($l = 12$), $SO(3)\times SU(2)$ central-field bridges, non-local $h_1$ FCI convexity (\texttt{ChainMid}), $N_c \ge 3$ pair-weight borrowing, spatial IMS, exterior 1-orbital EKT, and collinear-only HF proofs. We conclude with eight open problems.
+\end{abstract}
+\clearpage
+
+\tableofcontents
+\clearpage
+
+\input{sections/intro}
+\input{sections/envelope}
+\input{sections/largez}
+\input{sections/nearneutral}
+\input{sections/hf_dianions}
+\input{sections/lean}
+\input{sections/obstructions}
+\input{sections/scope}
+\input{sections/conclusion}
+
+\input{sections/ai}
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

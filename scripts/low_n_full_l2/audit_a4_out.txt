@@ -1,0 +1,1 @@
+PASS AUDIT_A4 R93-L6: trials=1600 (pos_schur_noncomm=400, resolvent_gram=400, convex_loewner_cauchy=400, open_b4_quad_glue_dln=400) violations=0 AST=0 zero_import=True

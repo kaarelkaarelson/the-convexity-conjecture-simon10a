@@ -1,0 +1,65 @@
+=== R132-L11 AST=0 140-DPS VERIFIER — U4-B THEOREMS A+B+C (LINDY-P65 HARDENED) ===
+=== SELF AST AUDIT: violations=0 ===
+
+=== MOD1: THEOREM A — I(r) [Z^-1,b_Z], 4(Phi+W)rho, MVI, POISSON-GRAD, NC19 & CORE MASS ===
+  (1A) Patch 1 I(r) on [Z^-1,b_Z] (HLW K_LT=[1.8087641 +/- 2.20e-8]<K_cl=[2.8712340 +/- 1.90e-10]): c_nuc=[22.07058 +/- 2.18e-6], c_kin=[117.7098 +/- 2.84e-5], c_ex=[20.80834 +/- 4.43e-6], geom=2+sqrt2=[3.4142136 +/- 3.77e-8], t3_exp=-5/12 [PASS]
+  (1B) Patch 2 sympy id=0, factor=4, pi^2/4=[2.467401 +/- 1.01e-7], 4^(-2/5)/2=[0.2871746 +/- 1.13e-8], MVI=pi^2/32 ([1.291928 +/- 1.96e-7]x avg), mantle_in=0.375000>beta0=[0.210932 +/- 1.10e-7] [PASS]
+  (1C) Patch 4 Poisson-grad const=3 (3/a, 3a/4 sympy=0), (140) s_opt=-29/77=>Z^102/77, T2>T1 for Z<4^231=[1.1909e+139 +/- 4.75e+134] [PASS]
+  (1D) Schur FDL=[3.2239839 +/- 8.04e-9]<3.223984, NC19 core@1e18=[2.116e-5 +/- 2.87e-9] & mantle=[0.6613 +/- 3.97e-5]<1, Patch 3 split=drop_half/add_half [PASS]
+  PASS: MOD1_THEOREM_A_CERTIFIED
+
+=== MOD2: THEOREM B — PERTHAME-VEGA, NESTING, IMS, V_j^TF, SINGLE ln Z & SCARRED TUBE ===
+  (2A) PV phi C^2, lap=3/max(r,R), jump=+3/(2R^2)>0, 3D pot sign=-1 (sympy=0), Green=(ln2=[0.6931472 +/- 1.95e-8], sum=[2.83333 +/- 3.34e-6]) [PASS]
+  (2B) Patch 5/6 nest B=[0.1250,4.125] in A1', c0(bZ)=[0.0500126 +/- 3.44e-8], c0(256D)=[3.0179e-16 +/- 1.14e-21]>0, Lem1b=256/3/Z [PASS]
+  (2C) Smith 2006 beat=53/186-1/6=11/93=[0.1182796 +/- 3.02e-8], core nonadj sum=[2.000000 +/- 3e-11], single ln Z [PASS]
+  (2D) 1D scarred tube (140-dps): Z=1e9 Jh/(Z^1/6 lnZ)=[0.700114 +/- 4.93e-7], Jhh/lnZ=[0.536709 +/- 1.98e-7], T/Z^7/6=[2.000 +/- 1e-8] [PASS]
+  PASS: MOD2_THEOREM_B_CERTIFIED
+
+=== MOD3: THEOREM C — MULTI-SCALE R107-L4 l^2 (OCCUPIED & VIRTUAL P47b) ===
+  (3A) Patch 8: (4/3)*K_S*beta_0=[2699.3043 +/- 4.28e-5]<2700, P47b cap E_eff^0 [PASS]
+  (3B) ||L||<=[1.09695833 +/- 4.64e-9] (K=40:[1.09695833 +/- 4.64e-9]), Toep_off<=[3.41421356 +/- 2.38e-9] (K=40:[3.40949830 +/- 1.51e-9]), T3_far=[0.5469182 +/- 3.94e-8] [PASS]
+  (3C) Screened@dm=10: ([3.052e-5 +/- 2.43e-9], [8.674e-19 +/- 3.83e-23]); outer d2/dt2=2S^2/(1+tS)^3<=16S^2; exch R^3; J_hh<=C ln Z [PASS]
+  PASS: MOD3_THEOREM_C_CERTIFIED
+
+=== MOD4: 37 GENUINE VERIFIER-INVOKING NEGATIVE CONTROLS (NC01..NC37) ===
+  NC01_P1_Ir_at_Zr_0p1_diverges: REJECTED (I(r) domain violation: Zr=1/10 < 1, r^-2/(Z^(5/2)r^(1/2))=[316.228 +/- 2.35e-4] > 1)
+  NC02_P1_Ir_at_Zr_0p5_diverges: REJECTED (I(r) domain violation: Zr=1/2 < 1, r^-2/(Z^(5/2)r^(1/2))=[5.65685 +/- 4.25e-6] > 1)
+  NC03_P1_Ir_at_Zr_0p99_diverges: REJECTED (I(r) domain violation: Zr=99/100 < 1, r^-2/(Z^(5/2)r^(1/2))=[1.02544 +/- 4.16e-6] > 1)
+  NC04_P1_Ir_above_bZ_exchange_blows: REJECTED (I(r) exchange term violated (r > b_Z))
+  NC05_P2_wrong_Delta_rho_factor_2: REJECTED (Wrong -Delta rho factor 2 < 4 (dropped factor of 2!))
+  NC06_P2_wrong_Delta_rho_factor_3: REJECTED (Wrong -Delta rho factor 3 < 4 (dropped factor of 2!))
+  NC07_P2_Lambda_below_pi2_over_4: REJECTED (Lambda=2.000000000 < pi^2/4=[2.467401100 +/- 2.73e-10] (breaks R_0 <= ell!))
+  NC08_P2_mantle_r0_above_1over16: REJECTED (r_0=0.1250000000 > min(1/16, 4^(-2/5)/2)=0.06250000000)
+  NC09_P2_mantle_r0_above_4m25_half: REJECTED (r_0=[0.3333333333 +/- 3.34e-11] > min(1/16, 4^(-2/5)/2)=0.06250000000)
+  NC10_P2_MVI_kR0_above_pi: REJECTED (k R_0 = 4.000000000 > pi (j_0 changes sign!))
+  NC11_P2_core_MVI_Zr_32_lt_64: REJECTED (Core MVI radius fails: 2(r/Z)^(1/2) > r/4 for Zr=32 < 64)
+  NC12_P2_mantle_base_leaks_beta0: REJECTED (Mantle ball leaks below beta_0 Z^(-1/3): 0.1875000000 <= [0.2109318904 +/- 2.82e-11])
+  NC13_P3_nonproj_drop_full_at_lam_0p3: REJECTED (Pauli violation: lambda_h=3/10, delta=-1 => occ=-7/10 outside [0,1])
+  NC14_P3_nonproj_add_full_at_lam_0p7: REJECTED (Pauli violation: lambda_h=7/10, delta=1 => occ=17/10 outside [0,1])
+  NC15_P3_virial_premise_violated: REJECTED (Virial premise V1^2 <= 4 T1 T0 violated!)
+  NC16_P3_false_positive_Phi_tail: REJECTED (False claim: Phi^HF >= 1/10 > 0 on |x| > r_0 (tail can be -O_{C0^cat}(1)!))
+  NC17_P4_Poisson_grad_const_0p1_fails: REJECTED (Poisson-grad failed: |grad u|=1.0000000 > [0.37320508 +/- 7.57e-10] (const=1/10))
+  NC18_P4_Solovej_140_overclaim_2over77: REJECTED (Overclaimed (140) exponent loss 2/77 > proved 2/231)
+  NC19_P4_drop_T2_at_Z_1e100_rho_14: REJECTED (Dropped dominating T2 term! T2=[0.544828 +/- 3.69e-7] > T1=[0.369062 +/- 2.01e-7] at Z=[1.000e+100 +/- 1e+92])
+  NC20_P4_drop_T2_deep_core_Z_1e300: REJECTED (Dropped dominating T2 term! T2=[8.08625e-8 +/- 4.04e-14] > T1=[1.58964e-9 +/- 2.97e-16] at Z=[1.000e+300 +/- 1e+292])
+  NC21_Schur_FDL_wrong_3p22: REJECTED (Schur FDL constant [3.220000000 +/- 3e-14] < exact [3.223983908 +/- 3.30e-11])
+  NC22_NC19_core_fails_at_r_1: REJECTED (NC19 kill failed on core: ratio=[4.55940 +/- 1.77e-6] >= 1)
+  NC23_P5_PV_R_1over8_escapes_A1p: REJECTED (B(z0, 2R)=[0,4.2500] escapes A_1'=[3/32,5]!)
+  NC24_P5_core_rj_1024_below_2048: REJECTED (Core inner edge r_j/32 = 32/Z < 64/Z (outside Thm A core bound!))
+  NC25_P5_hj_1over16_exceeds_1over32: REJECTED (h_j = 1/16 > 1/32 (2 h_j exceeds R_max=1/16!))
+  NC26_P6_Lem1b_missing_factor2: REJECTED (Lem 1b coeff 128/3 < exact 256/3)
+  NC27_P6_Morawetz_wrong_jump_sign: REJECTED (Wrong boundary jump sign -3/2 <= 0 (must be +3/2 > 0!))
+  NC28_P6_Morawetz_wrong_pot_sign: REJECTED (Wrong RHS potential sign 1 != -1 (LHS is +int(grad phi.grad V)|u|^2))
+  NC29_P7_negative_ck_rejected: REJECTED (Negative weight c_1=-4/5 < 0 violates Patch 7!)
+  NC30_P7_unnormalized_ck_rejected: REJECTED (||c||_2^2 = 2 != 1)
+  NC31_P7_unscreened_cross_shell_blows: REJECTED (Unscreened cross-shell blowup 2^(3*10) = 1073741824 >> 1!)
+  NC32_P8_D_2699_below_KS_beta0: REJECTED (D=2699 <= (4/3) K_S beta_0 = [2699.3043 +/- 4.28e-5])
+  NC33_P8_virtual_RK_exceeds_r1: REJECTED (Virtual R_K / r_1(Lambda) = 2 > 1 (breaks tau <= t_0 & Piece B <= R^-7!))
+  NC34_P9_overclaim_Jh_O1_log0: REJECTED (Overclaim on ||J_h||_inf: log power 0 < 1 (single ln Z gap open!))
+  NC35_P9_overclaim_Jhh_O1_log0: REJECTED (Overclaim on J_hh: log power 0 < 1 (single ln Z gap open!))
+  NC36_P9_scarred_tube_kills_Z16_O1: REJECTED (Scarred tube refutes ||J_h||/Z^(1/6) <= 10.0000 < [14.5087 +/- 4.13e-5])
+  NC37_P1_LT_Solovej_20_49_OCR_trap: REJECTED (Invalid LT constant K1=[20.49000000 +/- 3e-13] outside (0, K_cl=[2.871234000 +/- 1.89e-10]])
+  PASS: 37/37 genuine verifier-invoking negative controls REJECTED!
+
+=== RUNTIME: 0.16s (ctx.dps=140) ===
+=== PASS: R132_L11_U4B_THMABC_PERTHAME_VEGA_MULTISCALE_CERT (NC=37/37, dps=140) ===

@@ -1,0 +1,94 @@
+=== R28-W2B-NEUTRAL-UNIQUENESS ZERO-FLOAT 65/120-DPS flint.arb CHECKER ===
+AST zero-float proof-path audit: PASS (0 float literals, 0 float() calls, 0 numpy/scipy/pyscf/mpmath imports)
+
+--- PART 0: Spin-Swap + Lieb (1981) + Lemma 2A B_w + 120-dps expint Self-Tests ---
+  PASS: J(rb-ra)=0.898784 > 0 | Lieb d2E=-0.846627 < 0 | B_w sym err < 1e-80
+
+--- PART 1: Theorem 1 — N=2 NEUTRAL He & ALL real Z >= 2 (FULL NON-COLLINEAR GHF 0<=Gamma<=I!) ---
+  [ 1/21] Z in [2/1, 501/250]: PASS | s_cap=0.446016 m*=0.0242335 m_loc=0.157386 2K=0.307714 mu_w=1.52467 rho0=0.0159337 [6.39000s]
+  [ 2/21] Z in [501/250, 251/125]: PASS | s_cap=0.444358 m*=0.0283298 m_loc=0.161347 2K=0.306773 mu_w=1.52037 rho0=0.0135376 [6.37000s]
+  [ 3/21] Z in [251/125, 2013/1000]: PASS | s_cap=0.444284 m*=0.0285628 m_loc=0.157324 2K=0.306939 mu_w=1.51770 rho0=0.0142354 [6.44000s]
+  [ 4/21] Z in [2013/1000, 2019/1000]: PASS | s_cap=0.443797 m*=0.0298231 m_loc=0.154540 2K=0.306857 mu_w=1.51395 rho0=0.0143584 [6.45000s]
+  [ 5/21] Z in [2019/1000, 1013/500]: PASS | s_cap=0.442909 m*=0.0320797 m_loc=0.153276 2K=0.306525 mu_w=1.50914 rho0=0.0139403 [6.45000s]
+  [ 6/21] Z in [1013/500, 407/200]: PASS | s_cap=0.443141 m*=0.0317406 m_loc=0.145015 2K=0.307012 mu_w=1.50482 rho0=0.0155046 [6.35000s]
+  [ 7/21] Z in [407/200, 1023/500]: PASS | s_cap=0.442562 m*=0.0334279 m_loc=0.138367 2K=0.306989 mu_w=1.49839 rho0=0.0161176 [6.55000s]
+  [ 8/21] Z in [1023/500, 103/50]: PASS | s_cap=0.442645 m*=0.0337131 m_loc=0.125810 2K=0.307474 mu_w=1.49134 rho0=0.0181413 [6.77000s]
+  [ 9/21] Z in [103/50, 52/25]: PASS | s_cap=0.445597 m*=0.0278846 m_loc=0.203489 2K=0.309814 mu_w=1.48501 rho0=0.00837250 [6.41000s]
+  [10/21] Z in [52/25, 21/10]: PASS | s_cap=0.438148 m*=0.0466278 m_loc=0.218113 2K=0.304953 mu_w=1.46449 rho0=0.00492666 [6.42000s]
+  [11/21] Z in [21/10, 17/8]: PASS | s_cap=0.437543 m*=0.0496390 m_loc=0.220300 2K=0.304817 mu_w=1.45095 rho0=0.00496809 [6.46000s]
+  [12/21] Z in [17/8, 43/20]: PASS | s_cap=0.428855 m*=0.0711784 m_loc=0.251919 2K=0.298907 mu_w=1.47250 rho0=0.00218446 [6.55000s]
+  [13/21] Z in [43/20, 109/50]: PASS | s_cap=0.426752 m*=0.0810965 m_loc=0.256780 2K=0.297397 mu_w=1.45400 rho0=0.00214733 [6.57000s]
+  [14/21] Z in [109/50, 111/50]: PASS | s_cap=0.428854 m*=0.0799959 m_loc=0.254266 2K=0.298555 mu_w=1.43653 rho0=0.00274152 [6.64000s]
+  [15/21] Z in [111/50, 227/100]: PASS | s_cap=0.427405 m*=0.0911449 m_loc=0.268677 2K=0.296841 mu_w=1.41146 rho0=0.00217003 [5.86000s]
+  [16/21] Z in [227/100, 117/50]: PASS | s_cap=0.432504 m*=0.0724579 m_loc=0.243065 2K=0.304812 mu_w=1.38646 rho0=0.00441110 [5.87000s]
+  [17/21] Z in [117/50, 49/20]: PASS | s_cap=0.446718 m*=0.0479238 m_loc=0.185841 2K=0.313654 mu_w=1.35879 rho0=0.0143894 [5.60000s]
+  [18/21] Z in [49/20, 131/50]: PASS | s_cap=0.458525 m*=0.0358325 m_loc=0.121142 2K=0.318834 mu_w=1.30784 rho0=0.0343612 [5.87000s]
+  [19/21] Z in [131/50, 57/20]: PASS | s_cap=0.450589 m*=0.102615 m_loc=0.114873 2K=0.302156 mu_w=1.20814 rho0=0.0194998 [5.76000s]
+  [20/21] Z in [57/20, 78/25]: PASS | s_cap=0.421851 m*=0.229713 m_loc=0.185459 2K=0.265378 mu_w=1.07529 rho0=0.0127693 [5.93000s]
+  [21/21] Z in [78/25, 17/5]: PASS | s_cap=0.380891 m*=0.366468 m_loc=0.229647 2K=0.223950 mu_w=0.944687 rho0=0.0128258 [5.57000s]
+  [T1/6] Z in [17/5, 73/20]: PASS | th0'=0.916909 [5.59000s]
+  [T2/6] Z in [73/20, 4/1]: PASS | th0'=0.850553 [5.56000s]
+  [T3/6] Z in [4/1, 9/2]: PASS | th0'=0.770477 [5.70000s]
+  [T4/6] Z in [9/2, 8/1]: PASS | th0'=0.861310 [5.59000s]
+  [T5/6] Z in [8/1, 20/1]: PASS | th0'=0.397225 [5.49000s]
+  [T6/6] Z in [20/1, +inf]: PASS | th0'=0.148443 [1.87000s]
+  COVER PASS N=2: ALL real Z >= 2 (NEUTRAL He Z=2, Li+ Z=3! min m*=0.0242335, min m_loc=0.114873, tail max th0'=0.916909)
+
+--- PART 2: Theorem 2 — N=10 (Ne-like) Lemma 2A B_w(r) + R26 tail [23, +inf) ---
+  [ 1/11] Z in [33/2, 133/8]: PASS | th0=0.780990 -> th0'=0.926680 dF=0.000719226 [49.7500s]
+  [ 2/11] Z in [133/8, 67/4]: PASS | th0=0.769684 -> th0'=0.903312 dF=0.000666044 [51.0100s]
+  [ 3/11] Z in [67/4, 17/1]: PASS | th0=0.767483 -> th0'=0.969388 dF=0.000850651 [48.7300s]
+  [ 4/11] Z in [17/1, 69/4]: PASS | th0=0.745841 -> th0'=0.912973 dF=0.000712289 [48.2800s]
+  [ 5/11] Z in [69/4, 35/2]: PASS | th0=0.725322 -> th0'=0.868563 dF=0.000616692 [48.5800s]
+  [ 6/11] Z in [35/2, 18/1]: PASS | th0=0.720436 -> th0'=0.960044 dF=0.000862097 [48.5100s]
+  [ 7/11] Z in [18/1, 147/8]: PASS | th0=0.676498 -> th0'=0.812070 dF=0.000523272 [48.3700s]
+  [ 8/11] Z in [147/8, 75/4]: PASS | th0=0.651409 -> th0'=0.767139 dF=0.000444433 [29.5100s]
+  [ 9/11] Z in [75/4, 39/2]: PASS | th0=0.643851 -> th0'=0.832226 dF=0.000566979 [29.5600s]
+  [10/11] Z in [39/2, 21/1]: PASS | th0=0.624689 -> th0'=0.986818 dF=0.000988066 [29.4900s]
+  [11/11] Z in [21/1, 23/1]: PASS | th0=0.557545 -> th0'=0.821187 dF=0.000588725 [29.1800s]
+  [T1/6] Z in [23/1, 253/10]: PASS | th0'=0.758506 [22.6800s]
+  [T2/6] Z in [253/10, 28/1]: PASS | th0'=0.613550 [21.5900s]
+  [T3/6] Z in [28/1, 33/1]: PASS | th0'=0.585106 [21.6900s]
+  [T4/6] Z in [33/1, 40/1]: PASS | th0'=0.434883 [22.0000s]
+  [T5/6] Z in [40/1, 80/1]: PASS | th0'=0.610429 [21.8900s]
+  [T6/6] Z in [80/1, +inf]: PASS | th0'=0.202069 [11.3300s]
+  COVER PASS N=10: ALL real Z >= 33/2 (max th0'(P0)=0.986818 < 1)!
+
+--- PART 3: Theorem 3 — N=4 (Be-like) Lemma 2A B_w(r) + R26 tail [145, +inf) ---
+  [ 1/7] Z in [100/1, 101/1]: PASS | thV0=0.892089 thR0=0.0329226 tKN=3.92734e-6 marg0=0.0174886 [20.1300s]
+  [ 2/7] Z in [101/1, 105/1]: PASS | thV0=0.892521 thR0=0.0332717 tKN=4.37253e-6 marg0=0.00761272 [20.0500s]
+  [ 3/7] Z in [105/1, 109/1]: PASS | thV0=0.892358 thR0=0.0318619 tKN=3.72962e-6 marg0=0.0159131 [20.1800s]
+  [ 4/7] Z in [109/1, 114/1]: PASS | thV0=0.892346 thR0=0.0308424 tKN=3.46017e-6 marg0=0.0199085 [20.3500s]
+  [ 5/7] Z in [114/1, 120/1]: PASS | thV0=0.892293 thR0=0.0295874 tKN=3.18838e-6 marg0=0.0256318 [20.1300s]
+  [ 6/7] Z in [120/1, 130/1]: PASS | thV0=0.892526 thR0=0.0284193 tKN=3.02049e-6 marg0=0.0260777 [19.9900s]
+  [ 7/7] Z in [130/1, 145/1]: PASS | thV0=0.892639 thR0=0.0265148 tKN=2.72766e-6 marg0=0.0346768 [20.2600s]
+  [T1/5] Z in [145/1, 175/1]: PASS | marg0=0.00765963 [20.0200s]
+  [T2/5] Z in [175/1, 215/1]: PASS | marg0=0.0447899 [20.5900s]
+  [T3/5] Z in [215/1, 280/1]: PASS | marg0=0.0749648 [20.7900s]
+  [T4/5] Z in [280/1, 500/1]: PASS | marg0=0.0931951 [20.6900s]
+  [T5/5] Z in [500/1, +inf]: PASS | marg0=0.0745650 [2.48000s]
+  COVER PASS N=4 (Be): ALL real Z >= 100 (min marg0=0.00761272 > 0)!
+  SPIN-SWAP STITCH PASS (N=3 Li-like): N=2 (Z>=2) + N=4 (Z>=100) => UNCONDITIONAL D^UHF(3, Z) > 0 FOR ALL REAL Z >= 100!
+
+=== PART 4: ADVERSARIAL NEGATIVE CONTROLS (18/18 MUST PASS) ===
+  NC1  (N=2 Z=2 corrupted Hylleraas coeff): rejected=True (4D GHF box failed: m_star=-1.0000000000000000000000000000000000000000000000000000000000000)
+  NC2  (N=2 Z=2 flipped Temple variance sign): rejected=True ()
+  NC3  (N=2 Z=2 B_w p_inf <= 0): rejected=True (p_inf <= 0: [-1.4000000000000000000000000000000000000000000000000000000000000000 +/- 8.08e)
+  NC4  (N=2 Z=2 corrupted chi_gap AW): rejected=True (gap Step C AW failed: val=[-2.542106691611830360604719585657645740589970760874496014 +/- 5)
+  NC5  (N=2 Z=2 corrupted chi_w AW): rejected=True (mu_w Step C AW failed: val=[-10.1648670331355224344519381346338869187937152993782753 +/- 9)
+  NC6  (N=2 Z=2 0.7x th_2K): rejected=True (K0 Nystrom-Green PD failed: min_d=[-0.1532172595771417312624876000613259208717510072401036)
+  NC7  (N=2 Z=2 0.5x mu_w): rejected=True (p_inf <= 0: [-0.42147202685245503428325365191180205147456635272554626859079817598 +/- 1.44)
+  NC8  (N=10 w 0.75x theta0): rejected=True (P exch_op check (lo) l=1)
+  NC9  (N=10 w corrupted l=1 chi AW): rejected=True (exch_op Step C AW failed l=1 (err_aw=[1070.18519144073104662267796568655996155808235447 +/)
+  NC10 (N=10 w 5x inflated gamma Sturm): rejected=True (exch_op Step B Sturm failed l=0: th/pi=[3.4787218261889731227691983 +/- 8.44e-26])
+  NC11 (N=10 w huge residual breaks P->P0): rejected=True (P->P0 transfer failed: th0=[0.780990000000000000000000000000000000000000000000000000000000)
+  NC12 (N=10 w corrupted P1 Taylor v_j): rejected=True (P->P0 transfer failed: th0=[0.780990000000000000000000000000000000000000000000000000000000)
+  NC13 (Be w 1.25x th_V breaks 2x2 PD): rejected=True (Be analytic P 2x2 PD failed: thV=[1.115476449923006142919026499445493403610946888065632250)
+  NC14 (Be w 0.5x theta_R): rejected=True (Be p_inf_R/shift_w_R <= 0)
+  NC15 (Be w corrupted qR_ex chi AW): rejected=True (Be qR_ex Step C AW failed l=0 (err_aw=[366.99082184646309227323948418452678173449975309012)
+  NC16 (Spin-Swap flipped sign): rejected=True (Spin-swap identity or positivity failed)
+  NC17 (non-integrable 1/(r(1+r)) rat-Frullani): rejected=True (Singularity at r^-1 did not cancel: 1.0000000000000000000000000000000000000000000000000000)
+  NC18 (indefinite matrix in arb Cholesky): rejected=True (-3.0000000000000000000000000000000000000000000000000000000000000000)
+
+Total time: 1189.57s | Peak RSS: 149.438 MB
+W2B_NEUTRAL_UNIQUENESS PASS: ZERO-FLOAT 65/120-dps flint.arb TRUE 3D-CONTINUUM global GHF/UHF uniqueness (P_u=P_d, zero Pekar, zero basis truncation, all intervals to Z=+inf): N=2 ALL real Z>=2 (NEUTRAL He Z=2, Li+ Z=3! GH12>=35, >17.5x; R26>=17/5; min m*=0.0242335, min m_loc=0.114873), N=10 ALL real Z>=33/2 (Lemma 2A B_w + Schur; R26>=23; max th0'=0.986818), N=4 Be-like ALL real Z>=100 (Lemma 2A B_w; R26>=145; min marg0=0.00761272), SPIN-SWAP => UNCONDITIONAL D^UHF(3,Z)>0 (Li-like) ALL real Z>=100; 18/18 NCs PASS; 1189.57s; 149.438 MB RSS

@@ -1,0 +1,66 @@
+\section{Formal Verification in Lean~4 and Reproducibility}\label{sec:lean}
+\begingroup\sloppy
+
+Eighteen dedicated structural and frontier modules are formalized in Lean~4 (toolchain \texttt{v4.34.0}, Mathlib \texttt{v4.34.0}), providing machine-checked Lean~4 theorems across all eight theorem blocks (Theorems~1--8). ``Proved in Lean'' below means that the file compiles with zero \texttt{sorry}, zero \texttt{admit}, zero custom \texttt{axiom}, and \texttt{\#print axioms} of every named theorem reports only Lean's three standard axioms: \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} (or no axioms). Table~\ref{tab:lean} summarizes all eighteen verified Lean~4 modules; the remaining infinite-dimensional PDE and ball-arithmetic theorems are checked by standalone zero-float \texttt{python-flint} (\texttt{flint.arb/acb/fmpq}) verifiers, listed in Table~\ref{tab:repro}.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+Claim & Module & Key Lean~4 theorems \\
+\midrule
+Theorem~1: Global convex-envelope reduction, strict binding, $N \le Z$ decoupling & \lean{GlobalConvexEnvelope} & \lean{two\_copy\_sector\_lower\_bound}, \lean{strict\_binding\_at\_contacts}, \lean{neutral\_cation\_no\_continuum} \\
+Theorems~1 \& 8: Zero-EA equivalence, straddling-face slope, $A_{sp}$ no-go, $l = 12$ Hund CEX & \lean{ZeroEAAndCentralFieldNoGo} & \lean{zero\_ea\_convexity\_iff\_no\_dianion}, \lean{straddling\_neutrality\_slope\_bound}, \lean{central\_field\_asp\_indefinite}, \lean{hund\_first\_rule\_cex\_l12} \\
+Theorem~2: Concavity-chord enclosure (200 cells, kernel \texttt{decide}) and centre $N = 2$ & \lean{ConcavityChordN2} & \lean{concaveOn\_iInf\_affine}, \lean{chord\_le}, \lean{cellsOK\_true}, \lean{centre2\_convex} \\
+Theorem~2: Abstract Hilbert-space Schur remainder and centre $N = 3$ assembly & \lean{SchurRemainderN3} & \lean{completed\_square}, \lean{schur\_remainder}, \lean{centre3\_arith}, \lean{centre3\_convex} \\
+Theorem~2: Laguerre telescoping ODE, SOS positivity, finite convex order & \lean{LaguerreConvexOrder} & \lean{sos\_pos}, \lean{Xi\_pos}, \lean{convex\_order\_measures}, \lean{F\_deriv}, \lean{delta\_pos} \\
+Theorem~2: $N = 1$ convexity, $Z \ge 10$ anchor, 3D monopole midpoint, E2E assembly & \lean{MonopoleAndAssembly} & \lean{centre1\_convex}, \lean{shelley\_anchor\_all\_Z\_ge}, \lean{monopole\_pair\_midpoint\_le}, \lean{simon\_10a\_e2e} \\
+Theorem~3: Closed-shell count, discrete $k$-IMS partition, six-term $V_{\mathrm{nopair}}$ SOS & \lean{ClosedShellBounds} & \lean{closed\_shell\_count\_real}, \lean{discrete\_k\_ims\_partition}, \lean{six\_term\_vnopair\_sos} \\
+Theorem~3: Abel layer-cake MP2, $t = r^2/6$ heat-kernel max, Bach Eq.~72 fix & \lean{AbelLayerCakeMP2} & \lean{abel\_layer\_cake\_identity}, \lean{closed\_shell\_nF\_cubed\_le}, \lean{heat\_kernel\_3d\_global\_max}, \lean{bach\_eq72\_cauchy\_schwarz\_fix} \\
+Theorem~4: Circular single-shell exact half-filling convexity ($m = 2l+1$) & \lean{CircularShellHalfFilling} & \lean{circular\_shell\_half\_filling\_convex} \\
+Theorem~5: Coulomb doubles resolvent, const-$3$ Poisson, dyadic coercivity, TF Fresnel & \lean{CoulombDoublesResolvent} & \lean{coulomb\_resolvent\_jensen}, \lean{poisson\_gradient\_const\_three}, \lean{dyadic\_coercivity\_factor}, \lean{tf\_screened\_fresnel\_cutoff} \\
+Theorem~5: $2\times$-sharper Kato--Coulomb $1/(2\sqrt{\mu})$, Fock domination, pentadiagonal $\sigma_S < 1$ & \lean{KatoCoulombPairBound} & \lean{kato\_coulomb\_pair\_form\_bound}, \lean{kato\_coulomb\_twice\_sharper\_than\_hardy}, \lean{pentadiagonal\_sigma\_s\_coercive} \\
+Theorem~5: Scale-invariant Hilbert-space 3-block $(P, M, H)$ Schur and Woodbury & \lean{ThreeBlockPMHSchur} & \lean{pmh\_alpha\_decoupled\_schur}, \lean{pmh\_scale\_invariance}, \lean{woodbury\_rank1\_resolvent\_identity} \\
+Theorem~6: Six-line single-impurity Anderson rank-1 HF convexity & \lean{AndersonRank1HF} & \lean{anderson\_rank1\_convex} \\
+Theorem~7: $SU(2)$-averaged spatial spin-swap halo bound $\ge 1/3$ & \lean{SpinSwapHaloBound} & \lean{su2\_spin\_swap\_ge\_one\_third} \\
+Theorem~7: Real-calculus 4-line Barta exterior Dirichlet lemma and all-sector bootstrap & \lean{BartaExteriorBootstrap} & \lean{bartaTrial\_derivs}, \lean{barta\_exterior\_dirichlet\_pointwise}, \lean{allsector\_conditional\_core\_bootstrap}, \lean{borromean\_markov\_sector3\_bound} \\
+Theorem~7: Resolvent--Coulomb positivity, non-local Lieb multiplier, rHF subshell cap & \lean{ResolventCoulombPositivity} & \lean{resolvent\_coulomb\_anticommutator\_pos}, \lean{nonlocal\_lieb\_multiplier\_bound}, \lean{gauss\_wronskian\_subshell\_cap}, \lean{rhf\_benguria\_lieb\_subharmonic\_core} \\
+Theorems~7 \& 8: Five-line $\lim_{s\to\infty}\beta_s = 1/2$ impossibility and excess-ceiling convexity & \lean{LargeSExcessImpossibility} & \lean{beta\_s\_triangle\_lower\_bound}, \lean{beta\_s\_antipodal\_cap\_limit}, \lean{beta\_s\_two\_cap\_lambda\_limit}, \lean{excess\_ceiling\_implies\_convex} \\
+Theorem~8: $C = 3$ Trotter frustration, $N_c \ge 3$ no-go, $l = 1082$ excess, Bregman $\le 0$ & \lean{ConvexityObstructions} & \lean{three\_channel\_frustration}, \lean{pair\_weight\_borrowing\_nogo}, \lean{ferromagnetic\_excess\_l1082}, \lean{midpoint\_bregman\_nonpos} \\
+\bottomrule
+\end{tabular}
+\caption{Lean~4 formal verification status in \texttt{lean/Simon10A/} (18 dedicated modules, 102 theorems/lemmas total, 81 audited via \texttt{\#print axioms}). Every listed declaration compiles with zero \texttt{sorry} and reports only \texttt{[propext, Classical.choice, Quot.sound]} (or no axioms) under \texttt{lean/Verify.lean}. Infinite-dimensional PDE inputs enter explicitly as named hypotheses in \lean{AtomicModel}, \lean{CertifiedRegions}, and \lean{OpenWalls}.}
+\label{tab:lean}
+\end{table}
+
+\paragraph{What is not in Lean.}
+The infinite-dimensional PDE and spectral estimates—including the Lieb--Thirring, Hardy--Littlewood--Sobolev, Fefferman--de~la~Llave, Perthame--Vega, and Solovej inputs—and all \texttt{flint.arb} ball-arithmetic computations are not formalized in Lean~4. Those results rest on written proofs paired with self-auditing zero-float Python scripts (\texttt{AST=0}: zero float literals, zero \texttt{float()} calls, zero floating-point scientific libraries on the proof path) plus independent exact-rational adversarial audits. Connecting \lean{Simon10A} directly to the analytic Coulomb Hamiltonian library of Armstrong--Loher~\cite{armstrongloher2026} and~\cite{mucoucah2026} is Open Problem~8.
+
+\paragraph{Reproducibility.}\label{sec:repro}
+The public repository \url{https://github.com/kaarelkaarelson/the-convexity-conjecture-simon10a} holds the Lean~4 project (\texttt{lean/}), the curated verification and counterexample scripts with recorded outputs (\texttt{scripts/}), this preprint and its LaTeX source (\texttt{preprint.pdf}, \texttt{preprint/}), and the claim, reproduction, and open-problems summaries (\texttt{docs/}). Table~\ref{tab:repro} maps every main claim to its exact location; \texttt{VERIFICATION.md} and \texttt{docs/REPRODUCE.md} record exact commands, outputs, and runtimes.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\toprule
+Claim & Method & Location in repository \\
+\midrule
+Theorem~1 (Global convex envelope \& zero-EA) & Lean~4 + \texttt{140-dps arb} & \nolinkurl{GlobalConvexEnvelope.lean}, \nolinkurl{ZeroEAAndCentralFieldNoGo.lean}, \nolinkurl{scripts/convex_envelope_and_base/cert_r113_l5.py} \\
+Theorem~2 ($Z=1,2$; $N=1..10$ full $L^2$) & Lean~4 + \texttt{65/120/256-bit arb} & \nolinkurl{scripts/convex_envelope_and_base/}, \nolinkurl{scripts/low_n_full_l2/}, \nolinkurl{scripts/low_n_full_l2/heavylo26/}, \nolinkurl{scripts/dianions/helium_dianion_continuum_sos/} \\
+Theorem~3 (All-$n_F$ closed shells) & Lean~4 + \texttt{140-dps arb} & \nolinkurl{ClosedShellBounds.lean}, \nolinkurl{AbelLayerCakeMP2.lean}, \nolinkurl{scripts/closed_shells/checker.py} \\
+Theorem~3 (Core splitting $O_1/O_2/O_4$, alkali, open) & \texttt{AST=0 140-dps arb} & \nolinkurl{scripts/core_splitting/}, \nolinkurl{scripts/open_subshells/} \\
+Theorem~4 (All-$l$ subshells, circular $l \le 1081$) & Lean~4 + \texttt{140-dps arb} & \nolinkurl{CircularShellHalfFilling.lean}, \nolinkurl{scripts/circular_shells/} \\
+Theorem~5 (Near-neutral HF, Schur, doubles) & Lean~4 + \texttt{120/140-dps arb} & \nolinkurl{CoulombDoublesResolvent.lean}, \nolinkurl{KatoCoulombPairBound.lean}, \nolinkurl{ThreeBlockPMHSchur.lean}, \nolinkurl{scripts/near_neutral_hf/} \\
+Theorem~6 ($I_1^{\mathrm{HF}} \ge c_0$, GHF $Z>1.492$, Anderson) & Lean~4 + \texttt{AST=0 arb} & \nolinkurl{AndersonRank1HF.lean}, \nolinkurl{scripts/hartree_fock/} \\
+Theorem~7 (Excess charge, multianions, rHF/op) & Lean~4 + \texttt{AST=0 arb} & \nolinkurl{SpinSwapHaloBound.lean}, \nolinkurl{BartaExteriorBootstrap.lean}, \nolinkurl{ResolventCoulombPositivity.lean}, \nolinkurl{scripts/excess_charge/}, \nolinkurl{scripts/dianions/} \\
+Theorem~8 ($\beta_s \to 1/2$, $C=3$, $A_{sp}$, Hund, Fermi) & Lean~4 + Exact ED/SCF & \nolinkurl{LargeSExcessImpossibility.lean}, \nolinkurl{ZeroEAAndCentralFieldNoGo.lean}, \nolinkurl{ConvexityObstructions.lean}, \nolinkurl{scripts/obstructions/}, \nolinkurl{scripts/excess_charge/} \\
+\bottomrule
+\end{tabular}
+\caption{Reproducibility map. Every fast verifier in \texttt{scripts/} runs standalone from its own directory under \texttt{python3 -W error} and prints a self-checking verdict line; longer box-subdivision certificates ($\mathrm{C}^{3-}$ and $\mathrm{He}^{2-}$) include recorded outputs and complete certificate archives.}
+\label{tab:repro}
+\end{table}
+\endgroup

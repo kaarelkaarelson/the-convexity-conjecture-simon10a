@@ -1,0 +1,38 @@
+=== SELF AST AUDIT: violations=0 (dps=140) ===
+
+=== MOD1: TRUE D_Lay(n, l_phi), f(r)=r IMS+HARDY+JENSEN ON F_0, & CORE GAP ===
+  (1A) 6-line f(r)=r IMS + 1D Hardy + AM-GM/Newton [r,K(P)] commutator + parity-Jensen verified n=1..20 [PASS]
+  (1B) Universal F_0 D_Lay: lam>=[0.997019 +/- 2.37e-8], 4|e|*comm<=[0.00077869 +/- 1.45e-10], c_Lay(l>=1)>=[0.351380 +/- 2.40e-7], c_Lay(l=0)>=[0.336384 +/- 2.76e-7] [PASS]
+  (1C) Exact arb D_Lay: min(n^2 E)=[0.532736 +/- 4.16e-7] (bare-H Jensen>=0.4364); (2,0)=[25.2247 +/- 3.85e-5] n^2, (20,1)=[74.5852 +/- 4.40e-5] n^2, (20,19)=[118.275 +/- 9.9e-7] n^2 << 155 n^2 [PASS]
+  (1D) Exact arb core l-splitting n=2..10: min(n*d_sub)=[0.372389 +/- 1.94e-7] (P_new), [0.316461 +/- 2.65e-7] (P_new U M) >= 0.31 [PASS]
+  (1E) Bare 1s^2 core (without 2s^2) triplet-unstable 2s->2p confirmed (< 0) [PASS]
+  PASS: MOD1_TRUE_DLAY_AND_CORE_GAP_CERTIFIED
+
+=== MOD2: PREREQ #1 — ||P A_phi Q||_HS, Q_1^{(nn)} CIS, COUPLED Q_1 ===
+  (2A) Angular C_J: max(l<=12,all m)=[0.0483183 +/- 4.03e-8], m=l exact<=pi/24=[0.130900 +/- 3.07e-7], m=0 Bernstein=[5.00776 +/- 1.06e-6] [PASS]
+  (2B) Full-space P->Q cont pol/D_Lay: J0<=[0.0311210 +/- 1.15e-8], K<=[0.248968 +/- 9.18e-8], J>=2(m=l)<=[0.00407373 +/- 2.13e-9] [PASS]
+  (2C) Exact arb CIS: n=2(2s->2p)=[0.246886 +/- 2.46e-7], n=2(filled M)=[0.203525 +/- 4.38e-7], min(P_n->Q_n, n=3..8)=[0.706659 +/- 1.57e-7] [PASS]
+  (2D) FDL+EXCHBOUND CIS: C_T=[1.06732 +/- 2.01e-6], P_n->Q_n(n>=10)>[0.0091897 +/- 3.83e-8], (n>=78)>[0.50040 +/- 3.68e-6] [PASS]
+  (2E) Coupled Q1 Kato+FDL cross: c1(n=2)=[0.25193 +/- 1.16e-6], c2(n=2)=[0.50386 +/- 2.32e-6], c2(n=20)=[0.059408 +/- 2.30e-7]; acb rats=([0.74188 +/- 4.85e-6], [0.31932 +/- 4.40e-6], [0.80035 +/- 3.87e-6]) <= 1 [PASS]
+  PASS: MOD2_PREREQ1_HS_CIS_COUPLED_Q1_CERTIFIED
+
+=== MOD3: PREREQ #2a — FULL M=8 (2d=4) & M=10 (2d=6) FOCK ALGEBRA & Pi_{m'} SCHUR ===
+  (3A) M=8 (2d=4, Z=100) m'=1: D=[0.00386912 +/- 3.23e-9], Pi-Schur rat=[0.9979702 +/- 1.93e-8], Euler=[4.09e-122 +/- 2.81e-125], split=[1.37e-122 +/- 1.18e-125], mmqq=[2.443e-8 +/- 4.99e-12] [PASS]
+  (3B) M=8 (2d=4, Z=100) m'=3: D=[0.00386404 +/- 1.39e-9], Pi-Schur rat=[0.9990323 +/- 1.34e-8], Euler=[1.01e-123 +/- 2.10e-126], split=[2.53e-124 +/- 2.40e-128], hole-NO cut=3.0x [PASS]
+  (3C) M=10 (2d=6, Z=200) m'=1: D=[0.00168636 +/- 6.23e-10], Pi-Schur rat=[0.9981695 +/- 2.54e-8], Euler=[2.52e-112 +/- 1.42e-116], mmqq=[2.443e-8 +/- 4.99e-12] [PASS]
+  (3D) M=10 (2d=6, Z=200) m'=5: D=[0.00168995 +/- 3.40e-9], Pi-Schur rat=[0.9968992 +/- 4.63e-8], Euler=[1.13e-124 +/- 6.77e-128], hole-NO cut=5.0x [PASS]
+  (3E) M=8 complex 140-dps acb P_phi+/Q_phi+ max_err=[4.79e-123 +/- 2.34e-126] [PASS]
+  PASS: MOD3_EXACT_FOCK_M8_M10_CERTIFIED
+
+=== MOD4: PREREQ #2b — O(D_Lay) BUDGET & 0w ALL-n MM->Q_{>n}Q_{>n}+CONT TAIL ===
+  (4A) 0w MM->Q>nQ>n+cont: n>=2<=[0.55929 +/- 3.10e-6], n>=4<=[0.16116 +/- 3.68e-6], n>=10<=[0.054725 +/- 6.43e-8], n>=100 tail<=[0.025913 +/- 5.37e-9] [PASS]
+  (4B) Shell-n exact arb (n=2..8, all l0): c1<=[0.0073024 +/- 2.06e-8], ca(PP->MQ)<=[0.0090949 +/- 2.69e-8], cb(PM->QQ)<=[0.010668 +/- 4.13e-7], cc_opp<=[0.11123 +/- 5.61e-7], cc_tot(m'=1)<=[0.15612 +/- 2.05e-6], cc_tot(2d-1)<=[0.12228 +/- 7.38e-7], PP->MM<=[0.11873 +/- 4.16e-6], PM->MM<=[0.025025 +/- 9.87e-8] [PASS]
+  (4C) V_MQQQ/(2 d_sub)<=[0.16292 +/- 4.22e-6] < 0.20; shell-n sum<=[0.29102 +/- 3.10e-6]; tot(n=2,l0=0,0w I_ub)<=[0.72302 +/- 3.95e-6] < 1; tot(n=4..8,m=l)<=[0.51575 +/- 2.81e-6] < 1 [PASS]
+  PASS: MOD4_O_DLAY_BUDGET_AND_TAIL_CERTIFIED
+
+=== MOD5: 29 GENUINE VERIFIER-INVOKING NEGATIVE CONTROLS ===
+  29/29 genuine verifier-invoking negative controls REJECTED:
+  NC01_155n2_overstated_n2_l0, NC02_155n2_overstated_n20_l1, NC03_155n2_overstated_n20_l19, NC04_Q1nn_naive_cSOS_fails, NC05_un_normal_ordered_2d_blowup, NC06_M8_nonzero_MMQQ, NC07_M10_nonzero_MMQQ, NC08_bare_1s2_triplet_unstable, NC09_IMS_l0_wrong_rhs, NC10_DLay_060_too_high, NC11_bare_Jensen_045_fails, NC12_CIS_n2_050_fails, NC13_FDL_CIS_n5_fails, NC14_FDL_CIS_M_n20_fails, NC15_MMQQ_same_spin_nonzero, NC16_MMQQ_underest_012, NC17_PnQn_Kphi_nonzero, NC18_ck_bound_1over2kp1_false, NC19_MM_QgtN_n2_010_fails, NC20_VMQQQ_010_fails, NC21_nan_ball_rejected, NC22_inf_ball_rejected, NC23_kato_constant_false, NC24_sobolev_half_n_false, NC25_far_region_ln3_false, NC26_CT_halved_rejected, NC27_hardy_missing_4_fails, NC28_Zc_5_fails_P11a_eta, NC29_Theorem1_nonlocal_r2_K_commutator_trap
+  PASS: MOD5_NEGATIVE_CONTROLS_CERTIFIED
+
+=== PASS: R132_L12_SW_A2_P62A_SUBSHELL_M1_2DM1_CERT (c_Lay_F0>=[0.351380 +/- 2.40e-7], min_n2E=[0.532736 +/- 4.16e-7], min_ndsub=[0.372389 +/- 1.94e-7], NC=29/29, dps=140, elapsed=[27.671 +/- 2.01e-4]s) ===

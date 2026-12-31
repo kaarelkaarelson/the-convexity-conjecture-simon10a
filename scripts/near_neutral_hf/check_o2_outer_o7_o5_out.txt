@@ -1,0 +1,72 @@
+=== R132-L13 AST=0 140-DPS VERIFIER — PATCHED THM E' & THM F' (PARTS 1-2) ===
+=== SELF AST AUDIT: violations=0 ===
+
+=== MOD1: PATCHED THEOREM E' — O2 SIGN-BUG SEAL & HALF-SHARE SUBADDITIVITY ===
+  (1A) O2 sealed: E_cut=-I1/4 => He gap=+4311/20000, Mg++ gap=+29411/40000 (both > 0!) [PASS]
+  (1B) Non-proj 6x6 I-Q_ge <= gamma+Q_< (min_piv=0>=0), interlacing 3<=3+1<=4 [PASS]
+  (1C) Closed-shell & open-shell GHF 4-way split (Ka,Kb PSD), Patch 5 -eps_a,-eps_b<=C0(q) [PASS]
+  PASS: MOD1_THEOREM_E_O2_SEAL_CERTIFIED
+
+=== MOD2: PATCHED THEOREM E' PART 1 — dim Q_< <= C(C_0^cat) ===
+  (2A) HLW(2000) LT: K_LT=[1.80876408 +/- 2.00e-9] < K_cl=[2.87123400 +/- 1.89e-10], L1=[0.0764212224 +/- 3.35e-11], L1(1/4)=[0.216151858 +/- 4.37e-10] [PASS]
+  (2B) Patch 4 R_0'=(32 C_ind^2 C_0)^(-1): m_psi(B_R0') <= 0.25000000 == 1/4 [PASS]
+  (2C) Patch 2+3: alpha=sqrt(mu K_LT)/(2 C_LO), kin=[0.90438204 +/- 9.98e-10]==K_LT/2, L=[12800.0 +/- 1e-6], IMS(4/L)=[0.000416715 +/- 4.95e-10]<mu/8 [PASS]
+  (2D) Region 2 |A'|<=(32pi/3)L^3, 1-1/4-1/6=7/12, Young const=[2.7322079 +/- 1.62e-9], M_rem=5/12 [PASS]
+  PASS: MOD2_THEOREM_E_PART1_DIM_QLT_CERTIFIED
+
+=== MOD3: PATCHED THEOREM E' PART 2 — OUTER O7 (|x| > R_1) ===
+  (3A) Outer J_h cutoff R_1/2: coeff=2/R_1 + 2||grad(eta phi_h)||_2, R_1/4<=R_Sol/32 [PASS]
+  (3B) Non-comm IMS (6x6 rational rot): exact id, err=2304/15625!=0, HS^2=1201/100 [PASS]
+  (3C) Patch 1 L^(5/2) acb: c=2 [[184.50552 +/- 4.99e-7],[184.50872 +/- 4.31e-6]]<=[197.39209 +/- 1.98e-6]; c=4 [[1506.2114 +/- 3.73e-5],[1506.2295 +/- 8.14e-6]]<=[1579.1367 +/- 4.18e-6] (>> wrong [1116.6183 +/- 2.81e-5]!) [PASS]
+  (3D) Patch 4 R_2 (256, Lambda_0=64 C): m_lo=0.062500000, ||1_B v||^2<=0.25000000, Young rem=1/4 [PASS]
+  PASS: MOD3_THEOREM_E_PART2_OUTER_O7_CERTIFIED
+
+=== MOD4: PATCHED THEOREM F' — STRONG-CATION O5 GLOBAL Q_ge (PARTS 1-2 ONLY) ===
+  (4A) Non-collinear 6x6 FDL Tr(A)I-A PSD: min_piv=54451531/66977880 > 0 [PASS]
+  (4B) Part 1: c1=[0.0046530458 +/- 7.27e-12], cH=[0.05435020 +/- 1.20e-9], CF(16Z)=[1112.604 +/- 2.58e-4] (Z>[1.5324e+12 +/- 3.28e+7], N<=c1Z: Z>[35351.77 +/- 3.24e-4])
+       Tighter T<2Z^2 (||Jh||<4Z): CF'=[661.5584 +/- 4.95e-5] (Z>[1.9155e+11 +/- 4.10e+6]), N<=c1Z: Z>[4418.971 +/- 2.91e-4], N=1: Z>32 [PASS]
+  (4C) Part 2: eps2=[0.001286669788 +/- 2.36e-13], Z_exp=[0.250107315 +/- 4.66e-10], lnZ_exp=[1.50064389 +/- 2.80e-9] (> 1/4, 3/2) [PASS]
+  (4D) Part 3 KILLED (exact C_0^(1/2) cancel): q_exp=4eps2/(3(3-eps2))>0, eps2=0 => ln Z -> inf [PASS]
+  PASS: MOD4_THEOREM_F_STRONG_CATION_QGE_CERTIFIED
+
+=== MOD5: 36 GENUINE VERIFIER-INVOKING NEGATIVE CONTROLS (NC01..NC36) ===
+  NC01_O2_old_sign_bug_neutral_He: REJECTED (O2 sign failure: E_cut + I1/2 = -973/2000 <= 0)
+  NC02_O2_old_sign_bug_cation_Mgpp: REJECTED (O2 sign failure: E_cut + I1/2 = -30747/20000 <= 0)
+  NC03_O2_Ecut_at_minus_half_I1: REJECTED (O2 sign failure: E_cut + I1/2 = 0 <= 0)
+  NC04_nonproj_gamma_missing_Qlt: REJECTED ((gamma + Q_<) - (I - Q_ge) not PSD: negative pivot -2/5 at 1)
+  NC05_half_share_closed_factor_2: REJECTED (Closed-shell split requires >= 4, got (2, 2))
+  NC06_openshell_factor_2_not_4: REJECTED (Open-shell split requires >= 4, got (2, 2))
+  NC07_openshell_nonPSD_Kb: REJECTED (K_b not PSD: negative pivot -3 at 1)
+  NC08_openshell_core_eps_b_gt_C0: REJECTED (Valence hypothesis violated: (-eps_a, -eps_b)=(1, 100) > C_0=10)
+  NC09_Cauchy_interlacing_drop_Qlt: REJECTED (Cauchy interlacing violated: 2 > 0 + 1)
+  NC10_Patch4_old_R0p_16_fails: REJECTED (Patch 4 R_0' fails m<=1/4: m^2=1/8 > 1/16 (m=[0.353553 +/- 3.91e-7] > 1/4))
+  NC11_Patch4_R0p_above_r0_half: REJECTED (R_0' exceeds r_0/2: ratio=1 > 1/2 (breaks R_Sol/8 anchor!))
+  NC12_Patch2_EX_anchor_at_bZ: REJECTED (Anchoring E_X at b_Z blows up as Z^5 (not O(1))!)
+  NC13_Patch2_L_below_2R0p: REJECTED (L=[0.100000 +/- 3e-11] < 2 R_0'=[0.200000 +/- 3e-11] (far exchange leaks!))
+  NC14_Patch2_alpha_missing_2: REJECTED (Weighted FDL consumes [3.6175282 +/- 4.40e-8] > K_LT/2=[0.90438204 +/- 9.98e-10])
+  NC15_Patch3_L_below_16Cphi_mu: REJECTED (Phi(L/2)=[0.00250000 +/- 3e-13] > mu/8=[0.00125000 +/- 3e-13])
+  NC16_Patch3_L_below_16_sqrtmu: REJECTED (IMS kin=[0.00500000 +/- 3e-13] > mu/16=[0.000625000 +/- 3e-14])
+  NC17_Patch3_L_below_128_mu: REJECTED (IMS FDL=[0.00166667 +/- 3.34e-9] > mu/16=[0.000625000 +/- 3e-14])
+  NC18_LT_Solovej_20_49_OCR_trap: REJECTED (K_LT=[20.490000 +/- 3e-11] exceeds semiclassical ceiling K_cl=[2.8712340 +/- 1.90e-10]!)
+  NC19_LT_quarter_Lap_missing_2_32: REJECTED (L_1(1/4)=[0.076421222 +/- 4.34e-10] < 2^(3/2)*L_1(1/2)=[0.21615186 +/- 1.57e-9])
+  NC20_M_sum_coeff_bad_margin: REJECTED (Insufficient closure margin: 1 - 1/2 - 1/2 = 0 < 7/12)
+  NC21_outer_Jh_cutoff_at_R1: REJECTED (Cutoff ratio 1 >= 1 leaves |x - y| = 0 singularity!)
+  NC22_noncomm_IMS_wrong_sign: REJECTED (Non-commuting IMS identity failed: lhs=-69921/78125 != rhs=-60129/78125)
+  NC23_noncomm_IMS_drop_err: REJECTED (Illegal drop of -(I-Q_ge)W error: term1=-2601/3125 != diag_neg=-10701/15625 (err=2304/15625))
+  NC24_Patch1_WRONG_40sqrt2_pi2: REJECTED (Minkowski L^(5/2) const REFUTED for c=4: claimed=[1116.6183 +/- 2.81e-5] < Gauss_LB=[1506.2114 +/- 3.73e-5])
+  NC25_Patch1_wrong_2Jh_5pi2: REJECTED (Minkowski L^(5/2) const REFUTED for c=2: claimed=[98.696044 +/- 1.10e-8] < Gauss_LB=[184.50552 +/- 4.99e-7])
+  NC26_Patch4_old_R2_128_fails: REJECTED (Patch 4 R_2 fails m_lo<=1/16: m_lo=[0.0883883 +/- 4.77e-8] > 1/16)
+  NC27_Patch4_Markov_32_fails: REJECTED (Markov Lambda_0 fails ||v_hi||<=1/4: ||v_hi||^2=1/8 > 1/16)
+  NC28_Patch4_forget_norm_sq: REJECTED (Forgot norm-squared: ||v_lo||+||v_hi||=0.500000 > 1/4)
+  NC29_ThmF_nonFDL_PSD_kill: REJECTED (A = X gamma X not PSD: negative pivot -3 at 1)
+  NC30_ThmF_wrong_CF_exp_1_2: REJECTED (Thm F' Part 1 failed: 2||J_h||=1.60000e+13 >= I_1/4=[1.38782e+5 +/- 0.251])
+  NC31_ThmF_Part1_Z_lt_CF4_empty: REJECTED (Empty regime: q=[3.5184e+10 +/- 3.65e+5] > Z=1.0000e+10)
+  NC32_ThmF_N_le_c1Z_Z_lt_4419: REJECTED (Thm F' Part 1 failed: 2||J_h||=32000.0 >= I_1/4=[31652.8 +/- 0.0480])
+  NC33_ThmF_WRONG_Z14_lnZ34: REJECTED (Thm F' Part 2 Z-exp underclaimed: 0.250000000 < [0.250107315 +/- 4.66e-10])
+  NC34_ThmF_Z14_lnZ32_no_eps2: REJECTED (Thm F' Part 2 Z-exp underclaimed: 0.250000000 < [0.250107315 +/- 4.66e-10])
+  NC35_ThmF_Part3_C0sqrt_cancel_kill: REJECTED (Thm F' Part 3 KILLED by C_0(q)^(1/2) cancellation: ratio=[27.8503 +/- 2.26e-5] >= 1)
+  NC36_ThmF_overclaim_dimQlt_O1: REJECTED (False claim: dim Q_< = O(1) fails for growing cation q=1.0000e+6 >> 1)
+  PASS: 36/36 genuine verifier-invoking negative controls REJECTED!
+
+=== RUNTIME: 0.15s (ctx.dps=140) ===
+=== PASS: R132_L13_U4B_THME_SW_A5_O2_OUTERO7_AND_O5QGE_CERT (NC=36/36, dps=140) ===

@@ -1,0 +1,60 @@
+=== R14-CROSSMIX Standalone Zero-Float 65-dps flint.arb Checker ===
+[0] AST ZERO-FLOAT AUDIT: PASS (0 float literals, 0 float/numpy/scipy refs)
+
+[1] Exact rational (Fraction) CROSSMIX, EKT, Contraction, Double-Fail & Wronskian
+  1a. [EXACT FRAC] Generalized skew-kernel, EKT-Crossmix & contraction ALL exact (0 error)
+  1b. [EXACT FRAC] Double-fail witness: D_cre=-7/25, D_ann=-7/25, D_mix=1/5 == D_true (||M||=15/7>1, s=3/5)
+  1c. [ARB] DLN 2024 t=0: D=-0.037857 < 0, occ_2=(0, 1) not subset of occ_4=(2, 3, 4, 5) => chi==0
+  1d. [EXACT FRAC] Exact (N=2,l=0) Wronskian quadratic identity & g_0(2)=464/6561 verified
+
+[2] Exact closed-form hydrogenic certification for n = 1..9 (N = 2..10, ZERO quadrature)
+  2a. [EXACT ARB] n=1 (N=2): F0(2s)=77/512=0.150390, F0(2s2p)=83/512, G1(2s2p)=45/512=0.087891, F0(2p)=0.181640, F2(2p)=0.087891
+  n= 1 (N= 2): F0>=0.150390 d_min>=0.070720 S2/F0<=0.1211 theta=0.39 margin>=0.053142
+  n= 2 (N= 3): F0>=0.066406 d_min>=0.074468 S2/F0<=0.0649 theta=0.14 margin>=0.008062
+  n= 3 (N= 4): F0>=0.037271 d_min>=0.065527 S2/F0<=0.0450 theta=0.49 margin>=0.028255
+  n= 4 (N= 5): F0>=0.023829 d_min>=0.056876 S2/F0<=0.0346 theta=0.49 margin>=0.022183
+  n= 5 (N= 6): F0>=0.016539 d_min>=0.049790 S2/F0<=0.0281 theta=0.49 margin>=0.015611
+  n= 6 (N= 7): F0>=0.012147 d_min>=0.044101 S2/F0<=0.0237 theta=0.49 margin>=0.011573
+  n= 7 (N= 8): F0>=0.009298 d_min>=0.039500 S2/F0<=0.0205 theta=0.49 margin>=0.008919
+  n= 8 (N= 9): F0>=0.007346 d_min>=0.035729 S2/F0<=0.0180 theta=0.49 margin>=0.007082
+  n= 9 (N=10): F0>=0.005949 d_min>=0.032592 S2/F0<=0.0161 theta=0.49 margin>=0.005758
+
+[3] 65-dps flint.arb certification of Sonin-Polya + All-n Alkali Theorem (n>=11999 & n=1..9)
+  3a. [ARB] Sonin-Polya N^3 E_B(4) >= 0.108091 (ALL N>=3; tail N>=500: 0.108091)
+      => c_W >= 0.214965, self-contained J_P(n+1,l)-J_P(n+1,0) >= 0.000672/n (ALL n>=24, l>=1)
+  3b. [ARB] K_LT<=0.447410  c_beta<=0.479125  C_HLS(12/5)<=14.929568  C1<=4.883004
+  3c. [ARB] Combined EXCHB30v2+HKQUADRATICv2 band: g_l(N)-g_0(N) >= (1/200)*l(l+1)/N (ALL N>=12000, 1<=l<=N-1; slope_lo>=0.0806, slope_hi>=0.0460)
+  3d. [ARB] ALL n >= 11999 CERTIFIED at Z >= 250000 * n^8!
+      Tightest margin at n=11999: cc01=7.3776e-04  cc01=7.3776e-04  master=1.9996e-01
+  3e. [ARB] n=1 (N= 2, e=  3): CERTIFIED at Z >= 5000000 * n^8  (cc01=1.2850e-02, master=1.0086e-02)
+  3e. [ARB] n=2 (N= 3, e= 11): CERTIFIED at Z >= 250000 * n^8  (cc01=2.5852e-02, master=4.9675e-04)
+  3e. [ARB] n=3 (N= 4, e= 29): CERTIFIED at Z >= 50000 * n^8  (cc01=3.0357e-02, master=4.9925e-02)
+  3e. [ARB] n=4 (N= 5, e= 61): CERTIFIED at Z >= 10000 * n^8  (cc01=1.6824e-02, master=4.6284e-02)
+  3e. [ARB] n=5 (N= 6, e=111): CERTIFIED at Z >= 10000 * n^8  (cc01=2.4157e-02, master=7.6536e-02)
+  3e. [ARB] n=6 (N= 7, e=183): CERTIFIED at Z >= 10000 * n^8  (cc01=2.9064e-02, master=9.1203e-02)
+  3e. [ARB] n=7 (N= 8, e=281): CERTIFIED at Z >= 10000 * n^8  (cc01=3.2601e-02, master=1.0027e-01)
+  3e. [ARB] n=8 (N= 9, e=409): CERTIFIED at Z >= 10000 * n^8  (cc01=3.5279e-02, master=1.0661e-01)
+  3e. [ARB] n=9 (N=10, e=571): CERTIFIED at Z >= 10000 * n^8  (cc01=3.7379e-02, master=1.1137e-01)
+  3f. [ARB] UNIFIED CONSTANT C_* = 5000000 (C_tail=250000, max C_fin=5000000)
+      Cross-sector pair overlap check (n>=11999): ||Psi_0||^2 <= 1.8695e-04 (s > 0.99!)
+
+[4] Strict Negative Controls (15 controls; ALL must be rejected)
+  NC01 [REJECTED]: Wrong cross-sign (+w) gives D=-11/20 < 0 (true +1/5)
+  NC02 [REJECTED]: Wrong EKT -(J-K)[dg] sign rejected (diff=24/25 != 0)
+  NC03 [REJECTED]: Falsified Tr(|gam-P|)<=4t rejected (true 0.63245 > 0.40000)
+  NC04 [REJECTED]: Falsified chi^dag chi <= (1/2)Sm rejected (eig 1 > 1/2)
+  NC05 [REJECTED]: Falsified DLN t=0 convexity rejected (D < -0.037 < 0)
+  NC06 [REJECTED]: Falsified Core-Relax factor 1 rejected (actual -0.01337 < -0.01020; -4 bound -0.04081)
+  NC07 [REJECTED]: Falsified Davis-Kahan c/(2D) rejected (sin^2=0.10956 > 0.04000)
+  NC08 [REJECTED]: Falsified Wronskian sign (+(l+1)^2/r^2) rejected (13/32 != 1/8)
+  NC09 [REJECTED]: Falsified J_1s(2p)-J_1s(2s) > 17/243 rejected (exact 16/243)
+  NC10 [REJECTED]: Falsified F^0(2s,2s) >= 1/6 rejected (exact 77/512 = 0.15040)
+  NC11 [REJECTED]: Falsified theta=1/20 at n=2 rejected (margin=-0.01973 < 0)
+  NC12 [REJECTED]: Falsified n=1 without W(2p^2) rejected (-0.06553 < 0)
+  NC13 [REJECTED]: Falsified C_tail/10 = 25000 rejected at n=11999 (failed: ['cc01'])
+  NC14 [REJECTED]: Falsified band coeff 1/50 at l=1 rejected (0.01465 < 0.04000)
+  NC15 [REJECTED]: Falsified naive trim ||P1 H u2||^2/g rejected (actual 1/10 > naive 10/10201)
+  ALL 15/15 NEGATIVE CONTROLS REJECTED!
+
+=== SUMMARY (runtime 5.83s, peak RSS ~30 MB) ===
+CROSSMIX PASS: exact skew-kernel+EKT+contraction+double-fail (D_cre=-7/25, D_ann=-7/25, D_mix=+1/5) + DLN t=0 (D<0, chi=0) + Wronskian/Sonin-Polya (c_W>=0.2149) + All-n Alkali Open-Shell D(N_n+1,Z)>0 certified for n in {1..9} U [11999,inf) at Z>=5000000*n^8 (tail C=250000; n=1..9 exact closed-form Gamma); 15/15 negative controls rejected

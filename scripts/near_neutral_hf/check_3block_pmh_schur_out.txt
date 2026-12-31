@@ -1,0 +1,64 @@
+=== SELF AST AUDIT: violations=0 ===
+
+=== MOD1: COMPLETE 3-BLOCK (P, M, H) SCALE-INVARIANT MASTER THEOREM ===
+  (1A) Exact fmpq: alpha-decoupling PSD EXACT, GH 3-block iterated peel F=109/23 (F*M^-1_00==1) [PASS]
+  (1B) 100/100 non-comm (P,M,H) 140-dps arb (J=1..1e-18, neg_D0=31): max_rel_tight=2.472e-92, min_margin/J=1.16879 [PASS]
+  (1C) Scale-inv t_2(P,M,H) exact J=1..1e-18 cancellation: max_err=3.543e-95 (<1e-85) [PASS]
+  (1D) 50/50 Diagonal-A 3-block (B_M===0, alpha=0, a_neg=0.2, mu_A=0.7, J=1..1e-12): min_piv_S/J=1.00390 > 0 [PASS]
+  (1E) Exact 1s Mb<=0.6074442 (2Mb=1.21489<1.5), t2(H,1.5)=0.184136, t2(MH,2.0)=0.418671, t2(MH,A=0.7)=0.469577 < 1 [PASS]
+  (1E) Exact 2s Mb(0)=51/77, Mb<=0.6639560, 2*Mb=1.32791 < 1.5 (margin=0.172088) [PASS]
+  PASS: MOD1_3BLOCK_PMH_SCALE_INV_MASTER_THEOREM_CERTIFIED
+
+=== MOD2: PART 2 -- NC04 DISPROOF, SONIN-POLYA/LG WKB, & SOLOVEJ LEM 7.1 ===
+  (2A) 3D Fermi-pseudopotential (r_c/R=1e-3 -> 1e-6): <1/r>/J_hh LB = 4.0561 -> 9.0494 (grows as ln(R/rc)!) [PROVED]
+  (2B) Sonin-Polya (k=sqrt(20/r), r: 1->0.2): f(r)<=f(r0)=0.364082, max_excess=-7.496e-6 [PASS]
+  (2C) Liouville-Green: mantle q===0 EXACT (E_LG err=4.779e-139), Coulomb core int|q|k<=0.2651650 (exp=1.303646), TF int_1^25=0.325552 [PASS]
+  (2D) Solovej Lem 7.1 |x| Xi^2 IMS-Hardy (100 3D arb): max_err=5.862e-139 [PASS]
+  PASS: MOD2_NC04_FERMI_DISPROOF_LG_WKB_AND_SOLOVEJ71_CERTIFIED
+
+=== MOD3: PART 3 -- OPEN-SHELL HOLDOUTS (aa BF & ab FIXED-S_z BLLS) ===
+  (3A) 100/100 non-comm `aa` zero-DC (V=J-K) max_err=7.958e-135, Sc-like BF S_aa=0.327785 > 0 [PASS]
+  (3B) 100/100 non-comm fixed-S_z ab BLLS identity max_err=2.745e-135 [PASS]
+  (3C) Fe* sp=6-like witness: blls_sw=-1/20<0, blls_ns=(1/5,1/4)>0, H22-E=7/12>0 [PASS]
+  PASS: MOD3_OPENSHELL_HOLDOUT_IDENTITIES_CERTIFIED
+
+=== MOD4: 18 GENUINE VERIFIER-INVOKING NEGATIVE CONTROLS ===
+  NC01_DLN_star_5_U4: REJECTED (W_cl=-2<0)
+  NC02_NC04_bimodal_spike: REJECTED (Mb_lb=8.3340>gamma=0.900)
+  NC03_broken_noncomm_PM_drop: REJECTED (diag_SPD=True, true_min_piv=-1/8<0)
+  NC04_wrong_sign_muc_le_2Mb: REJECTED (reason=mu_c <= 2*Mb or invalid Mb/J_hh)
+  NC05_broken_MH_cross_drop: REJECTED (min_piv=-1/2<0 (correct is 2*(mu-Mb)!))
+  NC06_dropped_BGinvB_Woodbury: REJECTED (LHS=20.0000>RHS_bad=5.04982)
+  NC07_alpha_eq_1_rejected: REJECTED (reason=alpha not in (0,1))
+  NC08_nonPSD_Vres: REJECTED (H0+V_bad=-1/2<0)
+  NC09_Fermi_pseudopot_unbounded: REJECTED (ratio_lb=9.0494>2)
+  NC10_SoninPolya_increasing_k: REJECTED (f(r)-f(r0) max_excess=0.070022>0)
+  NC11_LG_wrong_q_sign: REJECTED (q_bad=6!=0 (should be 0!))
+  NC12_Solovej71_dropped_IMS: REJECTED (LHS=25/16>RHS_bad=9/16)
+  NC13_Ftrip_2well_mixed: REJECTED ((m(1-m))^3=1/64>(t/Jii)^2=1/10000000000)
+  NC14_aa_wrong_plus_Kab: REJECTED (diff=2/5!=0)
+  NC15_ab_fixedSz_swapped_u: REJECTED (residual=2/5!=0)
+  NC16_ab_fixedSz_spinFlip_claim: REJECTED (blls_sw=-1/20<0)
+  NC17_Woodbury_nonSPD_SBF: REJECTED (reason=S_BF not SPD)
+  NC18_scale_inv_minus_Jhh: REJECTED (hh_bad=-6/7<0)
+  PASS: 18/18 genuine verifier-invoking negative controls REJECTED!
+
+=== PASS: R104_L1_U4A_3BLOCK_PMH_SCALE_INV_HF_MBUMP_AND_OPENSHELL ===
+        0.77 real         0.75 user         0.01 sys
+            37421056  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3706  page reclaims
+                  36  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 134  involuntary context switches
+         15363998788  instructions retired
+          2968685027  cycles elapsed
+            26640864  peak memory footprint

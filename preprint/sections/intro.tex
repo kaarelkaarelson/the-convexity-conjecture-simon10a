@@ -1,0 +1,92 @@
+% Helper environments matching fast-ecdlp v2 conventions.
+\numberwithin{theorem}{section}
+\newcommand{\fixedthmname}{}
+\theoremstyle{titleline}
+\newtheorem*{fixedthm*}{\fixedthmname}
+\newenvironment{named}[1]{\renewcommand{\fixedthmname}{#1}\begin{fixedthm*}}{\end{fixedthm*}}
+\theoremstyle{titlelineup}
+\newtheorem*{fixeddef*}{\fixedthmname}
+\newenvironment{nameddef}[1]{\renewcommand{\fixedthmname}{#1}\begin{fixeddef*}}{\end{fixeddef*}}
+\theoremstyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The problem.}
+Let $H_N(Z)$ be the non-relativistic spin-$\tfrac12$ single-nucleus Coulomb Hamiltonian of $N \ge 1$ electrons in the field of a fixed nucleus of real charge $Z > 0$,
+\[
+H_N(Z) := \sum_{i=1}^{N} \left(-\tfrac12 \Delta_i - \frac{Z}{|x_i|}\right) + \sum_{1 \le i < j \le N} \frac{1}{|x_i - x_j|},
+\]
+acting on the antisymmetric Hilbert space $\mathcal{H}_N^{\mathrm{F}} := \bigwedge^N L^2(\R^3; \C^2)$, with ground-state energy $E^{\mathrm{F}}(N, Z) := \inf \sigma(H_N(Z))$ and $E^{\mathrm{F}}(0, Z) := 0$. Simon's Problem~10A~\cite{simon1984,simon2000} (closely tied to Lieb's convexity question~\cite{lieb1983} and Open Problem~2 of Lewin~\cite{lewin2025}) asks whether $E^{\mathrm{F}}(\cdot, Z)$ is convex in the electron number:
+\begin{equation}\label{eq:simon10a}
+D^{\mathrm{F}}(N, Z) := E^{\mathrm{F}}(N-1, Z) + E^{\mathrm{F}}(N+1, Z) - 2 E^{\mathrm{F}}(N, Z) \ge 0 \qquad \forall\, N \ge 1,\;\forall\, Z > 0.
+\end{equation}
+Physically, $D^{\mathrm{F}}(N, Z) = I(N, Z) - A(N, Z) \ge 0$ states that the ionization energy $I(N, Z) := E^{\mathrm{F}}(N-1, Z) - E^{\mathrm{F}}(N, Z)$ never falls below the electron affinity $A(N, Z) := E^{\mathrm{F}}(N, Z) - E^{\mathrm{F}}(N+1, Z)$, equivalently that no atomic species spontaneously disproportionates ($2 X \to X^+ + X^-$). The conjecture has been open for forty-two years.
+
+The restriction to a \emph{single} nucleus is strictly necessary. In three dimensions, multi-center counterexamples disprove the general external-potential and multi-nuclear versions: Di~Marino, Lewin and Nenna~\cite{dmln2024} constructed a six-nucleus fractional-charge counterexample (which already fails in Hartree--Fock theory), Gould and Kronik~\cite{gouldkronik2026} studied non-convex multi-center Coulomb systems, and December~2026 preprints by Goel~\cite{goel2026} (12-proton and $4N$-proton positive ions) and Nie~\cite{nie2026} (proving eight clamped protons are necessary and sufficient for an electron-number jump at complete dissociation) established integer-charge molecular counterexamples. No geometry-blind method (optimal transport, strictly correlated electrons, or generic reflection positivity) can settle~\eqref{eq:simon10a}; any proof must exploit the spherical symmetry and Coulomb structure of a single nucleus.
+
+\paragraph{Context and sister problem.}
+Simon's Problem~10A sits beside the ionization (excess-charge) conjecture, Problem~9 / 10B: that the maximal number of bound electrons $N_c(Z)$ satisfies $N_c(Z) \le Z + C$ (physically $Z + 1$ or $Z + 2$). Lieb~\cite{lieb1984} proved $N_c(Z) < 2Z + 1$, Nam~\cite{nam2012} proved $N_c(Z) < 1.22 Z + 3 Z^{1/3}$, Hundertmark, Pattakos and Schulz~\cite{hps2025} sharpened this to $1.1185 Z + O(Z^{1/3})$, Canli~\cite{canli2026} proved explicit Pauli-principle bounds $N_c(Z) < 1.0774 Z + 7.59$, Solovej~\cite{solovej2003} established $N_c^{\mathrm{HF}}(Z) \le Z + C$ in Hartree--Fock theory, and an October~2026 release~\cite{openai2026excess} (with Lean~4 formalizations of the atomic ionization and radius bounds by Xu~\cite{xu2026}) announced $N_c(Z) \le Z + C$. In Lean~4, Armstrong and Loher~\cite{armstrongloher2026} formalized stability of matter, Lieb's bound $N < 2Z + 1$, and Thomas--Fermi theory, and a December~2026 repository~\cite{mucoucah2026} formalized the statement of atomic convexity on top of~\cite{armstrongloher2026} together with elementary known cases ($N = 1$, $Z = 1$, $N \ge 2Z$, and conditional $Z = 2$ reductions). Even given $N_c(Z) \le Z + C$, convexity~\eqref{eq:simon10a} remains open across four conceptual regimes: compact dianions $N \in [Z+2, Z+C]$, universal single-atom Hartree--Fock convexity ($3 \le N \le Z$), full-$N$ near-neutral correlation cancellation, and near-circular degenerate shells in the $Z \to \infty$ limit.
+
+\paragraph{Scope of this preprint.}
+Simon's Problem~10A is \emph{not} solved unconditionally here. This preprint records the verified partial closures, structural reductions, conditional/analytic arguments, Lean~4 formalizations, zero-float ball-arithmetic certificates (\texttt{flint.arb}, 120--140 decimal digits), sharp mathematical obstructions, and concrete open problems established across our investigation. Every claim is tagged by its exact verification tier (Lean~4 formalization, zero-float ball arithmetic, analytic proof or reduction, explicit obstruction/counterexample, or open problem); see Section~\ref{sec:scope} for full scope boundaries and self-audit withdrawals. Figure~\ref{fig:phase} maps the verified full-$L^2$ regions against the open regimes in the $(N, Z)$ plane.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/phase_diagram.pdf}
+\caption{Verified full-$L^2(\R^{3N})$ closures against the open regimes of Simon's Problem~10A in the $(N, Z)$ plane. Solid dark-green lines and points indicate unconditional full-$L^2$ proofs certified in zero-float \texttt{flint.arb} or exact arithmetic; teal squares mark closed-shell numbers $N_c = \tfrac13 n_F(n_F+1)(2n_F+1)$ sealed for all $Z \ge 266.251\, N_c^{4/3}$ (Theorem~3).}
+\label{fig:phase}
+\end{figure}
+
+\paragraph{Main results.}
+We summarize the seven positive theorem blocks and one obstruction block established in this work.
+
+\begin{named}{Theorem 1 (Global convex-envelope reduction; Section~\ref{sec:envelope}, Lean~4)}
+Let $E : \N \to \R$ be monotone non-increasing with finite stabilization $E(n) = E(N_c)$ for all $n \ge N_c$. If discrete convexity fails at some $N_0 \ge 1$, then the lower convex envelope touches $E$ at consecutive contact points $0 \le N_1 < N_0 < N_2 \le N_c$ with a strictly negative supporting slope $\mu < 0$ such that $E(n) \ge E(N_1) + \mu(n - N_1)$ globally, $E(N_2) < E(N_2 - 1)$, and $E(N_1) < E(N_1 - 1)$ whenever $N_1 \ge 1$. Consequently, no unbound continuum anion ever appears in a convexity violation, any total-number-conserving two-copy unitary lowering $E(N_1) + E(N_2)$ rules out $(N_1, N_2)$, and the neutral/cationic sector $N \le Z$ decouples from dianion non-binding.
+\end{named}
+
+\begin{named}{Theorem 2 (Exact low-$Z$, low-$N$, second-period, and $s$-wave closures; Section~\ref{sec:envelope})}
+On the full continuum space $\mathcal{H}_N^{\mathrm{F}}$, $D^{\mathrm{F}}(N, Z) \ge 0$ holds unconditionally (with zero Hartree--Fock or basis-truncation assumptions) on:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item $Z = 1, 2$ for all $N \ge 1$ (including an independent all-$\R^{12}$ continuum proof that $\mathrm{He}^{2-}$ does not bind), and $N = 1, 2$ for all real $Z > 0$;
+\item $N = 3$ for all real $Z \in (0, 2.165] \cup [250, \infty)$ self-contained, and $[10, \infty)$ anchored on~\cite{syt2026};
+\item $N = 4,\dots,9$ for all real $Z \ge (44, 70, 96, 120, 171, 228)$ self-contained (and $Z \ge (8.80, 26.6, 40.1, 50.2, 80.5, 107.5)$ anchored on~\cite{syt2026}), and $N = 10$ for all real $Z \ge 55$ (Palsson 2026 $C_{\mathrm{LO}} = 1.4508$, and $Z \ge 112$ via core-projected Bochner--Haynsworth).
+\end{enumerate}
+Separately, for the 3D spin-$\tfrac12$ $s$-wave radial-monopole Coulomb model $V_{ee}^{\mathrm{mono}} = \sum_{i<j} \max(r_i, r_j)^{-1}$ on $(0,\infty)^N$ with Dirichlet boundary condition $u(0)=0$, $D^{\mathrm{mono}}_{s\text{-wave}}(N, Z) \ge 0$ holds for every $N \ge 1$ and every real $Z > 0$.
+\end{named}
+
+\begin{named}{Theorem 3 (Large-$Z$ closed-shell and open-shell full-space bounds; Section~\ref{sec:largez})}
+For every integer $n_F \ge 1$, closed-shell electron number $N_c = \tfrac13 n_F(n_F+1)(2n_F+1)$, real $Z \ge 266.251\, N_c^{4/3}$, and any global UHF or non-collinear GHF minimizer $P_{\mathrm{HF}}$ of the rescaled Hamiltonian $H_Z$ on $\mathcal{H}_{N_c}^{\mathrm{F}}$,
+\[
+E^Q(N_c, Z) \ge E_{\mathrm{HF}}(P_{\mathrm{HF}}) + Z^{-2} E_2^{cc}(N_c) - R_4(N_c, Z),
+\]
+with $|E_2^{cc}(N_c)| \le 43.4214\, N_c^{4/3}$ (no $\ln n_F$ factor), global three-zone peak $\le 0.9704686 < 1$, and $R_4(N_c, Z) / d_{\mathrm{HF}} \le 8.70 \times 10^{-4}$ uniformly in $n_F \ge 1$. For general open shells: (a) the all-$N$ energy gap obeys $E^{\mathrm{HF}}(N, Z) - E^Q(N, Z) \le \tfrac12 |\varepsilon_N|$ for $Z \ge 97.186\,N^{4/3}$; (b) alkali open-shell convexity $D^{\mathrm{F}}(N_n + 1, Z) > 0$ holds across the infinite family $n \in \{1,\dots,9\} \cup [11{,}999, \infty)$ for $Z \ge 5 \times 10^6 n^8$; (c) hydrogenic core-screened subshell splitting is certified for $n = 2,\dots,16$, for all $l \ge 4$, for $l \le 3$ above $n \ge \{475, 550, 650, 300\}$, for the off-diagonal exchange perturbation $O_2$ at all $n \ge 500$, and for the off-diagonal $Q_{2,32}$ dual bound $O_1$ for all $n \ge 200{,}000$ ($4 \le a_F \le n-2$) and $a_F = 0$ ($n \ge 17$); (d) single-electron/single-hole subshells ($m' \in \{1, 2d-1\}$) are certified through $n = 8$ with all-$n$ Layzer floors and $MM \to Q_{>n}^2$ bounds, while a fixed-midpoint correlated-core split brings general open-shell perturbation down to $Z \ge C N^{5/3}$.
+\end{named}
+
+\begin{named}{Theorem 4 (All-$l$ single-subshell and circular-shell convexity; Section~\ref{sec:largez})}
+For general non-circular single subshells without assuming Hund's second rule, zero-float certification establishes $D_l^{\mathrm{true}}(m) \ge c_l F^0(n, l)$ for all $n \ge 1$ and $l = 0,\dots,8$ ($l = 1: 3/5$, $l = 2: 3/7$, \dots, $l = 8: 0.03276$), all bulk $9 \le l \le 0.97 n - 0.5$ ($n \ge 10^{10}$, $c_{\mathrm{lb}} \ge 0.2075$ on $l \le 0.95 n$), the universal floor $n^2 F^0(n, l) \ge 16/27$, and the 2-RDM bound $E_l(2), D_l^{\mathrm{PQG}}(m) \ge \tfrac79 F^0$ for all $n, l, m$. For the $Z \to \infty$ circular shell $(n = l+1, l)$ ($d = 2l+1$), exact integer binomial certification proves $F^0(l) - 2w_1(l) > 0$ and hence $D_l(m) > 0$ for every integer $0 \le l \le 1081$ and all $1 \le m \le 4l+1$, with exact sign change between $l = 1081$ ($+5.0176 \times 10^{-5}$) and $l = 1082$ ($-8.7611 \times 10^{-5}$). For all $l \ge 1082$, a 3D \texttt{erf}-split bound certifies $D_l(m) > 0$ uniformly for $m \in \{1,\dots,12\} \cup \{4l-10,\dots,4l+1\}$, alongside exact closure at half-filling $m = 2l+1$ and full $SO(4)$ shell $n = 2$ ($m = 1,\dots,7$).
+\end{named}
+
+\begin{named}{Theorem 5 (Near-neutral 3D non-spherical HF regularity, core coercivity, and doubles resolvent; Section~\ref{sec:nearneutral})}
+For arbitrary 3D non-spherical GHF/UHF minimizers $\gamma_{N,Z}$ ($0 \le q = Z - N \le C_0^{\mathrm{cat}}$, $Z \ge Z_0(C_0^{\mathrm{cat}})$):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item Pointwise density ceilings $\rho^{\mathrm{HF}}(x) \le C|x|^{-6}$ on the mantle $[b_Z/2, 2r_0(q)]$ and $\rho^{\mathrm{HF}}(x) \le C(Z/|x|)^{3/2}$ on the core $[64 Z^{-1}, b_Z/2]$, with exact constant-$3$ Poisson-gradient bound and local exchange domination $0 \preceq K_{\gamma_N} \preceq C_{\mathrm{univ}}((\Phi^{\mathrm{HF}})^{1/2} + 1)$;
+\item A five-line 3D Perthame--Vega Morrey bound giving $\|J_h\|_\infty \le C Z^{1/6}\ln Z$ (improving Smith's $Z^{53/186}$ by $Z^{11/93}$) and a multi-scale $\ell^2$ virial bound giving $J_{hh} \le C\ln Z$;
+\item Dyadic energy-shell core coercivity upgrading core-repulsion control from $o(Z^{1/9}\delta^{2/3})$ to $o(Z^{1/6}\min(\delta^{1/2}, C_0(q)^{-1/2}\delta))$, together with negative-gap-free spectral splits, outer-region ($|x| > R_1$) Lieb--Thirring closure, and strong-cation ($q \ge C Z^{0.25011}(\ln Z)^{1.50064}$) virtual-sector closure;
+\item A three-block $(P, M, H)$ scale-invariant Schur theorem, a $2\times$-sharper Kato--Coulomb pair form bound $1/(2\sqrt{\mu})$, a three-line Coulomb-dominated two-electron doubles resolvent bound $E_{\mathrm{corr}}(\mathcal{S}) \le J_{\mathrm{pair}} - D/(1 + D\langle r_{12}\rangle) < J_{\mathrm{pair}}$, and exact 3D Thomas--Fermi screened saturation ($O(1)$) of Fresnel-tube core relaxation.
+\end{enumerate}
+\end{named}
+
+\begin{named}{Theorem 6 (Hartree--Fock ionization floor, global GHF uniqueness, $\ell = 0$ virial, and Anderson rank-1; Section~\ref{sec:hf_dianions})}
+Across the neutral and cationic triangle $1 \le N \le Z$, every global GHF/UHF minimizer obeys $I_1^{\mathrm{HF}}(N, Z) \ge c_0 > 0$ and $J_{hh} \ge c_J > 0$ for universal constants $c_0, c_J > 0$. In the full 3D continuum, global GHF/UHF minimizers are uniquely spin-unpolarized ($P_\uparrow = P_\downarrow$) for $N = 2$ ($Z > 1.49214$, covering all $100/100$ real He-like ions including neutral helium), $N = 10$ ($Z \ge 16.5$), and $N = 4$ ($Z \ge 100$), yielding unconditional $D^{\mathrm{UHF}}(3, Z) > 0$ for all real $Z \ge 100$. We also establish exact $\ell = 0$ radial superharmonic concavity/virial bounds ($\Delta\varepsilon/k_0^2 \ge 3/8$) and a six-line proof of $D^{\mathrm{UHF}}(N) = D^{\mathrm{GHF}}(N) \ge d_\lambda(N) \ge 0$ for every single-impurity rank-1 Anderson model (with sharp failure at rank~$2$).
+\end{named}
+
+\begin{named}{Theorem 7 (Excess-charge ceilings, multianion exclusions, halo elimination, Barta bootstrap, and operator primitives; Section~\ref{sec:hf_dianions})}
+Zero-float \texttt{arb} and exact-rational certificates establish global excess-charge ceilings $N_c(Z) < 1.092181\,Z + 5.90231$ (all $Z \ge 1$, $s = 4$ 3D PSD kernels + Hofacker L1) and $N_c(Z) < 1.098661\,Z + 4.3210 + 17.4719/\sqrt{Z}$ (unitary 3D Kelvin inversion on $S^4$, zero $Z^{1/3}$ error), together with exact-rational records beating Lieb (1984), Nam (2012), and HPS (2025) at every integer $Z \ge 3$, including rigorous non-binding of $\mathrm{Be}^{3-}$ ($N_c(4) \le 6$), $\mathrm{B}^{3-}$ ($N_c(5) \le 7$), $\mathrm{C}^{3-}$ ($N_c(6) \le 8$), $\mathrm{S}^{5-}$, $\mathrm{Ca}^{6-}$, and $\mathrm{Sc}^{6-}$. An $SU(2)$-averaged spatial spin-swap eliminates diffuse large-$R$ Borromean halos without Lieb--Oxford constants; a four-line Barta exterior Dirichlet lemma tightens multi-sector tails by $38.2\times$; the exact $1s^2$ Dalgarno--Lewis crossed-polarization kernel obeys $C_{\mathrm{DL}}^{(\mathrm{all})} = 0.9349 < 1$ ($Z_{\mathrm{crit}}^{\mathrm{DL}} = 0.935 < 1$); multi-orbital radial rHF obeys exact Benguria--Lieb subharmonicity $p\Delta p \ge 0$ and the four-line Gauss--Wronskian subshell cap $Q_i \le Q_{\mathrm{out},i}/(2l_i)$; and the three-line resolvent--Coulomb anticommutator $\tfrac12\{(1+\Lambda^{-1}T)^{-1}, V\} \succeq 0$ holds identically on $L^2(\R^3)$ for every $\Lambda > 0$ and superharmonic $V \ge 0, -\Delta V \ge 0$.
+\end{named}
+
+\begin{named}{Theorem 8 (Sharp obstructions and disproofs; Section~\ref{sec:obstructions})}
+We establish eight obstructions ruling out major candidate proof routes: (i) a five-line proof that $\lim_{s\to\infty}\beta_s = 1/2$, refuting the large-$s$ power-weight excess-charge program of Nam (2012) and HPS (2025), plus a zero-float disproof of HPS Remark~4.6 radiality at $s = 6$; (ii) multi-channel $C \ge 3$ radial-monopole convexity is false, including under pure Coulomb attraction ($D(5) = -0.0485$ general $v$; $D(2) = -6.20 \times 10^{-5}$ pure Coulomb at $Z = 0.1707$); (iii) an explicit bound 2e closed-shell Fermi-pseudopotential HF ground state with $F_{\mathrm{trip}} > 0$ violates $M_{\mathrm{bump}} < \gamma$ and $\langle r^{-1}\rangle / J_{hh} \le C$, proving Coulomb/Poisson structure is essential; (iv) high-$l$ orbital collapse in radial Thomas--Fermi potentials ($m(3b_Z) = 0.9964$ at $l = 39, Z = 90{,}794$) refutes $\|\rho_{\mathrm{inv}}\|_{6/5} = O(1)$; (v) the circular single-shell barrier extends to the near-circular wedge $n - l = o(n)$, breaks 1-body transfer on $SO(3)$-mixed cat states and 2-RDM \texttt{PQG} representability by $\Theta(\ln l)$--$\Theta(l^{0.61})$, is ferromagnetic rather than Fermi-liquid (by $+1081\,F^0$ at $l = 1082$), and resists infinite-range 2D Wigner elastic relaxation ($+0.32874\,\rho^{1/2}$); (vi) near-neutral core-valence correlation defeats $N_c \ge 3$ pair-weight borrowing (exact no-go), spatial IMS localization ($q^{2/3}$--$q^{5/3} \gg q^{1/3}$), and exterior-support 1-orbital EKT bounds; (vii) non-local $h_1$ full-QM spin-$\tfrac12$ FCI fails on the four-site connected chain \texttt{ChainMid} ($D^{\mathrm{FCI}}(3) = -0.004182$), and single-shell UHF violates Hund's first-rule monotonicity at $l = 12$ ($-1/621 < 0$); and (viii) $SO(3)\times SU(2)$ Haar-averaged central-field bridges fail identically ($\det A_{sp} = -14/45 < 0$, $D^{\mathrm{sym}}(3, Z) = -(77/1024) Z \to -\infty$) while field-free boron breaks collinear UHF in non-collinear GHF by $-1.724\text{ mHa}$.
+\end{named}
+
+\paragraph{Organization of the preprint.}
+Section~\ref{sec:envelope} proves the global convex-envelope reduction, states the cross-sector EKT unification, and summarizes the exact low-$Z$, low-$N$, second-period, and $s$-wave closures. Section~\ref{sec:largez} covers the large-$Z$ full-QM regime ($Z \ge 266.251\, N^{4/3}$) and degenerate circular shells, Section~\ref{sec:nearneutral} covers near-neutral 3D non-spherical HF regularity and correlation bounds, and Section~\ref{sec:hf_dianions} covers Hartree--Fock and dianion partial closures. Section~\ref{sec:lean} documents the Lean~4 formalization and reproducibility map. Section~\ref{sec:obstructions} collects the sharp obstructions, disproofs, and self-audit withdrawals, Section~\ref{sec:scope} clarifies scope and verification boundaries, and Section~\ref{sec:conclusion} presents the eight open problems isolated by this work. The final section gives the acknowledgments and declaration of AI use.

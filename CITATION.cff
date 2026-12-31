@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "The Convexity Conjecture"
+message: "If you use this preprint, Lean 4 formalization, or verification scripts, please cite this work as below."
+type: software
+authors:
+  - family-names: Kaarelson
+    given-names: Kaarel
+    email: kaarel.kaarelson@gmail.com
+date-released: 2026-12-30
+license: Apache-2.0
+repository-code: "https://github.com/kaarelkaarelson/the-convexity-conjecture-simon10a"
+keywords:
+  - convexity conjecture
+  - Simon Problem 10A
+  - atomic ionization convexity
+  - Coulomb Hamiltonian
+  - Hartree-Fock theory
+  - Lean 4
+  - ball arithmetic

@@ -1,0 +1,2 @@
+A4 AUDIT PASS: 3200/3200 zero-third-party-import exact-Fraction trials, 0 failures
+  Suites: S1_IMS_Hardy_Jensen=600, S2_FDL_Jex_ExA=600, S3_Exact_Fock_Euler_Split=400, S4_MM_QgtN_Far_Sobolev=600, S5_Angular_ml_Product=500, S6_SecondDiff_Pi_Cancel=500

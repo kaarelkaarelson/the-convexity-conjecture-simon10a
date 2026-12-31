@@ -1,0 +1,28 @@
+{
+  "total_trials": 1200,
+  "violations": 0,
+  "elapsed_s": 0.18364596366882324,
+  "T1": {
+    "trials": 400,
+    "max_dyn_stat_viol": -0.20819172949543716,
+    "max_stat_uns_viol": -0.48650871762204867,
+    "max_eff_lb_viol": -1.010129923417813,
+    "max_nc": 469.3366080081929,
+    "viol": 0
+  },
+  "T2": {
+    "trials": 400,
+    "max_cov_id_err": 2.0261570199409107e-15,
+    "max_uns_excess": -0.02174291676475663,
+    "max_dl_excess": -0.009733209869236632,
+    "viol": 0
+  },
+  "T3": {
+    "trials": 400,
+    "max_bochner_viol": -0.8607072042266394,
+    "max_lb_viol": -1.6329280074778296e-06,
+    "max_ub_viol": -0.007238270913857869,
+    "max_nc": 23.92088069380879,
+    "viol": 0
+  }
+}

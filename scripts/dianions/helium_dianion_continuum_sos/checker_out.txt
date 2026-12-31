@@ -1,0 +1,41 @@
+[1/8] AST zero-float audit: OK (0 float literals, 0 float() calls, 0 banned imports)
+[2/8] Exact 2-Slater He E3_ub = [-2.861164801 +/- 3.47e-10] Ha (exact fmpq, z1=77/50, z2=71/20, c=7/20)
+[3/8] Link 2 shifts: ee_lb=[0.9750390 +/- 1.57e-9] lap_ub=[0.05049152 +/- 3e-13] | m=4 exact lb=[1.770598 +/- 4.68e-7] > 0
+[4/8] Link 3a m=3 exact Sturm count below [-4.895972 +/- 4.74e-8]: [0, 0] => m=3 > 0 PROVED!
+[5/8] m=0: Sturm={0: 4, 1: 3, 2: 3, 3: 2, 4: 1, 5: 1} tail>=7([0.9 +/- 0.0450]) mu_cert=[0.5879150 +/- 2.74e-8] lap_err=[3.39e-7 +/- 2.95e-10] max_G_rad=[6.81e-6 +/- 3.84e-9]
+      m=0 nP=4 (zero-trust arb PQG LDL^T): LB >= [0.6835070 +/- 7.65e-9] > 0
+      m=0 nP=3 (zero-trust arb PQG LDL^T): LB >= [0.08752147 +/- 6.19e-10] > 0
+      m=0 nP=2 (exact arb LDL^T): LB >= [0.7614136 +/- 2.58e-8] > 0
+      m=0 nP=1 (exact arb LDL^T): LB >= [3.466689 +/- 5.58e-8] > 0
+      m=0 nP=0 (exact arb LDL^T): LB >= [8.073989 +/- 4.94e-7] > 0
+[5/8] m=1: Sturm={0: 4, 1: 3, 2: 3, 3: 2, 4: 1, 5: 1, 6: 1} tail>=7([0.8 +/- 0.0576]) mu_cert=[0.5892456 +/- 1.06e-8] lap_err=[3.39e-7 +/- 2.95e-10] max_G_rad=[6.82e-6 +/- 3.34e-9]
+      m=1 nP=3 (zero-trust arb PQG LDL^T): LB >= [0.1177133 +/- 3.30e-8] > 0
+      m=1 nP=2 (exact arb LDL^T): LB >= [0.9136581 +/- 4.21e-8] > 0
+      m=1 nP=1 (exact arb LDL^T): LB >= [3.724783 +/- 3.22e-7] > 0
+      m=1 nP=0 (exact arb LDL^T): LB >= [8.414614 +/- 8.45e-8] > 0
+[5/8] m=2: Sturm={0: 4, 1: 4, 2: 3, 3: 2, 4: 2, 5: 1, 6: 1} tail>=7([0.7 +/- 0.0702]) mu_cert=[0.3733320 +/- 2.96e-8] lap_err=[3.39e-7 +/- 2.95e-10] max_G_rad=[7.02e-6 +/- 4.88e-9]
+      m=2 nP=2 (exact arb LDL^T): LB >= [0.1042557 +/- 2.38e-8] > 0
+      m=2 nP=1 (exact arb LDL^T): LB >= [2.786944 +/- 2.35e-7] > 0
+      m=2 nP=0 (exact arb LDL^T): LB >= [7.343050 +/- 3.77e-7] > 0
+[6/8] GLOBAL ALL-R^12 He2- (Z=2,N=4) CERTIFIED LOWER BOUND: m0>=[0.0875215 +/- 3.07e-8] m1>=[0.117713 +/- 3.33e-7] m2>=[0.104256 +/- 3.24e-7] m3>0(Sturm[0,0]) m4>=[1.77060 +/- 2.47e-6] | MIN>=[0.0875215 +/- 3.07e-8]
+[7/8] Negative controls: 12/12 PASSED: NC1_Hminus_bound([-0.01330 +/- 2.77e-6]), NC2_He2m_lam060_rejected, NC3_corrupt_G_inv_caught, NC4_corrupt_lam_tr_caught, NC5_corrupt_Z_Qab_caught, NC6_corrupt_Z_Gp_caught, NC7_corrupt_E3_ub_caught, NC8_Sturm_m3_mu0_found_4, NC9_corrupt_Neumann_BC_caught, NC10_corrupt_Kato_cusp_caught, NC11_corrupt_exp_sum_caught, NC12_wR_interior_violation_caught
+[8/8] Zero-float flint.arb verification complete in 332.5s!
+PASS R29-W1B-BE2M-CONTINUUM-SOS He2m_3D_CONTINUUM ALL_R12 E42_EQ_E32 MIN_LB>=[0.0875215 +/- 3.07e-8] m0>=[0.0875215 +/- 3.07e-8] m1>=[0.117713 +/- 3.33e-7] m2>=[0.104256 +/- 3.24e-7] m3=STURM[0,0] m4>=[1.77060 +/- 2.47e-6] E3_ub=[-2.8611648 +/- 1.35e-9] NCs=12/12 ast_floats=0 elapsed=332.5s
+      332.58 real       316.92 user         5.01 sys
+          1196130304  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               75254  page reclaims
+                  18  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               61716  involuntary context switches
+       5646457811730  instructions retired
+       1110266495359  cycles elapsed
+           713147184  peak memory footprint

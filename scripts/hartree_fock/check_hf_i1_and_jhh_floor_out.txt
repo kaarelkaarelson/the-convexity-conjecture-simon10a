@@ -1,0 +1,41 @@
+=== R105-L2 AST=0 140-DPS flint.arb/acb + flint.fmpq LIVE-INLINE CHECKER ===
+[AST=0] PASS: 0 float literals, 0 float() calls, 0 banned imports, 0 json.load
+=== MOD1: 15-LINE HF-NATIVE RADIAL-PACKET INSERTION THEOREM ===
+  (1A) Dirichlet ball g: norm=1, ||grad g||_2^2=pi^2, vols=27/7 & 19/7, 6^(5/2)=[88.1816 +/- 3.08e-5] [PASS]
+  (1B) Exact fmpq 6x6 non-collinear C^2 spinor: Ex cancel & 5-term Delta E === 0 [PASS]
+  (1C) <1/r>=9/14, Newton shell 3/3, C_D=[1.147005 +/- 3.52e-7] (3-way exact!), FDL norm=1, opt b=S^(3/5) [PASS]
+       Illustrative (M1=1,M53=1,Cphi=5): S0=[1.25517e+8 +/- 4.73e+2], c0=[5.69073e-10 +/- 2.65e-16], Rmax=[3.51449e+10 +/- 7.72e+3], cJ=[3.55670e-12 +/- 4.60e-18]
+       Real-atom env (M1=1/2,M53=1/10,Cphi=3,D=2): S0=[9.79819e+5 +/- 0.348], c0=[7.28998e-8 +/- 1.27e-14], Rmax=[2.01189e+8 +/- 4.30e+2], cJ=[6.21305e-10 +/- 6.13e-18]
+       Regime II: c1=[0.00465305 +/- 4.20e-9], cH=[0.0543502 +/- 1.21e-9], cII=[1.95004 +/- 2.71e-6], comm_ratio=[0.0333792 +/- 3.96e-8]<1/2, cJ_II>=[0.365018 +/- 3.79e-7]
+  PASS: MOD1_HF_RADIAL_PACKET_INSERTION_THEOREM_CERTIFIED
+=== MOD2: KOOPMANS, BOUNDED IMS, FDL (8/3)L, gamma_out POSITIVITY, R_max & J_hh FLOOR ===
+  (2A) Exact fmpq 6x6 non-collinear C^2 spinor Koopmans (J_h - K_h) phi_h === 0 [PASS]
+  (2B) Exact fmpq IMS & -[chi,[chi,-K]] === +[chi,[chi,K]] kernel identity [PASS]
+  (2C) FDL ||[S,[S,A]]||_op <= 2 delta^2: sharp fmpq + 60/60 arb (min_margin/d^2=[0.797251 +/- 2.68e-7]), (8/3)L 3/3 [PASS]
+  (2D) Exact fmpq gamma_out positivity (J_{>=R}-K_{gamma_out} PSD, exact equiv) [PASS]
+  (2E) H 1s R_1/2 in (1.33, 1.34), J_hh=5/8 >> 1/(8*1.34); Regime Ia/Ib/II exponents [PASS]
+  (2F) Exact fmpq R103-L4 Thm 1C Tr(Delta H) === tau Tr(P_M H) + tau Tr(gamma P_M gamma (-H)) [PASS]
+  PASS: MOD2_KOOPMANS_IMS_FDL_RMAX_AND_JHH_FLOOR_CERTIFIED
+=== MOD3: 20 GENUINE VERIFIER-INVOKING NEGATIVE CONTROLS ===
+  NC01_DLN_star_5_U4: REJECTED (W_cl=-2<0)
+  NC02_anion_Qplus_0_no_attraction: REJECTED (term3=0 >= 0 (no attractive tail!))
+  NC03_anion_Qplus_neg1_repulsive: REJECTED (term3=[0.0064286 +/- 2.86e-8] >= 0 (no attractive tail!))
+  NC04_wrong_sign_minus_D_rho_o: REJECTED (diff=1384301721/976562500!=0)
+  NC05_missing_cy_orthogonality: REJECTED (0<=G:True, G<=I:False)
+  NC06_exp_a_eq_1_2: REJECTED (exps=(-1, -3/2) not both < -1)
+  NC07_exp_a_eq_2_3: REJECTED (exps=(-4/3, -1) not both < -1)
+  NC08_exp_a_eq_1_3: REJECTED (exps=(-2/3, -2) not both < -1)
+  NC09_exp_a_eq_4_5: REJECTED (exps=(-8/5, -3/5) not both < -1)
+  NC10_missing_Ex_g_self_cancel: REJECTED (residual=D(rho_g)=49/72>0)
+  NC11_wrong_IMS_K_comm_sign: REJECTED (entry[2,4]=-14/125!=14/125)
+  NC12_dropped_J_ge_R_leaves_neg_K: REJECTED (<phi,-K_out phi>=-15076/15625<0)
+  NC13_FDL_ball_const_1_99_fails: REJECTED (norm=[0.367347 +/- 6.13e-8] > c*delta^2=[0.365510 +/- 2.05e-7])
+  NC14_nondecaying_L10_cutoff: REJECTED ((8/3)*10=[26.667 +/- 3.34e-4]>1/16)
+  NC15_nonharmonic_plus1_const: REJECTED (Phi=7/2 > Cphi*/r=5/2)
+  NC16_wrong_holder_65_exp: REJECTED (mass_exp=11/6 (need 2), spat_exp=1 (need 1))
+  NC17_missing_half_sq_Jhh_bound: REJECTED (claimed 1/20 > sphere_half_mass 1/40!)
+  NC18_non_Koopmans_positive_eps: REJECTED (-eps_h=-1/2<I_1=1/4)
+  NC19_wrong_sign_Thm1C_penalty: REJECTED (diff=4115/1576!=0)
+  NC20_Jhh_floor_not_Mb_lt_gamma: REJECTED (Fermi_rc/R=1e-6 LB=[9.04939 +/- 4.97e-6]>2)
+  PASS: 20/20 genuine verifier-invoking negative controls REJECTED!
+=== PASS: R105_L2_U4A_HF_IONIZATION_LOWER_BOUND_AND_JHH_FLOOR (elapsed=0.05s, NC=20/20) ===

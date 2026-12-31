@@ -1,0 +1,25 @@
+AST_ZERO_FLOAT_AUDIT: PASS violations=0
+PART1_LAYZER_EXACT_CERT (flint.fmpq + 120-dps arb Cholesky on FULL P W_N P):
+  N= 3 (dim= 8): E1_Layzer=[1.02280521262 +/- 2.76e-14]  Cholesky[LB=PASS, UB=PASS]
+  N= 4 (dim=28): E1_Layzer=[1.55927420840 +/- 1.26e-12]  Cholesky[LB=PASS, UB=PASS]
+  N= 5 (dim=56): E1_Layzer=[2.32752650321 +/- 1.00e-14]  Cholesky[LB=PASS, UB=PASS]
+  N= 6 (dim=70): E1_Layzer=[3.25886489751 +/- 2.31e-12]  Cholesky[LB=PASS, UB=PASS]
+  N= 7 (dim=56): E1_Layzer=[4.35353259316 +/- 4.16e-12]  Cholesky[LB=PASS, UB=PASS]
+  N= 8 (dim=28): E1_Layzer=[5.66190248247 +/- 2.19e-12]  Cholesky[LB=PASS, UB=PASS]
+  N= 9 (dim= 8): E1_Layzer=[7.13433487178 +/- 2.17e-13]  Cholesky[LB=PASS, UB=PASS]
+  N=10 (dim= 1): E1_Layzer=[8.77082976109 +/- 1.76e-12]  Cholesky[LB=PASS, UB=PASS]
+PART1_EXACT_FMPQ: PASS (17 Slater-Condon integrals, full 8..70-dim Layzer CI certified, c1(3..9)>0, d2E0(2)=3/8, d2E0(10)=5/72)
+PART2_CONTINUUM_FS_2105_02058_CERT (120 dps, ZERO SDP, ZERO HF, ZERO U3, ALL real Z >= Z0(N)):
+  [Exact closed-form] I_1s1s=[0.6666666667 +/- 3.34e-11] I_1s2s=[0.09006727843 +/- 1.91e-12] I_1s2p=[0.08832908184 +/- 2.37e-12] g_n2(0)=1/2
+  [THM N= 2: Z>=  400] d2E0=3/8 c1>=[-0.227194787 +/- 3.81e-10] D^F/Z>=[149.345225 +/- 1.77e-8] > 0  (1.3-1.5: (True, True, True))
+  [THM N= 3: Z>= 1600] d2E0=0 c1>=[0.138663783 +/- 1.59e-10] D^F/Z>=[0.0106549899 +/- 4.66e-11] > 0  (1.3-1.5: (True, True, True))
+  [THM N= 4: Z>= 2800] d2E0=0 c1>=[0.231783299 +/- 2.36e-11] D^F/Z>=[0.00707208217 +/- 1.84e-12] > 0  (1.3-1.5: (True, True, True))
+  [THM N= 5: Z>= 8000] d2E0=0 c1>=[0.163086099 +/- 4.85e-10] D^F/Z>=[0.00115581257 +/- 2.70e-12] > 0  (1.3-1.5: (True, True, True))
+  [THM N= 6: Z>=17000] d2E0=0 c1>=[0.163329301 +/- 3.55e-10] D^F/Z>=[0.00683315476 +/- 4.84e-12] > 0  (1.3-1.5: (True, True, True))
+  [THM N= 7: Z>=25000] d2E0=0 c1>=[0.213702194 +/- 3.53e-10] D^F/Z>=[0.00789691595 +/- 1.16e-12] > 0  (1.3-1.5: (True, True, True))
+  [THM N= 8: Z>=55000] d2E0=0 c1>=[0.164062500 +/- 4.01e-12] D^F/Z>=[0.00340043460 +/- 1.41e-12] > 0  (1.3-1.5: (True, True, True))
+  [THM N= 9: Z>=90000] d2E0=0 c1>=[0.164062500 +/- 4.03e-12] D^F/Z>=[0.00208687852 +/- 3.27e-12] > 0  (1.3-1.5: (True, True, True))
+  [THM N=10: Z>=22000] d2E0=5/72 c1>=[-0.771423680 +/- 1.98e-10] D^F/Z>=[1504.47068 +/- 3.89e-6] > 0  (1.3-1.5: (True, True, True))
+  [DLN-star NC]            v^T J v = -5 < 0,  D_concav(n2=(2,0,0),n3=(1,1,1),n4=(0,2,2)) = -5 < 0 (REJECTED)
+PART3_NEGATIVE_CONTROLS: PASS 12/12 (NC1_NO_CI_BE,NC2_INFLATED_E1_LI,NC3_FAKE_GAP_N4,NC4_Z0_TOO_SMALL_HE,NC5_Z0_TOO_SMALL_LI,NC6_Z0_TOO_SMALL_F,NC7_Z0_TOO_SMALL_NE,NC8_COND13_VIOL,NC9_COND14_VIOL,NC10_LOW_G_CV,NC11_DLN_NONPSD,NC12_DLN_CONCAV_NEG)
+CHECKER_PASS R79_C1_TRACK2A_DEGENERATE_FS_LAYZER_ALL_N2_TO_10 (AST=0, ZERO_SDP, ZERO_HF, ZERO_U3, ALL_N=2..10, Z0=[400,1600,2800,8000,17000,25000,55000,90000,22000], DLN_NC=-5, 12_NCs)

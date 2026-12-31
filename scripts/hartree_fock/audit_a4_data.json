@@ -1,0 +1,29 @@
+{
+  "A4_T1": {
+    "trials": 400,
+    "max_dV_neg": -0.0,
+    "max_f_inc": 0.0,
+    "max_vir_viol": 4.263256414560601e-14,
+    "max_supp_viol": 1.4551915228366852e-11,
+    "violations": 0
+  },
+  "A4_T2": {
+    "trials": 400,
+    "n_valid": 400,
+    "min_c1_over_k": 16.854406279215663,
+    "max_eps1_over_eps0": 0.24956707000329736,
+    "max_phi": -3.34552786473985e-07,
+    "violations": 0
+  },
+  "A4_T3": {
+    "trials": 400,
+    "max_err_sing": 2.7009236474917486e-05,
+    "max_err_trip": 3.370931371460273e-05,
+    "max_err_uhf": 7.33878344538752e-05,
+    "max_err_hart": 8.269787247705551e-05,
+    "max_hart_neg": -0.007889182234471215,
+    "violations": 0
+  },
+  "total_trials": 1200,
+  "violations": 0
+}

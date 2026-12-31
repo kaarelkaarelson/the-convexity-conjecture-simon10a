@@ -1,0 +1,22 @@
+\section*{Acknowledgments and declaration of AI use}
+\phantomsection\label{sec:ai}
+\addcontentsline{toc}{section}{Acknowledgments and declaration of AI use}
+
+This research was carried out by the author directing autonomous AI research agents between December~23 and December~30, 2026. The coordinating and proving agents ran primarily on Gemini models alongside Claude models in an iterative loop with automated literature checks, fast falsification scripts, zero-float \texttt{python-flint} ball-arithmetic verifiers, Lean~4 checks, and adversarial red-team audits. The agents produced the proofs, Lean~4 modules, verification scripts, counterexamples, and initial drafts of this text. The author chose the problem, set research strategy, enforced independent verification and self-audit withdrawals, decided when to halt the investigation, and reviewed the results.
+
+\paragraph{How claims were checked.}
+No claim in this preprint rests on an agent's assertion alone. Every positive theorem was checked in at least one of three ways: (1) machine-checked proof in Lean~4 (\texttt{lean/Verify.lean}) reporting only \texttt{[propext, Classical.choice, Quot.sound]}; (2) a standalone zero-float (\texttt{AST=0}) \texttt{120--256-bit flint.arb/fmpq} verification script with explicit verifier-invoking negative controls, re-executed under \texttt{python3 -W error}; and (3) independent exact-rational and adversarial red-team checks.
+
+\paragraph{Errors found and fixed.}
+Adversarial review caught substantive errors, each corrected or withdrawn before publication:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Subspace-only withdrawal.} Independent review discovered that an $N = 4$ proof and an earlier $N = 3$ $[3, 250)$ Liang-CAR chain bounded $H_{k+2}$ only on $\Ran(J_k)$, omitting $\eta \in \Ran(J_k)^\perp$. Both claims were withdrawn immediately and excluded from Theorem~2.
+\item \emph{Missing nonlocal commutator.} Review of the open-subshell $f(r) = r$ IMS estimate caught that $r$ does not commute with nonlocal exchange $K(P)$; this was repaired with a six-line exact core-sum $\Tr(rP)$ plus AM--GM/Newton commutator bound and locked with a dedicated negative control.
+\item \emph{Refuted conjecture and constant traps.} Direct Thomas--Fermi orbital-collapse solves refuted an earlier $\|\rho_{\mathrm{inv}}\|_{6/5} = O(1)$ conjecture ($m(3b_Z) = 0.9964$ at $l = 39, Z = 90{,}794$), and verification caught an OCR-corrupted Lieb--Thirring constant ($20.49$ vs true $K_{\mathrm{LT}} = 1.808764$), a missing $\sqrt{2}$ in the $L^{5/2}$ Minkowski constant ($80\pi^2$ vs $40\sqrt{2}\pi^2$), a missing Gram diagonal term in an early $N = 3$ quadratic screen, and a unit-tangent error in the $\mathrm{C}^{3-}$ radial inequality (all fixed and re-certified).
+\end{itemize}
+
+\paragraph{Limits of this process.}
+The adversarial reviewers are AI agents operating in the same environment, not independent human referees, and agents can share blind spots. All Lean~4 files, zero-float verification scripts, and counterexample scripts are released openly in the accompanying repository so independent human verification can replace agent review.
+
+\paragraph{Responsibility.}
+The author takes responsibility for the content of this preprint, including any errors.

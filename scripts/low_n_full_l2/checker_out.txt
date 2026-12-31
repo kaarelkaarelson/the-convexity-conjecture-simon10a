@@ -1,0 +1,44 @@
+=== R93-L6 MASTER U5 COMPLETE VERIFIER (AST=0, 80/120-dps arb, LIVE INLINE) ===
+[AST=0] 4/4 strict files verified ZERO float literals, ZERO float(), ZERO math/numpy/scipy, ZERO json.load!
+
+[PART 1 — TIER 1: UNCONDITIONAL FULL-L^2(R^{3M}) D^F(N,Z)>0 (120-dps arb, W>=0 ORTHO-SECTOR SCHUR)]
+  n_funcs_1v={0: 4, 1: 5, 2: 2, 3: 1}  r2_1v_max<=8.065e-14  q2cc=0.25871710
+  [THM N=4] ALL real Z >=  44 (31.205x vs E0957 1373, 63.636x vs E0848 2800)  c1>=0.231783 c2=[0.99436,8.2463] e2=-0.723460+rem6=1.115 margin_lb=0.174704 > 0
+  [THM N=5] ALL real Z >=  70 (37.629x vs E0957 2634, 114.29x vs E0848 8000)  c1>=0.163086 c2=[1.9220,10.844] e2=-1.56319+rem6=0.7319 margin_lb=0.312861 > 0
+  [THM N=6] ALL real Z >=  96 (40.948x vs E0957 3931, 177.08x vs E0848 17000)  c1>=0.163329 c2=[3.7022,16.319] e2=-2.81430+rem6=0.5427 margin_lb=0.201570 > 0
+  [THM N=7] ALL real Z >= 120 (41.875x vs E0957 5025, 208.33x vs E0848 25000)  c1>=0.213702 c2=[6.5018,26.863] e2=-4.56480+rem6=0.5911 margin_lb=0.227106 > 0
+  [THM N=8] ALL real Z >= 171 (46.789x vs E0957 8001, 321.64x vs E0848 55000)  c1>=0.164062 c2=[9.7140,31.667] e2=-7.07085+rem6=0.3987 margin_lb=0.0180074 > 0
+  [THM N=9] ALL real Z >= 228 (47.667x vs E0957 10868, 394.74x vs E0848 90000)  c1>=0.164062 c2=[14.583,39.263] e2=-10.2758+rem6=1.860 margin_lb=0.391354 > 0
+
+[PART 2 — TIER 2: OPEN-SHELL B..F (N=5..9) B_4/B_3 > 0 (80-dps arb, CONDITIONAL U4 / 10A<=>U3)]
+  sup_r Y^2_{2p,2p}(r) <= 0.117791  (quad bound = 2/5 * Y^2 for B,C,O,F; 0 for spherical N ^4S)
+  [U4 N=5 (B4)] [13,15] (WW=0.99290,lm=0.03069) U [15,21] (WW=0.99134,lm=0.05918) U [21,inf) (lm=0.06841)  [ov_T1=49] PASS
+  [U4 N=6 (B4)] [14,16] (WW=0.98895,lm=0.04106) U [16,23] (WW=0.98395,lm=0.06895) U [23,inf) (lm=0.04600)  [ov_T1=73] PASS
+  [U4 N=7 (B3)] [12,16] (WW=0.98419,lm=0.04546) U [16,23] (WW=0.98975,lm=0.2062) U [23,inf) (lm=0.09866)  [ov_T1=97] PASS
+  [U4 N=8 (B3)] [16,19] (WW=0.98597,lm=0.05293) U [19,28] (WW=0.98451,lm=0.1552) U [28,inf) (lm=0.04314)  [ov_T1=143] PASS
+  [U4 N=9 (B3)] [17,20] (WW=0.98934,lm=0.05414) U [20,30] (WW=0.99965,lm=0.1577) U [30,inf) (lm=0.005987)  [ov_T1=198] PASS
+
+[PART 3 — MASTER U5 REAL-Z COVERAGE LEDGER (N=1..10) & Z < N CONDITIONAL AUDIT]
+  N= 1 (H ): exact/Lean: (0,inf)
+         tail=[0,inf) PASS | open=[NONE (FULL (0,inf)!)] | Z<N: mono=(0,1)[H^- Zc=0.91103; exact H sealed]
+  N= 2 (He): E0726:(0,2] U E0921/BDH:[2,400] U E0848:[400,inf)
+         tail=[0,inf) PASS | open=[NONE (FULL (0,inf)!)] | Z<N: Lieb(0,1/2] U dianion(1/2,1] U mono(1,2)
+  N= 3 (Li): E0726:(0,2] U E0959:[36,250] U E0850:[250,inf)
+         tail=[36.00,inf) PASS | open=[(2,36) [R93-L4 active]] | Z<N: Lieb(0,1] U dianion(1,2] U mono(2,3)
+  N= 4 (Be): E0921:{4} U R93-L6:[44,1373] U E0957/E0848:[1373,inf)
+         tail=[44.00,inf) PASS | open=[(0,4), (4,44) [R93-L5 active]] | Z<N: Lieb(0,3/2] U dianion(3/2,3] U mono(3,4)
+  N= 5 (B ): R93-L6:[70,2634] U E0957/E0848:[2634,inf) [U4 B4: [13,inf)]
+         tail=[70.00,inf) PASS | open=[(0,70) uncond; (0,13) U4] | Z<N: Lieb(0,2] U dianion(2,4] U mono(4,5)
+  N= 6 (C ): R93-L6:[96,3931] U E0957/E0848:[3931,inf) [U4 B4: [14,inf)]
+         tail=[96.00,inf) PASS | open=[(0,96) uncond; (0,14) U4] | Z<N: Lieb(0,5/2] U dianion(5/2,5] U mono(5,6)
+  N= 7 (N ): R93-L6:[120,5025] U E0957/E0848:[5025,inf) [U4 B3: [12,inf)]
+         tail=[120.0,inf) PASS | open=[(0,120) uncond; (0,12) U4] | Z<N: Lieb(0,3] U dianion(3,6] U mono(6,7)
+  N= 8 (O ): R93-L6:[171,8001] U E0957/E0848:[8001,inf) [U4 B3: [16,inf)]
+         tail=[171.0,inf) PASS | open=[(0,171) uncond; (0,16) U4] | Z<N: Lieb(0,7/2] U dianion(7/2,7] U mono(7,8)
+  N= 9 (F ): R93-L6:[228,10868] U E0957/E0848:[10868,inf) [U4 B3: [17,inf)]
+         tail=[228.0,inf) PASS | open=[(0,228) uncond; (0,17) U4] | Z<N: Lieb(0,4] U dianion(4,8] U mono(8,9)
+  N=10 (Ne): E0964(B3):[10,30] U [30,112] U E0828(Q10):[112,inf)
+         tail=[10.00,inf) PASS | open=[(0,10) [U4 B3 FULL [10,inf)!]] | Z<N: Lieb(0,9/2] U dianion(9/2,9] U mono(9,10)
+
+[NC1..NC12] 12/12 negative controls STRICTLY REJECTED: NC1_DLN_STAR_NEG5,NC2_T1_N5_Z0_69,NC3_T1_N9_Z0_227,NC4_T1_N4_Z0_43,NC5_T1_DROP_M1V_CAUGHT,NC6_T1_ZERO_C1_N5,NC7_T2_N5_ZHYD_18,NC8_T2_N9_ZHYD_29,NC9_T2_FAKE_IGNORE_2P2_CAUGHT,NC10_T2_FAKE_IGNORE_QUAD_CAUGHT,NC11_N5_STITCH_GAP,NC12_T2_N5_STITCH_GAP
+PASS R93-L6 AST=0 80/120-dps arb U5-TIER1-UNCOND+TIER2-B4B3+MASTER: T1_Z0_4..9=[44,70,96,120,171,228] cuts_vs_E0957=[31.20x,37.63x,40.95x,41.88x,46.79x,47.67x] cuts_vs_E0848=[63.64x,114.3x,177.1x,208.3x,321.6x,394.7x] T2_U4_B4B3_Zlo_5..9=[13,14,12,16,17] T2_hyd_5..9=[21,23,23,28,30] DLN_NC=-5 NC=12/12 elapsed=196s

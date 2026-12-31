@@ -1,0 +1,20 @@
+=== SELF AST AUDIT: violations=0 ===
+MOD1 Theorem 1A: ALL 0<=l<=1081 certified F0-2w1>0; l=1081 margin=[5.0176305791237769985e-5 +/- 9.13e-27]>0; l=1082 margin=[-8.7611060319678202744e-5 +/- 7.66e-26]<0 [PASS]
+MOD2 Theorem 1B: m=1 & m=2d-1 >= F0/2 (c_sph^(1)=512/837>1/2); m=d >= F0; m=d-1 HS == E_HS(2) >= F0/2; ALL l>=1082 Erf-split (mu=12, delta=12/100) certifies m=1..12 & 4l+2-12..4l+1 (F0_lr_lb=[0.96437020 +/- 1.48e-9], tw1_lr_ub=[0.68381986 +/- 6.06e-10], F0_sr_ub=[0.023507899 +/- 3.15e-10], margin=[0.28055034 +/- 8.70e-10]) [PASS]
+    n=2 m=1: D1=[0.122952442593 +/- 2.66e-13], LB(S-)=[0.122952442593 +/- 2.66e-13], LB(SU2xSO3)=[0.122952442593 +/- 2.66e-13]
+    n=2 m=2: D1=[0.183782614815 +/- 4.69e-13], LB(S-)=[0.132812500000 +/- 1e-17], LB(SU2xSO3)=[0.120727539063 +/- 5.01e-13]
+    n=2 m=3: D1=[0.154202442593 +/- 2.66e-13], LB(S-)=[0.142140825019 +/- 2.16e-13], LB(SU2xSO3)=[0.142140825019 +/- 2.16e-13]
+    n=2 m=4: D1=0.175781250000, LB(S-)=[0.162109375000 +/- 1e-17], LB(SU2xSO3)=[0.115234375000 +/- 1e-17]
+    n=2 m=5: D1=0.203125000000, LB(S-)=[0.132812500000 +/- 3e-17], LB(SU2xSO3)=[0.105468750000 +/- 3e-17]
+    n=2 m=6: D1=0.164062500000, LB(S-)=[0.164062500000 +/- 3e-17], LB(SU2xSO3)=[0.153515625000 +/- 3e-17]
+    n=2 m=7: D1=0.164062500000, LB(S-)=[0.164062500000 +/- 3e-17], LB(SU2xSO3)=[0.164062500000 +/- 3e-17]
+MOD3 Theorem 2: Exact SO(4) n=2 (2s+2p, 8 spin-orb, ALL m=1..7, global Cholesky GS optimality) min LB(S-)=[0.122952442593 +/- 2.66e-13]>0, min LB(SU2xSO3)=[0.105468750000 +/- 3e-17]>0 [PASS]
+  NC01_floor_zero_F0: REJECTED
+  NC02_floor_neg_F2: REJECTED
+  NC03_floor_oversized_F2_NCB2: REJECTED
+  NC04_floor_boundary_equal: REJECTED
+  NC05_bad_kappa_breaks_identity: REJECTED
+  NC06_l1082_fails_floor: REJECTED
+  NC07_SO4_2subshell_neg_F2_E_minus3: REJECTED
+  NC08_SO4_2subshell_oversized_G1_E_minus1: REJECTED
+R113-L4 PASS: AST=0 (dps=140); ALL 0<=l<=1081 certified F0-2w1>0 (l=1081 margin=[5.0176306e-5 +/- 2.09e-13]>0, l=1082 margin=[-8.7611060e-5 +/- 3.20e-13]<0); ALL l>=1082 Erf-split m=1..12 & 4l+2-12..4l+1 (margin=[0.28055034 +/- 8.70e-10]>0); m=1,d,d-1(HS) >= F0/2 all l; SO(4) n=2 7/7 min LB(S-)=[0.12295244 +/- 2.60e-9]>0 & SU2xSO3=[0.10546875 +/- 3e-13]>0; 8/8 NCs rejected [1.785s]

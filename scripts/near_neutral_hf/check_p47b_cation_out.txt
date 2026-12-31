@@ -1,0 +1,47 @@
+=== R132-L5 AST=0 140-DPS VERIFIER — SW-A5 O3 CATION SOLOVEJ & P47B ===
+=== SELF AST AUDIT: violations=0 ===
+
+=== MOD1: PATCH 1 — COR 4.7 NON-CIRCULAR TF CATION BOUNDS (R = beta_0 Z^-1/3) ===
+  (1A) beta0=[0.2109318904 +/- 2.82e-11], zeta=[0.7720018727 +/- 4.13e-11], a*beta0^-zeta=[145.29306637 +/- 9.32e-10] [PASS]
+  (1B) phiR=[2.370433409 +/- 4.49e-10], Cmu=[5.982980255 +/- 1.07e-11], cq_crit=[0.4993817217 +/- 4.38e-11], Thm5.4@R=[2.358730439 +/- 4.66e-10] [PASS]
+  (1C) c_sharp=[0.003495732293 +/- 8.81e-14] > c_prompt=[1.241879431e-5 +/- 2.29e-15] (281x tighter) [PASS]
+  (1D) c_lo_phi=[0.00466925176 +/- 8.19e-13], c0=[0.140548085 +/- 3.65e-10], c0'=[0.00248257701 +/- 1.33e-12] < c0/2, c0_half=[1.28597640 +/- 1.64e-9], KS=[9597.78179 +/- 9.64e-7] [PASS]
+  (1E) Sympy Newton dphi/dr = -(Z-Q(r))/r^2 => r_TF = q/mu_TF & sign-agnostic a(R) [PASS]
+  PASS: MOD1_COR47_TF_CATION_BOUNDS_CERTIFIED
+
+=== MOD2: PATCH 2 — LEM 12.3 SHIFTED E_tilde, CASE A FALLBACK & CASE B ===
+  (2A) Sympy exact E_tilde (109)-(110) matching (33) for all y (incl. |y|>=r_TF) [PASS]
+  (2B) C_1 = 15*cS/4 = [374.7365421 +/- 3.87e-9], C_102_2=[30730972.03 +/- 1.11e-4], (Cmu+C_102_2)(c0')^4 = c_lo_phi/4 [PASS]
+  (2C) Case A: no (114)/(115) at R_max; fallback R=R_2 threshold q^(-1/(3-3eps'/8)) [PASS]
+  (2D) Case B (R=inf): mu_OTF=0 & 0<mu_OTF<mu_TF; Cmu*(c0')^4=[2.27262870e-10 +/- 3.75e-19] < c_lo_phi/4 [PASS]
+  PASS: MOD2_LEM123_SHIFTED_CASEA_CASEB_CERTIFIED
+
+=== MOD3: PATCH 3 — LEM 12.4/12.5, GOLDEN-RATIO PEAK & ZERO-LOG A_2 ===
+  (3A) chi_r^- + chi_r^+ = 1 => charge residual == q; a_OTF=[167.924682 +/- 5.00e-7], Cmu_OTF=[6.585121845 +/- 4.61e-10] [PASS]
+  (3B) EXACT global max of g(u) at golden ratio phi=[1.61803398875 +/- 1.06e-13]: g(phi)=[1.095961871601 +/- 2.58e-14] < 3/2 [PASS]
+  (3C) Beat approx peak u=1.614761: g(1.614761)=[1.0959609280 +/- 3.52e-11], delta=[9.4356587e-7 +/- 1.18e-15] [PASS]
+  (3D) 300-iv cover on [1,4]: max_up=[1.10109818 +/- 5.31e-10] < 1.11 (< 3/2); exact unimodal peak g(phi)=[1.095961872 +/- 4.00e-10] < 1.096; tail u>=4: [1.06066017 +/- 1.78e-9] < g(phi) [PASS]
+  (3E) Zero-log A_2: int s^-2 ds = |x|^-1, int s^(-5-z) ds = |x|^(-4-z)/(4+z) [PASS]
+  PASS: MOD3_LEM124_125_GOLDEN_ZERO_LOG_A2_CERTIFIED
+
+=== MOD4: PATCH 4 — LEM 12.6 SHIFTED V, LEM 12.7, THM 10.1 & THM 1.4 ===
+  (4A) Lem 12.6 exact: 2^(5/2)/(15pi^2)=(2/5)c_tf, s^2 ratio=pi^2/2, good-sign >= 0, lam=r^(5/7)=>r^(1/6) [PASS]
+  (4B) Lem 12.7 exact: |x|/r^(1/12) r^(-4+1/36); Lem 10.3 A_3 exp = 1/36 - 73d/(9(1-d)) [PASS]
+  (4C) delta=1/600: eps_0=eps_2=zeta/600=[0.001286669788 +/- 2.36e-13], A_3=[0.0142366908 +/- 1.91e-11], small=[0.0713852814 +/- 1.48e-11], int_hf=[0.0410317460 +/- 3.18e-11] [PASS]
+  (4D) Thm 10.1 domain: c_dom=[1.63969755e-6 +/- 5.40e-16], D_cat(q) <= R_1(q) <= c0' q^(-1/3), C_M(q)=O(q^(4/(3-eps_2))) [PASS]
+  PASS: MOD4_LEM126_127_THM101_THM14_CERTIFIED
+
+=== MOD5: PATCH 5 — CATION-P47B, [uR,4R] SHELL & HONEST GROWING-q CEILING ===
+  (5A) Koopmans 1-line: E(g-P)-E(g) = -eps_h; A(Z,N) <= -eps_h(N+1,Z) <= C_0(q-1) [PASS]
+  (5B) Restricted [uR,4R]: int_1^4 s^-5 ds = 255/1024 (loss=1/256), 6*cS*255/1024=[149.3090910 +/- 5.50e-9] [PASS]
+  (5C) Shell u in [3/4,1]: cub min=[24.9824361 +/- 4.03e-8] >= [24.9824361 +/- 4.03e-8]; quin min=[24.9824361 +/- 4.03e-8] [PASS]
+  (5D) q-independent C_P47b (r_1 = c_1 r_0 (C_0/E_eff)^(1/7)), fallback r_0^(3/2)*Z [PASS]
+  (5E) Ceilings: proved [0.249892778 +/- 4.83e-10] < sharp 1/4 < r1_prov [0.524774833 +/- 2.13e-10] < 21/40 < Solovej [0.999571110 +/- 7.08e-11] [PASS]
+  (5F) Step 6 factor-of-2 LDL^T min_piv=3 > 0; O3 gap [0, C0^cat] SEALED 0w! [PASS]
+  PASS: MOD5_CATION_P47B_SHELL_CEILING_CERTIFIED
+
+=== MOD6: 30 GENUINE VERIFIER-INVOKING NEGATIVE CONTROLS (NC01..NC30) ===
+  PASS: 30/30 genuine verifier-invoking negative controls REJECTED!
+
+=== RUNTIME: 0.75s (ctx.dps=140) ===
+=== PASS: R132_L5_SW_A5_O3_CATION_P47B_SOLOVEJ_BOOTSTRAP (NC=30/30, dps=140) ===

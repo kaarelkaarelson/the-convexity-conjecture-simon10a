@@ -1,0 +1,30 @@
+=== R132-L6 AST=0 140-DPS VERIFIER — P55a (W1b) DYADIC-ENERGY P47b UPGRADE ===
+=== SELF AST AUDIT: violations=0 ===
+
+=== MOD1: FINITE-CUTOFF DYADIC CS (theta=1/2, const=4(2+sqrt(2))) & Q_0-ONLY PATCH (iv) ===
+  (1A) 1/(1-2^-1/2)=2+sqrt(2)=[3.41421356237 +/- 3.10e-12], 4(2+sqrt(2))=[13.6568542495 +/- 7.63e-12], c=(2-sqrt(2))/8=[0.073223304703 +/- 3.64e-13] [PASS]
+  (1B) Complex-Herm fmpq LDL^T PSD: K1_min=[20.6310 +/- 2.69e-5], K0_min=417483867/17596339, r1_min=[1.18519 +/- 4.82e-6], r2_min=[25.1812 +/- 3.61e-5], r94_slack=16/27 [PASS]
+  (1C) Q_k LB (2^(k-1)+1)/2^k: min@k=40=[0.500000000001 +/- 9.06e-14] > 1/2 (exact factor 4); Q_0-only Patch(iv) [PASS]
+  (1D) Form gap @ (Z=1e12, d=0.1, C0=4, C_P=1): J_max=[0.316131711 +/- 1.29e-10], eta_gap=[0.209190375 +/- 2.29e-10] > 0 [PASS]
+  PASS: MOD1_FINITE_CUTOFF_DYADIC_CS_CERTIFIED
+
+=== MOD2: LINE-BY-LINE UNIFORMITY OF C_P47b IN Lambda=E_k (R132-L3 & R132-L5) ===
+  (2A-B) Term(i)/PieceB: L3 E^0 r0^14/3; L5 E^0 r0^3/2; sympy IMS sign exact [PASS]
+  (2C) Exch_L: sh=E^-3/11 r^35/22 (sum=[1.362881 +/- 9.04e-8]); tail L3=E^-17/22 r0^91/33, L5=E^-17/22 r0^59/22 [PASS]
+  (2D) I_ker (R_*=r_k^9/4<=r_k/4 for r0<=[0.3298770 +/- 2.24e-8]): E_rat=r_k^2 (sum=[1.546918 +/- 1.61e-7]), out=in=-7/2 [PASS]
+  (2E) top-base: L3 E^-3/7, L5 r0^3/2; base tail: L3 E^-31/42 r0^2/9 (eps_S=1/66: E^-331/462), L5 r0^5/3 [PASS]
+  (2F) Fallback R_min>=r_1: L3 E_eff~Z^7/3 (margin Z^-2); L5 E_eff~r0^3 Z^7/3 (margin Z^-7/4 @ growing q) [PASS]
+  PASS: MOD2_UNIFORMITY_IN_LAMBDA_EK_L3_AND_L5_CERTIFIED
+
+=== MOD3: Q_hi TAIL, OPTIMAL theta/SPACING, alpha DIAGRAM & J_h^{out} DEFICIT ===
+  (3A) Q_hi 27 (C_P,Z,d) triples + K=0: max lhs/rhs=[0.988211769 +/- 1.98e-10] <= 1, K0=0 (rat=[0.1000000 +/- 3e-12]) [PASS]
+  (3B) theta=1/2 opt (blow@k=40=[16.000 +/- 3e-8]x); spacing r=9/4 ([13.500000 +/- 3e-11]) < r=2 ([13.65685425 +/- 5.08e-10]), diff=[0.15685425 +/- 5.08e-10] [PASS]
+  (3C) alpha diagram: gain=+1/18-a/3 on [0,1/6), tie at a>=1/6, peak=+1/18 @ a=0, triv wins for a<-1/3 [PASS]
+  (3D) J_h^out 2b-split: dyad=[6.8284271 +/- 2.48e-8], IBP=[2.8284271 +/- 2.48e-8]; deficit Z^+1/18 -> O(1) (NOT 1/12!); J_h^in gap Z^1/3 OPEN [PASS]
+  PASS: MOD3_QHI_THETA_SPACING_ALPHA_DEFICIT_CERTIFIED
+
+=== MOD4: 26 GENUINE VERIFIER-INVOKING NEGATIVE CONTROLS (NC01..NC26) ===
+  PASS: 26/26 genuine verifier-invoking negative controls REJECTED!
+
+=== RUNTIME: 0.10s (ctx.dps=140) ===
+=== PASS: R132_L6_SW_A5_P55A_DYADIC_P47B_UPGRADE (NC=26/26, dps=140) ===

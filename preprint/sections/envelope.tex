@@ -1,0 +1,75 @@
+\section{Global Convex-Envelope Reduction and Exact Full-$L^2$ Closures}\label{sec:envelope}
+
+\subsection{The Global Convex-Envelope Unitary Instability Theorem}
+
+A persistent nuisance in direct attacks on~\eqref{eq:simon10a} is the appearance of unbound continuum anions (such as $\mathrm{He}^-$, $\mathrm{Be}^-$, $\mathrm{Ne}^-$, $\mathrm{Ar}^-$) where $E^{\mathrm{F}}(N+1, Z) = E^{\mathrm{F}}(N, Z)$ and no $L^2$ minimizer exists. Passing to the lower convex envelope eliminates every unbound state in five lines.
+
+\begin{proposition}[Consecutive contact reduction; Lean \lean{Simon10A.GlobalConvexEnvelope}]\label{prop:envelope}
+Fix $Z > 0$ and let $E(n) := E^{\mathrm{F}}(n, Z)$ for $n \in \N$, with lower convex envelope $E_{\mathrm{conv}}$. By HVZ monotonicity ($E(n+1) \le E(n)$) and finite excess charge ($E(n) = E(N_c)$ for $n \ge N_c$, with $N_c < 2Z + 1$ by Lieb~\cite{lieb1984} and $N_c \le Z + C$ by~\cite{openai2026excess}), suppose $E(N_0) > E_{\mathrm{conv}}(N_0)$ for some $N_0 \ge 1$. Let
+\[
+N_1 := \max\{n < N_0 : E(n) = E_{\mathrm{conv}}(n)\}, \qquad N_2 := \min\{n > N_0 : E(n) = E_{\mathrm{conv}}(n)\}.
+\]
+Then $0 \le N_1 < N_0 < N_2 \le N_c$, $N_2 - N_1 \ge 2$, and the affine supporting line $L(n) := E(N_1) + \mu(n - N_1)$ with $\mu := (E(N_2) - E(N_1))/(N_2 - N_1)$ satisfies:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item $E(n) \ge L(n)$ for all $n \in \N$, with strict inequality $E(n) > L(n)$ for $N_1 < n < N_2$;
+\item $\mu < 0$ strictly;
+\item $E(N_2) < E(N_2 - 1)$ (so $\Psi_{N_2}$ is a strictly bound $L^2$ ground state), and if $N_1 \ge 1$ then $E(N_1) < E(N_1 - 1)$ (so $\Psi_{N_1}$ is also a strictly bound $L^2$ ground state);
+\item For every sector split $n_1 + n_2 = N_1 + N_2$, $E(n_1) + E(n_2) \ge E(N_1) + E(N_2)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every vertex of $E_{\mathrm{conv}}$ touches $E$, so $E_{\mathrm{conv}}$ is affine on $[N_1, N_2]$ and lies globally below $E$, giving~(1). If $\mu \ge 0$, then $E(N_0) > L(N_0) \ge E(N_1)$, contradicting HVZ monotonicity $E(N_0) \le E(N_1)$; hence $\mu < 0$. Strict binding at $N_2$ follows from $E(N_2) = L(N_2) = L(N_2 - 1) + \mu < E(N_2 - 1)$, and at $N_1 \ge 1$ from $E(N_1 - 1) \ge L(N_1 - 1) = E(N_1) - \mu > E(N_1)$. Part~(4) follows by adding $E(n_1) \ge L(n_1)$ and $E(n_2) \ge L(n_2)$ using $n_1 + n_2 = N_1 + N_2$.
+\end{proof}
+
+Three structural consequences follow immediately:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Two-copy unitary instability.} For any total-number-conserving unitary $\mathcal{U}$ on $\mathcal{F}^{(1)} \otimes \mathcal{F}^{(2)}$, the two-copy Hamiltonian obeys $H^{(1)} + H^{(2)} \ge (E(N_1) + E(N_2)) I$ on the $(N_1 + N_2)$-electron sector without needing any projection onto $(N, N)$; thus any $\mathcal{U}$ satisfying $\langle \Psi_{N_2}, \Psi_{N_1} | \mathcal{U}^\dagger(H^{(1)}+H^{(2)})\mathcal{U} | \Psi_{N_2}, \Psi_{N_1}\rangle < E(N_1) + E(N_2)$ rules out $(N_1, N_2)$.
+\item \emph{Decoupling of $N \le Z$ from dianion non-binding.} Restricting~\eqref{eq:simon10a} to neutral atoms and cations ($N \le Z$) never encounters dianions $N \ge Z + 2$ whenever the right contact satisfies $N_2 \le Z$, decoupling convexity on $N \le Z$ from Open Problem~1.
+\item \emph{Cross-sector Extended Koopmans' Theorem (EKT) unification.} Writing $\Lambda^R(\Psi_{N+1})$ and $\Lambda^A(\Psi_{N-1})$ for the one-body removal and addition EKT operators, both full-QM convexity ($D^{\mathrm{F}}(N, Z) \ge 0$) and non-binding monotonicity ($E(N) = E(N-1) \Rightarrow E(N+1) = E(N)$) follow from the single cross-sector inequality $\lambda_{\max}(\Lambda^R(\Psi_{N+1})) \ge \lambda_{\min}(\Lambda^A(\Psi_{N-1}))$, whose uncorrelated Hartree--Fock base is Fock eigenvalue monotonicity $\lambda_{N+1}(F_{\gamma_{N+1}}) \ge \lambda_N(F_{\gamma_{N-1}})$.
+\item \emph{Zero-EA equivalence and straddling-face reduction (Lean \lean{ZeroEAAndCentralFieldNoGo}).} Whenever the monoanion does not strictly bind ($E^{\mathrm{F}}(Z+1, Z) = E^{\mathrm{F}}(Z, Z)$, as for $\mathrm{He}, \mathrm{Be}, \mathrm{N}, \mathrm{Ne}, \mathrm{Mg}, \mathrm{Ar}, \mathrm{Ca}$), convexity $D^{\mathrm{F}}(Z+1, Z) \ge 0$ is logically equivalent to dianion non-binding $E^{\mathrm{F}}(Z+2, Z) = E^{\mathrm{F}}(Z, Z)$. On any convex-envelope face $(N_1, N_2)$ straddling neutrality ($N_1 < Z < N_2$) with convexity on $\le Z$, strict concavity forces $(E^{\mathrm{F}}(Z) - E^{\mathrm{F}}(N_2))/(N_2 - Z) > I_1(Z)$.
+\end{itemize}
+All algebraic implications of Proposition~\ref{prop:envelope} and the zero-EA / straddling-face reductions are formalized without \texttt{sorry} in \lean{Simon10A.GlobalConvexEnvelope} and \lean{Simon10A.ZeroEAAndCentralFieldNoGo} (Section~\ref{sec:lean}).
+
+\subsection{Exact Low-$Z$, Low-$N$, and Second-Period Full-$L^2$ Closures}
+
+Table~\ref{tab:fullL2} summarizes the regions where $D^{\mathrm{F}}(N, Z) \ge 0$ is proved unconditionally on the full antisymmetric continuum space $\mathcal{H}_N^{\mathrm{F}}$ with zero Hartree--Fock or basis-truncation assumptions.
+
+\begin{table}[!htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+Regime & Certified domain & Method & Checker / Lean \\
+\midrule
+$N = 1$ & All real $Z > 0$ & Drop $V_{ee} \ge 0$ & \lean{centre1\_convex} \\
+$N = 2$ & All real $Z > 0$ & Concavity chord + $(0, 2]$ + $Z \ge 40$ & \lean{centre2\_convex}, \nolinkurl{convex_envelope_and_base/} \\
+$Z = 1, 2$ & All $N \ge 1$ & Weighted LO + all-$\R^{12}$ $\mathrm{He}^{2-}$ SOS & \nolinkurl{check_z12_weighted_lo.py}, \nolinkurl{helium_dianion_continuum_sos/} \\
+$N = 3$ (low $Z$) & Real $Z \in (0, 2.165]$ & Exact Gram screen (36,421 leaves) + Riccati B\&B & \nolinkurl{check_n3_low_z.py} \\
+$N = 3$ (high $Z$) & Real $Z \ge 250$ (and $Z \ge 10^*$) & Kinetic Bochner--Haynsworth; $Z \ge 10^*$ via~\cite{syt2026} & \nolinkurl{check_n3_z250.py}, \lean{bs4midz\_z10\_convex} \\
+$N = 4,\dots,9$ & $Z \ge 44..228$ ($[8.8..107.5]^*$) & Exact $W \succeq 0$ 8-sector Schur + Frullani Gram; $H_0$-Gram Schur$^*$ & \nolinkurl{master_u5_complete.py} \\
+$N = 10$ & Real $Z \ge 55$ (and $Z \ge 112$) & Palsson 2026 $C_{\mathrm{LO}} = 1.4508$ (\nolinkurl{heavylo26/}); core-proj.\ BH & \nolinkurl{low_n_full_l2/heavylo26/} \\
+$s$-wave monopole & All $N \ge 1$, real $Z > 0$ & Corso Lemma~2.4 + 1D Hardy hat-fn limit & Preprint proof (Sec.~\ref{sec:swave}) \\
+\bottomrule
+\end{tabular}
+\caption{Unconditional full-$L^2(\R^{3N})$ closures established without Hartree--Fock or dianion hypotheses. Self-contained thresholds for $N = 4..9$ are $Z \ge (44, 70, 96, 120, 171, 228)$. Thresholds marked~$^*$ anchor on the certified two-electron helium bound $E_2(2) \ge -2.903724674$ of~\cite{syt2026} (giving $N = 3$ on $[10, \infty)$, $N = 4$ on $[8.80, \infty)$, and $N = 5..9$ on $[26.6, 40.1, 50.2, 80.5, 107.5, \infty)$). Earlier subspace-only claims for $N = 3$ on $[3, 250)$ and $N = 4$ on $[4, 44)$ were withdrawn after our self-audit caught a missing $\Ran(J_k)^\perp$ term (Section~\ref{sec:obstructions}).}
+\label{tab:fullL2}
+\end{table}
+
+\paragraph{Low-$Z$ closure for $N = 3$ on $(0, 2]$ and self-contained $\mathrm{He}^{2-}$ non-binding.}
+Scaling $H_4(Z)$ on $Z \in [4758/2885, 2]$ via $\gamma = 2/Z \in [1, 2885/2379]$ combines 240 uniform exterior-gap subintervals ($\min d_1 = 1.48019 \ge 37/25$, $\min d_2 = 0.22764 \ge 9/40$), 1,149 self-contained Bernstein--Riccati pieces, and a 36,421-leaf zero-float \texttt{120-dps arb} quadratic screen using the exact Gram diagonal identity $\sum_{(i,j)\in S}\tfrac12 K_{ij} d_{ij}^2 \le \tfrac12 \sum_i r_i^2 (K\mathbf{1})_i$ ($\max \text{leaf UB} = 1.1994963 \le 6/5$), yielding $\varepsilon_{\min} = 0.030403 > 0$ and proving $E^{\mathrm{F}}(4, Z) = E^{\mathrm{F}}(3, Z)$ and $D^{\mathrm{F}}(3, Z) \ge 0$ for all $Z \in (0, 2]$ (\nolinkurl{scripts/convex_envelope_and_base/check_n3_low_z.py}). Independently, \nolinkurl{scripts/dianions/helium_dianion_continuum_sos/checker.py} (\texttt{256-bit flint.arb}, 12 negative controls) gives a self-contained all-$\R^{12}$ proof of $E^{\mathrm{F}}(4, 2) = E^{\mathrm{F}}(3, 2)$ ($\min\mathrm{LB} \ge +0.08752 > 0$) via a smooth lifted $\mathcal{L}_{g,\gamma}^{\mathrm{ub}}$ functional, a zero-IMS Neumann ball, non-circular Davis--Kahan and Bazley--Fox bounds, and an $SO(3)$ 2-RDM \texttt{PQG} sum-of-squares certificate.
+
+\paragraph{Kinetic-weighted Bochner--Haynsworth for $N = 3$ on $[250, \infty)$.}
+On the orthogonal complement $Q = I - |\phi_{1s}\rangle\langle\phi_{1s}|$ of the bare $1s$ core, certifying the exact $2\times 2$ Haynsworth operator inequality
+\[
+g(x) := \int_{\R^3} \frac{|\phi_{1s}(y)|^2}{|x - y|^2}\,dy \;\preceq\; 60\bigl(h_0 + \tfrac18\bigr) + \tfrac{11}{100} I \qquad \text{on } Q L^2(\R^3)
+\]
+in zero-float \texttt{120-dps arb} reduces the core-breaking Schur constant $19.8\times$ (from $320.43$ to $16.218$) and certifies $D^{\mathrm{F}}(3, Z)/Z \ge 0.00283 > 0$ for all real $Z \ge 250$ (\nolinkurl{scripts/low_n_full_l2/check_n3_z250.py}, 12 negative controls).
+
+\paragraph{Orthogonal-sector Schur for $N = 4,\dots,9$ and $N = 10$.}
+Decomposing $\mathcal{H}_M^{\mathrm{F}} = \bigoplus_{a+b+c=M} \mathcal{F}_{a,b,c}$ by occupancies of $\mathcal{H}_1 = \mathrm{span}\{1s_\sigma\}$, $\mathcal{H}_2 = \mathrm{span}\{2s_\sigma, 2p_{m,\sigma}\}$, and $\mathcal{H}_3 = (\mathcal{H}_1 \oplus \mathcal{H}_2)^\perp$, global positivity $Q W_M Q \succeq 0$ eliminates all off-diagonal sector leakage $Q_\alpha W_M Q_\beta$ and leaves a clean sum over all eight nonzero sectors $\alpha \ne (2, M-2, 0)$. Solving $A_\ell \chi_I = f_I$ inside $\mathcal{H}_{3,\ell}$ via exact Frullani/IBP radial resolvent Gram matrices ($\max \|r_I\|_2^2 \le 8.065 \times 10^{-14}$) and pairing with Cauchy-disk screened variational upper bounds certifies $D^{\mathrm{F}}(N, Z) > 0$ unconditionally on full $L^2(\R^{3N})$ for all real $Z \ge Z_0(N)$ with $Z_0(4..9) = (44, 70, 96, 120, 171, 228)$—a $63.6\times$ to $394.7\times$ reduction below naive $1/Z$ thresholds~\cite{dussonsigalstamm2021} (\nolinkurl{scripts/low_n_full_l2/master_u5_complete.py}). For $N = 10$ (neon-like closed shell), combining Palsson's sharpened Lieb--Oxford constant ($C_{\mathrm{LO}} = 1.4508$) with a sharp pointwise lemma certifies all real $Z \ge 55$ (\nolinkurl{scripts/low_n_full_l2/heavylo26/checker.py}, \texttt{65-dps arb}), while core-projected Bochner--Haynsworth independently closes all real $Z \ge 112$. Anchoring on the certified helium bound $E_2(2) \ge -2.903724674$ of~\cite{syt2026} further sharpens the full-$L^2$ thresholds to $Z \ge 10$ for $N = 3$ (formalized in \lean{bs4midz\_z10\_convex}, paired with $Z \in (0, 2.165]$ on the low-$Z$ side), $Z \ge 8.80$ ($44/5$) for $N = 4$, and $Z \ge (26.6, 40.1, 50.2, 80.5, 107.5)$ for $N = 5,\dots,9$.
+
+\subsection{Continuum 3D Spin-$\tfrac12$ $s$-Wave Radial-Monopole Convexity}\label{sec:swave}
+
+In the $s$-wave sector ($\ell = 0$), replacing $|x_i - x_j|^{-1}$ by its spherical monopole $\max(r_i, r_j)^{-1}$ yields a two-channel ($C = 2$, spin $\uparrow, \downarrow$) radial Hamiltonian on $\mathcal{Q}(n_1, n_2) = (H_0^1((0,\infty)^{n_1}) \cap \bigwedge^{n_1} L^2) \otimes (H_0^1((0,\infty)^{n_2}) \cap \bigwedge^{n_2} L^2)$. Discretizing on $y_j = j\delta \in (0, L)$ with regularized kernels $v_\varepsilon(r) = -Z/(r+\varepsilon)$ and $w_\varepsilon(r_1, r_2) = (\max(r_1, r_2) + \varepsilon)^{-1}$, summation by parts gives $\sum_{i<j} w_\varepsilon(y_{k_i}, y_{k_j}) = \sum_{k=1}^M c_k^{(\varepsilon)} \binom{H(k)}{2}$ with $c_k^{(\varepsilon)} > 0$. Applying Corso's height-negation Lemma~2.4~\cite{corso2026} to $(h_1, -h_2)$ proves channel convexity and supermodularity on the lattice. Passing sequentially through $\delta \downarrow 0$ (tensor-product hat-function interpolation $J_\delta^{(n_1, n_2)}$), $\varepsilon \downarrow 0$ (via 1D Hardy $\int_0^\infty |u|^2 r^{-2}\,dr \le 4\|u'\|_2^2$ and $\int_0^L \frac{\varepsilon}{r(r+\varepsilon)}|u|^2 \le \varepsilon\log(1 + L/\varepsilon)\|u'\|_2^2 \to 0$, plus weak lower semicontinuity and Fatou), and $L \to \infty$ proves $D^{\mathrm{mono}}_{s\text{-wave}}(N, Z) \ge 0$ for all $N \ge 1$ and all real $Z > 0$. Section~\ref{sec:obstructions} proves that the exact same radial-monopole conjecture is \emph{false} for $C \ge 3$ channels.

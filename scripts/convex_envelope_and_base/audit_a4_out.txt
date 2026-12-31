@@ -1,0 +1,2 @@
+AUDIT_A4_R48_WORLDE_10X_N3_P1_SEAL_FIX_AND_N4_RESCALE: PASS (violations=0, warnings=0)
+A4_DETAILS: A4-1(n=25500,viols=0,max_D=0.76030<=1.2) | A4-1b(leaves=36421,viols=0,max_leaf_UB=1.199496<=1.2) | A4-2(viols=0,s0_t0=+0.0043,s1_t1=+0.0008,p0_t1=+0.0119) | A4-3(viols=0,eps_min=+0.03040,eps_max=+0.41656) | A4-4(viols=0,min_d1=1.4804,min_d2=0.2278) | A4-5(viols=0,pauli_wedge_30_trials)

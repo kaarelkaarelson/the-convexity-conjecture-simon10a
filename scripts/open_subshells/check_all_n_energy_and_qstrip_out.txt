@@ -1,0 +1,41 @@
+=== R104-L3 AST=0 140-DPS flint.arb/acb + flint.fmpq LIVE-INLINE CHECKER ===
+=== SELF AST AUDIT: violations=0 ===
+
+=== MOD1: OPEN-SHELL HIGH-Z/N GRIESEMER-HANTSCH U4-A (Z >= C_GH * N^{4/3}) ===
+  Thm 1A (ALL-N global E^HF-E^Q <= 0.5|eps_N|): LLS22 C_GH_corr=[97.1862 +/- 7.92e-6] (C_corr=[11.739 +/- 1.07e-4]), LO81=[97.1862 +/- 7.92e-6] [PASS]
+  Thm 1B (Open-shell Q_in+Q_out, M+H off-diag<=8Z): C_GH_open=[266.251 +/- 2.71e-4], t2(M+H)<=[0.0090141 +/- 4.03e-8]/N, t1(Q_out)<=[0.0036056 +/- 2.40e-8]/N, Schur=12288/5*N [PASS]
+  Exact fmpq Be-like n=2: Ftr=178519/3359232 (+0.05314), dE(^1S)=349105/1679616, t2*Z=885735/17874176 (~0.04955) [PASS]
+  Exact arb/3j 3d^2 (^3F): |d_2,d_1>, |d_0,d_-2>, |d_-1,d_-2> === F0-(8/49)F2-(9/441)F4 (exact 0-mode!) [PASS]
+  PASS: MOD1_OPENSHELL_GH_AND_EXACT_SLATER_CERTIFIED
+
+=== MOD2: UNIVERSAL F_trip=0^+-IMMUNE t_1 THEOREM & FDL+HOLDER EXCHANGE BOUND ===
+  |chi_1><chi_1| <= J_hh (Q K_h Q): fmpq 4x4 exact, 100/100 real arb (max_var_ratio=[0.94496 +/- 2.75e-6]<=1), 25/25 complex acb [PASS]
+  FDL+Holder exchange bound: C_K=[12.2572 +/- 9.22e-6] * ||rho_theta||_{5/3}^{5/6} (Q^{7/6} << Q^{4/3}) [PASS]
+  PASS: MOD2_UNIVERSAL_T1_AND_FDL_EXCHANGE_CERTIFIED
+
+=== MOD3: (P, M, H) + E1059 FUSION, SINGLE-l ^1S THEOREM, & WEYL O(1) WINDOW ===
+  (P,M,H) D + V_tilde Woodbury-BF: 100/100 non-comm arb, max_tight=[5.93e-134 +/- 1.65e-137] [PASS]
+  t2(M+H), t1(H11) -> 0: RegII Z_min=[69.046 +/- 4.27e-4] (<70), RegIb Q^(-199/300), Ia-Br2 Q^(-4/3), Ia-E1057 Q^(-1) [PASS]
+  Single-l ^1S exact fmpq l=0..16: l=1 (2/5), l=2 (4/7), l=16 ([1.1790 +/- 2.28e-5]) > 1 [PASS]
+  TF Weyl O(1): C_Weyl=[4.85513e+7 +/- 25.1]*(dE/Q^1/3) vs CLR=[569.869 +/- 3.86e-4]*Q & shell_deg=[180.139 +/- 1.75e-4]*Q^2/3 [PASS]
+  PASS: MOD3_PMH_SINGLE_L_AND_WEYL_CERTIFIED
+
+=== MOD4: 16 GENUINE VERIFIER-INVOKING NEGATIVE CONTROLS ===
+  NC01_DLN_star_5_U4: REJECTED (W_cl=-2<0)
+  NC02_dropped_BGinvB_shortcut: REJECTED (LHS=601/25>>RHS_bad=1/25)
+  NC03_Hg_iso20_nonmin: REJECTED (dE=-4199/5000<0)
+  NC04_intrashell_zero_h0_gap_trap: REJECTED (Delta_intra=0<=0)
+  NC05_naive_CLR_O_Q_trap: REJECTED (N_CLR(Q=1000)=[5.6987e+5 +/- 1.39]>>O(1))
+  NC06_d2_3F_strict_pos_trap: REJECTED (exact 0-mode on |d_0,d_-2>, err<[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-125 +/- 1.61e-266])
+  NC07_t1_Ftrip_blowup_p_to_f: REJECTED (t1_Ftr=121/16>7>>1 vs t1_H11<=27/320)
+  NC08_wrong_sign_Ftrip_minus_Kh: REJECTED (2*QKhQ[0,0]=18/25!=0)
+  NC09_single_l16_S0_plus_2Kh_neg: REJECTED (non-SPD, neg pivot=[-0.054810 +/- 1.92e-7]<0)
+  NC10_single_l_S1_triplet_neg: REJECTED (^3P=-1/5<0, ^3F=-9/49<0)
+  NC11_dropped_MH_offdiag_trap: REJECTED (diag>0 yet piv=-54<0)
+  NC12_dropped_Vres_Cd_crossing: REJECTED (A_min=-11/50<0 vs +V_res=4/25>0)
+  NC13_unrescaled_E0380_blowup: REJECTED (2560000/1916201>4/3, +15196/5748603)
+  NC14_Solovej_eq22_LT_typo: REJECTED (|err|=[0.035997 +/- 4.16e-8]>0.03)
+  NC15_chi1_Fv_wrong_half_factor: REJECTED (piv=-1<0; J_hh/gap holds, J_hh/(2gap) needs 2*K_h)
+  NC16_PMH_mu_below_2Mb: REJECTED (mu_c-2Mb=-1/2<0)
+  PASS: 16/16 genuine verifier-invoking negative controls REJECTED!
+PASS R104-L3 AST=0 140-dps arb+fmpq GROWING-Q-STRIP+NEAR-CROSSINGS+OPENSHELL-GH: C_GH_corr=[97.186 +/- 2.09e-4] C_GH_open=[266.25 +/- 7.30e-4] c_mu=[0.0055513 +/- 2.59e-8] C_Weyl=[4.8551e+7 +/- 2.75e+2] NC=16/16 elapsed=0.54s

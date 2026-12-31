@@ -1,0 +1,46 @@
+=== SELF AST AUDIT: violations=0 ===
+
+=== MOD1: GAUSSIAN DOMINATION + ROTA-DOOB A=1 + BACH THM 4 & LEMMA 5 ===
+  (1A) C_gauss = sqrt(pi/6)*e^(3/2) = [3.242955834 +/- 1.64e-10] < 3.2430 [PASS]
+  (1B) Rota-Doob A=1: C_HL(3/2) = [30.34543959 +/- 3.68e-9] <= 30.35; C_4 max ratio = [0.67723292 +/- 1.04e-9] <= 1 [PASS]
+  (1C) Bach Eq.(73) live-inline: tau=[0.533000 +/- 3e-11], alpha=[7.553946336 +/- 3.36e-10] < 7.554 [PASS]
+  (1D) Bach Lem 5 (Rota-Doob A=1): c_B(0.01)=[790.1946211 +/- 4.94e-8], c_B(0.01)/alpha^(2/3)*0.01^(1/3)=[44.21993897 +/- 4.22e-9] < 45.04 [PASS]
+  (1E) Fock 140-dps acb: M=8 tr2_T=-0.750000 < -0.5; M=4 tr2_T=[-0.047901356 +/- 3.64e-10] >= [-1.0170213 +/- 2.35e-8]; Eq.(72) [0.16256225 +/- 4.65e-9] <= [2.7330922 +/- 2.64e-8] [PASS]
+  PASS: MOD1_ROTA_DOOB_BACH_CERTIFIED
+
+=== MOD2: P11a UHF/GHF SANDWICH, R110-L1 6-TERM SOS, & FOCK V_pair/V_odd ===
+  (2A) R110-L1 6-term SOS (tau=1/2, (3/2,1/2)): kill/cplx/sing/F0=0 all PSD (min_piv=[+/- 2.15e-138]) [PASS]
+  (2B) P11a (zero-Sturmian): nF=1 T_fac=[1.11218 +/- 1.48e-6] eta=[0.0144657 +/- 2.27e-8] CT_HF=[24.1166 +/- 3.36e-5]; nF=4 eta=[0.0178279 +/- 1.60e-8] CT_HF=[181.242 +/- 3.11e-4]; nF=200 eta=[0.0185946 +/- 2.52e-8] [PASS]
+  (2C) Full 2^6 Fock: Brillouin=[+/- 3.03e-136], E2=[0.0100106 +/- 1.83e-8], V_pair k=1->3 <= [0.316395 +/- 3.41e-8], V_ppph & V_phhh^NO [PASS]
+  (2D) Discrete m-IMS exact identity (j=1,2): max_err=[+/- 2.66e-139] [PASS]
+  PASS: MOD2_P11A_SOS_FOCK_IMS_CERTIFIED
+
+=== MOD3: P11b ABEL LAYER-CAKE + FHJN21 LT + SHARP LIEB (1983) HLS-2 ===
+  (3A) FHJN21 q=2: c_LT_Ryd=[0.22370499 +/- 2.81e-9], c_LT_Ha=[0.44740997 +/- 4.39e-9]; He 1s^2 [0.319696 +/- 2.98e-8] <= [0.447410 +/- 2.57e-8] [PASS]
+  (3B) Lieb (1983) sharp HLS-2: C_HLS2 = 2^(2/3)*pi^(4/3) = [7.303872119 +/- 3.76e-10] (matches Gamma) [PASS]
+  (3C) P11b C2 = |E2|/Nc^(4/3): nF=1: C2=[2.4585 +/- 5.82e-7] (tk=[1.112 +/- 1.79e-4]), nF=4: C2=[4.8705 +/- 2.88e-6] (tk=[1.314 +/- 2.08e-4]), nF=20: C2=[9.4628 +/- 1.62e-5] (tk=[1.404 +/- 4.00e-4]), nF=100: C2=[14.401 +/- 3.87e-4] (tk=[1.424 +/- 2.78e-4]), nF=200: C2=[16.260 +/- 4.05e-4] (tk=[1.426 +/- 3.65e-4]) [PASS]
+  (3D) Exact tridiag (k+2)(k+1)^2/(2k) <= (k+5/2)^2/2 certified k=1..200 [PASS]
+  PASS: MOD3_P11B_ABEL_LT_HLS2_CERTIFIED
+
+=== MOD4: THREE-ZONE CLOSURE (ALL nF=1..200) + ANALYTIC TAIL (nF>=201) ===
+  nF=  1 Nc=      2 (k*= 0,kt= 2,d=0): Z2=[0.065446 +/- 7.23e-8] Z3=0 pk=[0.065446 +/- 7.23e-8] C2=[2.4585 +/- 5.82e-7] R4/d=[2.608e-6 +/- 1.08e-10]
+  nF=  2 Nc=     10 (k*=10,kt=10,d=0): Z2=[0.41618 +/- 8.96e-7] Z3=0 pk=[0.41618 +/- 8.96e-7] C2=[3.3925 +/- 7.57e-6] R4/d=[2.319e-5 +/- 1.17e-9]
+  nF=  3 Nc=     28 (k*=28,kt=28,d=0): Z2=[0.85290 +/- 1.67e-6] Z3=0 pk=[0.85290 +/- 1.67e-6] C2=[4.2064 +/- 4.12e-5] R4/d=[0.0001694 +/- 3.83e-8]
+  nF=  4 Nc=     60 (k*=29,kt=37,d=9/50): Z2=[0.96346 +/- 2.97e-6] Z3=[0.97047 +/- 1.40e-6] pk=[0.97047 +/- 1.40e-6] C2=[4.8705 +/- 2.88e-6] R4/d=[0.0008699 +/- 2.22e-8]
+  nF=  5 Nc=    110 (k*=31,kt=38,d=3/20): Z2=[0.89248 +/- 8.92e-7] Z3=[0.89763 +/- 2.28e-6] pk=[0.89763 +/- 2.28e-6] C2=[5.4264 +/- 2.32e-5] R4/d=[0.0002122 +/- 2.44e-8]
+  nF=  6 Nc=    182 (k*=31,kt=39,d=13/100): Z2=[0.82380 +/- 1.08e-6] Z3=[0.83601 +/- 3.65e-6] pk=[0.83601 +/- 3.65e-6] C2=[5.9045 +/- 7.64e-6] R4/d=[0.0001138 +/- 9.90e-9]
+  nF= 10 Nc=    770 (k*=35,kt=45,d=9/100): Z2=[0.71062 +/- 4.84e-6] Z3=[0.65048 +/- 1.88e-6] pk=[0.71062 +/- 4.84e-6] C2=[7.3432 +/- 5.48e-6] R4/d=[4.232e-5 +/- 4.82e-9]
+  nF= 20 Nc=   5740 (k*=36,kt=46,d=1/25): Z2=[0.50660 +/- 3.23e-6] Z3=[0.51990 +/- 1.40e-6] pk=[0.51990 +/- 1.40e-6] C2=[9.4628 +/- 1.62e-5] R4/d=[1.233e-5 +/- 1.69e-9]
+  nF= 50 Nc=  85850 (k*=47,kt=57,d=3/100): Z2=[0.38736 +/- 3.75e-6] Z3=[0.37176 +/- 3.19e-6] pk=[0.38736 +/- 3.75e-6] C2=[12.340 +/- 1.25e-4] R4/d=[3.813e-6 +/- 8.41e-11]
+  nF=100 Nc= 676700 (k*=59,kt=69,d=3/100): Z2=[0.32786 +/- 2.15e-6] Z3=[0.30096 +/- 3.79e-6] pk=[0.32786 +/- 2.15e-6] C2=[14.401 +/- 3.87e-4] R4/d=[1.725e-6 +/- 5.66e-11]
+  nF=200 Nc=5373400 (k*=68,kt=78,d=3/100): Z2=[0.26471 +/- 7.91e-8] Z3=[0.26868 +/- 8.23e-7] pk=[0.26868 +/- 8.23e-7] C2=[16.260 +/- 4.05e-4] R4/d=[7.353e-7 +/- 2.73e-11]
+  TAIL nF>=201 (Nc>=5454202): eta<=[0.018618 +/- 3.14e-7], C_tk<=[1.5355 +/- 1.31e-5], C2<=[43.421 +/- 4.18e-4], Z2<=[0.43601 +/- 4.41e-6], Z3<=[0.28797 +/- 2.80e-6], R4/d<=[4.112e-6 +/- 2.17e-10] [PASS]
+  (4A) ALL nF=1..200 CERTIFIED! Worst: nF=4 (Nc=60, k*=29, kt=37, d=9/50): Z2=[0.9634630 +/- 3.40e-8], Z3=[0.9704686 +/- 7.02e-9], peak=[0.9704686 +/- 7.02e-9] < 1 [PASS]
+  (4B) MAX R4/d_HF (nF=1..inf) = [0.000869922 +/- 1.94e-10], MAX C2(nF=1..inf) = [43.4214 +/- 1.77e-5] [PASS]
+  PASS: MOD4_ALL_CLOSED_SHELL_N_2_TO_INF_CERTIFIED
+
+=== MOD5: 32 GENUINE VERIFIER-INVOKING NEGATIVE CONTROLS ===
+  NC01_R108_11_SOS_refuted, NC02_non_PSD_F_rejected, NC03_Bach_Lem2_half_b_false, NC04_Bach_delta_gt_5_24 ... NC29_omitted_Vodd_underestimates_Z2, NC30_omitted_SOS_underestimates_Z2, NC31_missing_1_over_1_minus_eta_CT_HF, NC32_Vphhh_k_lt_sqrt_k_kp1
+  PASS: 32/32 genuine verifier-invoking negative controls REJECTED!
+
+=== PASS: R132_L1_SW_A1_P13B_CLOSED_SHELL_A2A_CERT (peak=[0.9704686 +/- 7.02e-9] < 1, C2<=[43.4214 +/- 1.77e-5], NC=32/32, dps=140, elapsed=[0.5453 +/- 4.42e-5]s) ===

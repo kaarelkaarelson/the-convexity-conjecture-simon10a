@@ -1,0 +1,17 @@
+the-convexity-conjecture-simon10a: Lean 4 formalizations, zero-float certificates,
+and supporting scripts for "The Convexity Conjecture"
+Copyright 2026 Kaarel Kaarelson
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The preprint, preprint.pdf, is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+
+This product depends on, but does not include:
+- Lean 4 (https://github.com/leanprover/lean4) and mathlib4 with its standard
+  dependency set, fetched by Lake at the revisions pinned in
+  lean/lake-manifest.json (Apache License 2.0; Cli is MIT License).
+- python-flint / FLINT (LGPL-3.0-or-later) and SymPy (BSD-3-Clause) for
+  arbitrary-precision ball arithmetic and exact rational checks in scripts/.
+- Optional quantum-chemistry diagnostics use PySCF (Apache License 2.0),
+  NumPy, and SciPy (BSD-3-Clause).
